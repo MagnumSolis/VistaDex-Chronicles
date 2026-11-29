@@ -9,26 +9,33 @@ cd paper && latexmk -pdf main.tex
 Figures come from the analysis tables, which stay outside the repo:
 
 ```bash
-node analysis/study_analysis.mjs ~/Downloads/events.json --out ~/vistadex-analysis
-python3 paper/scripts/make_figures.py ~/vistadex-analysis
+node analysis/study_analysis.mjs ~/vistadex-study/data/events.json --out ~/vistadex-study/analysis
+python3 paper/scripts/deep_analysis.py ~/vistadex-study    # data/events.json, data/comparisons.json, analysis/
+python3 paper/scripts/make_figures.py ~/vistadex-study/analysis
 ```
 
 `figures/fig-report.png` is a screenshot of the hand-checked MinuteMate sample report (pitch edition, Sample reports → 15).
 
-## Which track
+## Which track (rules read from chi2027.acm.org on 29 Nov 2026)
 
 | | Student Research Competition | Posters |
 |---|---|---|
-| Length | 5 pages, references not counted (CHI 2027 SRC page) | check the CHI 2027 Posters page (the user remembers 4 pages) |
-| Review | not anonymous; check the student-authorship rules | anonymous; every author fills a review slot |
-| Deadline | not published yet when this was written (CHI 2026: 22 Jan) | 21 Jan 2027 (notification 18 Feb) |
+| Submission | 5 pages single column, references excluded | 4 pages single column, references excluded, **plus an A0 poster** and "key discussion points" |
+| Anonymous | no | yes |
+| Authors | undergraduate teams allowed; graduate students single-author; **advisor may not be an author**; presenter needs ACM student membership | anyone; **4 authors must review** for the track |
+| Presenting | **in person only** (poster round, then a talk for the top 3); prizes $500/300/200 | in person **or remotely by pre-recorded video** |
+| Archival | published in the ACM DL as an extended abstract | published as an extended abstract but declared non-archival, so the work can grow into a full paper |
+| Deadline | 21 Jan 2027 AoE (notification 18 Feb) | 21 Jan 2027 AoE (notification 18 Feb) |
 
-The draft fits both: it is about 3.7 pages plus references. For Posters, add `anonymous,review` to the class options and trim to the limit.
+You may submit to only one track. Recommendation: **Posters**, unless one undergraduate is sure they can travel to CHI and wants to compete.
+The draft is in single-column format, anonymous, with the body ending on page 4 (Posters limit). For SRC, remove `anonymous`
+from the class options, add the authors, and use the fifth page for stakeholder findings and the open-answer coding.
 
 ## Numbers
 
 Every number in the paper comes from the Research Console export of 29 Nov 2026 (50 sessions, 18 complete pairs):
-the console's own analysis (`analysis/study_analysis.mjs`), plus Holm corrections, rank-biserial effect sizes,
+the console's own analysis (`analysis/study_analysis.mjs`), `scripts/deep_analysis.py` (every event type: evidence
+inspection per run, prior AI trust, carry-over between parts, time on task, within-run vote discrimination), plus Holm corrections, rank-biserial effect sizes,
 robustness subsets (slider moved, fixed ideas, study-19+), Fisher/χ² tests on claim votes, and sign tests on
 preferences. Rerun on a fresh export before submitting, since data collection is still open.
 

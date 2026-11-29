@@ -32,3 +32,12 @@ worker/node_modules/
 .wrangler/
 .dev.vars
 TINYFISH_API_KEY
+# LaTeX build output (paper/)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/comment.cut

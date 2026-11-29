@@ -1,0 +1,9 @@
+{"scenes": [
+ {"id": "t1", "lines": ["You've got a startup idea. So, you ask an AI chatbot."]},
+ {"id": "t2", "lines": ["It sounds so sure. But what did it actually check?"]},
+ {"id": "t3", "lines": ["VistaDex splits your idea into claims, and checks every single one against independent sources."]},
+ {"id": "t4", "lines": ["It finds competitors, and startups that already tried it, and failed."]},
+ {"id": "t5", "lines": ["And every score can be taken apart."]},
+ {"id": "t6", "lines": ["In our study, sixteen out of eighteen people found it more honest than their chatbot."]},
+ {"id": "t7", "lines": ["VistaDex. Evidence, before judgement."]}
+]}

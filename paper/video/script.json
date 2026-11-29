@@ -1,0 +1,43 @@
+{
+ "scenes": [
+  {"id": "intro", "card": true, "lines": [
+    "So, you've got a startup idea. Is it actually new? Or has someone already tried it, and failed?"]},
+  {"id": "home", "chapter": "VistaDex", "lines": [
+    "These days, most founders just ask an AI chatbot.",
+    "It answers in seconds, and it sounds really sure of itself. But it rarely shows you what it actually checked.",
+    "VistaDex flips that around. Evidence first, and the decision stays with you."]},
+  {"id": "form", "chapter": "1 · Describe the idea", "lines": [
+    "Before anything's recorded, a short notice tells you what we log. Here, we'll skip recording.",
+    "Then you describe the idea the way you'd pitch it. A title, a one-line pitch, the problem, and the solution.",
+    "Our example is MinuteMate: an AI notetaker that joins your video calls and writes the minutes."]},
+  {"id": "run", "chapter": "2 · Run the screening", "lines": [
+    "Add the industry, your role, and the market you're targeting. Then hit Run.",
+    "VistaDex pulls out the claims you can actually check, and looks each one up in independent sources.",
+    "It searches a graveyard of startups that shut down, checks what Big Tech is up to, and then argues against your idea."]},
+  {"id": "mock", "chapter": "Demo mode → sample report", "lines": [
+    "This recording uses the offline demo mode, so nothing's searched live, and every claim honestly comes back unverified.",
+    "So, to see a full report, let's open the same idea from our sample set, where the sources were checked by hand."]},
+  {"id": "score", "chapter": "3 · An explainable score", "lines": [
+    "Notice that the summary tells you how much was checked, before it shows you any number.",
+    "The score itself is computed in code, not by a language model. And one tap shows you exactly how.",
+    "Every part lists its inputs, its weight, and what was searched. If there isn't enough data, it's left out, not guessed."]},
+  {"id": "claims", "chapter": "4 · Claims and evidence", "lines": [
+    "Each claim gets one of four labels. Always a word and an icon, never just a colour.",
+    "And a label needs at least two independent sources.",
+    "So here, 'no tool transcribes meetings' is contradicted. And the proof is right there, one tap away, with the exact quote."]},
+  {"id": "leads", "chapter": "5 · Leads and objections", "lines": [
+    "Similar products and failed startups show up as leads to check. Not verdicts.",
+    "And the objections get exactly the same space as the claims."]},
+  {"id": "bigtech", "chapter": "6 · Big Tech, legal, market", "lines": [
+    "Big Tech risk follows the same two-source rule.",
+    "And when the pipeline can't produce something, like the legal search here, it just says so, instead of making it up."]},
+  {"id": "close", "chapter": "Reports", "lines": [
+    "Every report you run is saved in your browser, so you can compare ideas side by side.",
+    "VistaDex never tells you an idea is good or bad. It shows you the evidence. And you decide."]},
+  {"id": "findings", "card": true, "lines": [
+    "We tested it with eighteen people, against the chatbot they normally use.",
+    "Sixteen of them said VistaDex was more honest about what it didn't know.",
+    "And the people who opened its evidence got more careful, not more confident."]},
+  {"id": "outro", "card": true, "lines": []}
+ ]
+}

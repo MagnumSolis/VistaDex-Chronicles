@@ -62,7 +62,7 @@ instead of guessing.
 Every report stays in your browser, so you can compare ideas side by side.
 
 **14. What we found**
-**[28]** people have taken part in our study so far, and visitors have run more than **[50]** live reports. Of the
+Around **30** people have taken part in our study so far, and visitors have run more than **[50]** live reports. Of the
 participants who compared VistaDex with the chatbot they normally use, nearly nine in ten said VistaDex was more
 honest about what it didn't know. And the people who opened its evidence tended to become more cautious, not more
 confident.

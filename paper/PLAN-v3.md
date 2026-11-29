@@ -354,10 +354,11 @@ disputed claim, use idea C, then E. **The final script is written only after thi
 28 study participants (18 completed both parts); 63 live pipeline runs in the `traces` export (50 since
 11 Nov; the October ones include team testing). Wording, with the brackets filled from `numbers.tex` and a fresh
 `/export?table=traces` count at render time:
-- "[28] people have taken part in our study so far, and visitors have run more than [50] live reports."
+- "Around 30 people have taken part in our study so far, and visitors have run more than [50] live reports."
+  (User's choice, 29 Nov: "around 30" for 28 enrolled; 31 study registrations in the events.)
 - The honesty result as a proportion of those who compared both tools: "nearly nine in ten" (16 of 18 = 89%).
   **Never "16 of 28"**: that would be false.
-- Findings card: "28 study participants · 50+ live reports · ~9 in 10 who compared both tools: VistaDex was more
+- Findings card: "~30 study participants · 50+ live reports · ~9 in 10 who compared both tools: VistaDex was more
   honest about what it didn't know". Teaser finding card: the same, shortened.
 - Not "50 visitors": traces carry no visitor id, and visitors who chose "Use without recording" are invisible
   by design, so only reports can be counted. The paper keeps the exact n (18 complete pairs of 28 enrolled).

@@ -301,3 +301,51 @@ Total ≈ 7–8 hours of agent time. Risks: the live-site host is not approved (
 a live run fails or times out (retry once, then use another study idea; a cache hit on a study idea is a real
 live result); Remotion cannot use the browser (fallback: compose.py in static-shot mode); the 4-page limit
 (move robustness analyses to the appendix first, then shorten related work).
+
+---
+
+## Addendum (user's second message, 29 Nov) — overrides the sections above where they differ
+
+**Tools (all MIT; cloned for reading into `S/plan/refs/`, re-clone with `git clone --depth 1` if gone):**
+- **Base the edit on `EveryInc/product-launch-video`** (Remotion scaffold + Claude Code skill). Follow its workflow:
+  storyboard table first → one still per scene (`npx remotion still`) and fix clipping/layout → full render →
+  **four critic passes on ~20 frames** (design/layout, text/readability at 720p, narrative/pacing, brand) →
+  compile one revision list → re-render. Do the critic passes inline (no subagents unless the user asks).
+  Its hard rules apply: real UI copy only, product visible within 3 s, all text readable at 720p, burned-in captions,
+  give the most screen time to the one moment only VistaDex delivers (the labelled claim with its sources).
+- **Borrow explainroo's sync idea:** run faster-whisper with `word_timestamps=True` on the final narration
+  (synthetic or the user's) and trigger highlights, cursor clicks and push-ins on the word that names them.
+  explainroo itself (`npx --yes explainroo`, docs: `explainroo docs cut`) is the fallback engine if Remotion fails.
+- `diffusionstudio/launch-video`: reference only for code-built launch videos.
+- **Do not adopt** the memex-lab skill's maximal-motion rules ("three motion properties per element", constant
+  momentum): they contradict the brand's minimal-motion rule and the user's "not overwhelming". Its Gemini TTS
+  skill is an optional voice (needs a Google AI Studio key via `request_credential` and the host
+  `generativelanguage.googleapis.com`; it sends only the script text).
+- repotovideo and shipvideo make kinetic-typography films from a repo, not UI walkthroughs: not used.
+- Galleries (unfairly.ai launch videos, okara.ai launch library, repoclip.io, openfilm.dev) are blocked by the
+  network policy. Optional: ask to allow them and write notes on 5 examples (hook, shot length, number of zooms)
+  in `S/v3/references.md`. Not required.
+
+**Camera and pacing changes:**
+- The user allows zooms and cuts as long as the result is calm. Rule: **≤ 4 push-ins**, each ≤ 1.2×, motivated by
+  text that would otherwise be unreadable, synced to the word that names it. All other Phase F rules stand.
+- Alternate tempo: two short kinetic text beats (the hook and the findings card, 300–500 ms text entrances), slow
+  readable holds everywhere else.
+- **Product within 3 s:** shot 1 becomes the hook line over the live report (dimmed to 35%), not a plain card.
+
+**Report choice (checked in the data):** live reports of the same idea differ between runs (idea E gave 3–7
+claims), so the report is not known in advance. Candidates whose live reports showed all four labels: study
+idea C (AI mock-interview platform: 5 claims, 24 sources, 6 competitors, 2 graveyard leads) and idea E
+(flatmate rent and bill splitter). Order: try MinuteMate live first; if its report lacks a contradicted or
+disputed claim, use idea C, then E. **The final script is written only after this run.**
+
+**Narration branch (the user decides; ask once, at the end of Phase E):**
+- *Own voice and face (recommended):* after E3, finalise `paper/video/SCRIPT-v3-draft.md` → `SCRIPT-v3.md` with
+  the real report details and send it to the user; pause. When their recording arrives: extract audio, denoise
+  (`afftdn`), EQ/compress, −16 LUFS; word timestamps with faster-whisper; cut to the best take per block; the
+  voice sets the timing. **Presenter layout** (the face never covers the app): app window 1440 × 810 at
+  (48, 48); a right column 384 px wide with the face in a 300 px circle (cream 6 px ring) and the chapter
+  eyebrow; captions under the window. Two deliberate moves only: the face is large beside the title in the hook,
+  shrinks into the circle as the walkthrough starts, and comes back large for the end card. It never wanders
+  around the screen.
+- *Synthetic voice:* Phase G as written (Chatterbox), or Gemini TTS if the user provides a key. Layout as in Phase F.

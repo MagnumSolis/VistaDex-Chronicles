@@ -1,114 +1,136 @@
 # What the study data shows: every telemetry stream, analysed
 
-Source: the Research Console export of 29 Nov 2026 (3,644 events, 51 sessions, 1 TEST session left out), the
-comparisons table (31 rows with the pasted chatbot answer and the full VistaDex report), the console's own analysis
-(`analysis/study_analysis.mjs`) and `paper/scripts/deep_analysis.py`. Aggregates only; participant data stays outside
-the repo. **Exploratory** marks tests that were not in the pre-specified plan. Small n throughout: read effect
-sizes and counts, not just p.
+Source: the Research Console export of 29 Nov 2026 (snapshot 23:59 UTC; 3,645 events, 51 sessions, 1 TEST session
+left out; 31 rows in the comparisons table; 63 pipeline traces). The study ran from 23 to 29 November 2026
+(study-17 to study-24). Numbers come from `analysis/study_analysis.mjs`, `paper/scripts/deep_analysis.py` and
+`paper/scripts/stats.py`; the paper's copies are in `paper/generated/numbers.tex` (regenerate with
+`paper/scripts/run_all.sh <data dir>`). Aggregates only; participant data stays outside the repo.
+**Exploratory** marks tests that were not in the pre-specified plan (docs/STUDY-PROTOCOL.md §7). Small n
+throughout: read effect sizes, CIs and counts, not just p. CIs are bootstrap 95% (10,000 resamples, seed 1).
+
+The export held one event more than the v2 analysis and no new sessions, so the results are unchanged; what is new
+is the effect sizes with CIs, the three pre-specified sensitivity analyses, Holm across the six preferences, the
+permutation test on votes, and three corrections (participant roles, study dates, TEST session in event counts).
 
 ## 1. The headline, and why "confidence change ≈ 0" is not a failure
 
 | | AI chatbot | VistaDex |
 |---|---|---|
-| Confidence before → after (18 pairs) | 53 → 39 | 54 → 53 |
+| Confidence before → after (18 complete pairs of 28 enrolled) | 53 → 39 | 54 → 53 |
 | Went down / unchanged / up | 13 / 2 / 3 | 7 / 4 / 7 |
-| Mean size of the change, either direction | 18.6 | 15.0 (n.s. difference) |
+| Change against zero (exact Wilcoxon) | p = .003 | p = .87 |
 
-VistaDex is not meant to push confidence in either direction, so "better" can't mean "moved confidence more". The
-useful question is **whether judgement followed evidence or authority**. Five patterns bear on that:
+**H1 (primary):** VistaDex minus chatbot change, median +10 points, W+ = 86, W− = 19 (14 non-zero pairs), exact
+p = .033, rank-biserial r = 0.64 [0.09, 1.00].
 
-1. **The chatbot's effect scaled with prior trust in AI** (exploratory): Spearman ρ = −0.79, p < .001 between "how much
-   do you trust AI chatbots" (asked before the chatbot part) and the chatbot's confidence change. High-trust
-   participants (≥ 5 of 7, n = 9) dropped 28 points; lower-trust participants dropped 2. For VistaDex the relation was
-   weaker and not significant (ρ = −0.43, p = .08; −5 vs +4). This is the signature of automation bias.
-2. **VistaDex's average of zero is two groups** (exploratory): participants who opened its evidence (9 of 18) lowered
-   their confidence (mean −8) and trusted it a little less (5.1 vs 5.6). Those who didn't open it raised their
-   confidence (+7). Mann-Whitney p = .08.
-3. **The labels were read**: within a run, people agreed more with confirmed than with unverified claims (9 of 13 runs,
-   p = .020). 42% of votes on contradicted claims were disagreements, against 10% on confirmed claims, and only 5 of 24
-   runs agreed with every claim.
-4. **Honesty**: 16 of 18 chose VistaDex as more honest about uncertainty (Holm-adjusted p = .008).
-5. **The counter-finding, which must be reported**: chatbot drops were larger for ideas whose VistaDex report had
-   more contradicted claims (ρ = −0.69, p = .003, n = 16; −0.82 without idea A). So the chatbot's scepticism was
-   partly warranted. VistaDex users did *not* lower confidence in proportion to contradicted claims (ρ = +0.32, n.s.):
-   claim-level evidence may not add up to an overall judgement. That argues for a synthesis line (design implication 3).
+VistaDex is not meant to push confidence either way, so "better" can't mean "moved confidence more". The useful
+question is **whether judgement followed evidence or authority**:
+
+1. **The chatbot's effect scaled with prior trust in AI** (exploratory): Spearman ρ = −0.79 [−0.89, −0.59],
+   p < .001. High-trust participants (≥ 5 of 7, n = 9) changed by −28 points, the rest by −2. For VistaDex the
+   relation was weaker, ρ = −0.43 [−0.80, 0.08], p = .078 (−5 vs +4). Prior AI *use* points the same way for the
+   chatbot (ρ = −0.46, p = .056). The signature of automation bias.
+2. **VistaDex's average of zero is two groups** (exploratory, H4 as an association): the 9 participants who opened
+   its evidence (expanded sources or opened a source page) changed by −8 and trusted it a little less (5.1 vs 5.6);
+   the 9 who didn't changed by +7. Mann-Whitney p = .083, Cliff's δ = −0.49 [−0.90, 0.01]. The same split shows
+   no difference for the chatbot (−13 vs −17, p = .76), so it is not just "careful people".
+3. **The labels were read** (H3): within a run, people agreed more with confirmed than with unverified claims in 9 of
+   13 runs (1 the other way, 3 ties; exact sign test p = .021). Permutation test on the whole status × vote table
+   (χ² = 11.5): p = .071. 42% of votes on contradicted claims were disagreements, against 10% on confirmed.
+4. **Honesty** (H5): 16 of 18 chose VistaDex as more honest about uncertainty (Holm-adjusted p = .008).
+5. **The counter-finding, which must be reported** (exploratory): chatbot drops were larger for ideas whose
+   VistaDex report had more contradicted claims (ρ = −0.69 [−0.87, −0.33], p = .003, n = 16), so the chatbot's
+   scepticism was partly warranted. Changes after VistaDex did *not* track that count (ρ = +0.32 [−0.22, 0.74]):
+   claim-level evidence may not add up to an overall judgement. That argues for a synthesis line.
 
 Without an answer key per idea, none of this is **calibration**. Filling `DEFAULT_ANSWER_KEY`
 (worker/src/research-join.js) for ideas A, B, D, E would let the console compute appropriate reliance per claim.
-That is the definitive "is it better" measure, and a few hours of team work.
 
-## 2. Correction: people did open the evidence (38% of runs, not 9%)
+## 2. Sensitivity of H1 (pre-specified in plan v3; all reported)
+
+| Analysis | n | Estimate | p | Effect [95% CI] |
+|---|---|---|---|---|
+| Primary: change, VistaDex − chatbot | 18 | median +10 | .033 | r = 0.64 [0.09, 1.00] |
+| (a) Only pairs that moved the VistaDex "before" slider | 8 | median +2 | .69 | r = 0.33 [−0.60, 1.00] |
+| (b) Confidence after instead of change | 18 | median +10 | .025 | r = 0.65 [0.16, 0.96] |
+| (c) Mixed model `confidence ~ tool × time + order + (1 | participant)`, tool × time | 18 × 4 | b = 14.2 points (SE 7.1) | .045 | [0.3, 28.0] |
+| Order check (Mann-Whitney on the difference) | 9 + 9 | | .66 | |
+| First part only (between subjects) | 9 + 9 | −16 vs −6 | .37 | δ = 0.26 |
+
+Reading: (b) and (c) agree with the primary test; (a) does not, and 10 of 18 VistaDex "before" sliders stayed at
+the default of 50. The result leans on the default-slider pairs, so it is suggestive, not established.
+Carry-over: the second part's "before" equalled the first part's "after" in only 8 of 18 pairs (mean gap +8).
+
+## 3. Secondary measures (Holm across 7)
+
+| Measure | Chatbot median [IQR] | VistaDex median [IQR] | p | Holm p | r [95% CI] |
+|---|---|---|---|---|---|
+| Confidence after (0–100) | 35 [22.5, 50] | 50 [46.2, 67.5] | .025 | .15 | 0.65 [0.16, 0.96] |
+| Trust (1–7) | 5 [4, 5] | 6 [5, 6] | .036 | .18 | 0.73 [0.25, 1.00] |
+| Useful (1–7) | 5 [4, 6] | 5 [4, 6] | .56 | 1 | 0.22 [−0.42, 0.77] |
+| Helped see what to verify (1–7) | 5 [4, 5] | 5.5 [4.2, 6] | .13 | .54 | 0.55 [−0.07, 1.00] |
+| Effort (1–7) | 4.5 [4, 5.8] | 4 [3.2, 5.8] | .65 | 1 | −0.18 [−0.78, 0.58] |
+| Sources checked, self-report (0–2) | 1 [0, 1] | 0 [0, 0.8] | .27 | .82 | −0.50 [−1.00, 0.27] |
+| Time on the part (min) | 4.3 [2.6, 6.9] | 7.2 [4.5, 9.3] | .008 | .054 | 0.70 [0.29, 0.99] |
+
+No secondary measure survives Holm. Means: trust 4.7 vs 5.3, effort 4.6 vs 4.4.
+
+## 4. Evidence use (H2): people did open the evidence (38% of runs, not 9%)
 
 The console's "evidence opened" counts only clicks out to a source page (3 runs). The events also log **"Show sources"
-presses, which expand the quoted evidence inside the report** (35 presses), and score-breakdown opens (15).
+presses, which expand the quoted evidence inside the report** (35 presses), and score-breakdown opens.
 
 | Of 32 completed VistaDex runs | Runs |
 |---|---|
 | Expanded sources in the report | 12 (38%) |
 | Opened a source page | 3 |
-| Opened "How this was calculated" | 7 (22%) |
+| Opened "How this was calculated" | 7 |
 | Any of these, or expanded a claim | 15 (47%) |
-| Of the 25 runs that reached "Your read": sources expanded or opened | 11 (44%) |
 
 Self-report misses this: 17 of 20 said they checked 0 sources after VistaDex, and 21 of 21 after the chatbot.
-Suggested console fix: count `sources_toggle` as evidence opened (TODO(team): pipeline is frozen; the console change is small).
+Suggested console fix: count `sources_toggle` as evidence opened (TODO(team): the console change is small).
 
-## 3. Validity checks
+## 5. Labels and preferences
 
-- **Default slider:** in 10 of 18 pairs the VistaDex "before" slider stayed at 50. Most of the large positive VistaDex
-  changes come from these pairs. Among the 8 who moved it, the paired difference vanishes (p = .69).
-  "Confidence after" doesn't depend on the slider and still favours VistaDex (53 vs 39, p = .025, Holm .15).
-- **Carry-over:** the second part's "before" equalled the first part's "after" in only 8 of 18 pairs (mean gap +8),
-  so people partly reset between parts.
-- **Order:** no moderation of the paired difference (p = .66). By trajectory: chatbot-first participants ended where
-  they started (+3); VistaDex-first participants ended 17 points lower, after the chatbot. Whichever tool came last
-  shaped the final judgement (p = .20, n.s.).
-- **First part only** (between subjects, no carry-over): chatbot −16 vs VistaDex −6 (p = .37, n = 9 + 9).
-- **Ideas:** 12 fixed (A 6, E 4, C 1, D 1), 6 own. The pattern is the same in both groups.
-- **Versions:** study-17 to 24; 16 pairs on counterbalanced versions (p = .052 there).
+- Agreement by status (114 latest votes, 24 runs): confirmed 74%, disputed 64%, contradicted 58%, unverified 49%.
+  Only 5 of 24 runs agreed with every claim. 17 of 23 (74%) read "unverified" as "not enough independent sources
+  either way".
+- Objections drew 50% agreement regardless of severity (high 46%, low 54%). 6 "This looks wrong" flags.
+- Six forced choices (n = 18; VistaDex / chatbot / same; exact sign test; Holm across six):
+  honest about uncertainty 16/2/0 (p = .001, Holm .008); more accurate 13/3/2 (.021, .11);
+  helped more overall 11/3/4 (.057, .23); better for deciding 11/4/3 (.12, .36);
+  showed the risks 11/5/2 (.21, .36); better evidence 9/3/6 (.15, .36).
+  The option shown first was not favoured (47 of 91 non-"same" choices, p = .83).
 
-## 4. Effort, time and reliability
+## 6. The chatbot answers (exploratory)
 
-- The VistaDex part took longer (median 7.2 vs 4.3 min, p = .008; about 1 min of that is the run), yet self-rated
-  effort was the same (4.4 vs 4.6).
-- Runs: 39 started, 32 completed, all live. Median 59 s (IQR 46–91, max 170). Four failed (three 240-s timeouts, one
-  network error) and one was cancelled.
-- Claims per run: median 5. Across 156 claims: 38% confirmed, 42% unverified, 11% contradicted, 9% disputed.
+- Median pasted answer 1,502 words, 14 links that survived the paste (VistaDex reports: median 21 sources),
+  6.0 hedges per 1,000 words; 4 of 18 answers contained an explicit verdict phrase.
+- None of length (ρ = −0.12), links (0.09), verdict phrases (0.26) or hedge rate (0.34) predicts the chatbot's
+  effect (all p ≥ .17). Prior trust in AI does (above).
+- Chatbots in complete pairs: ChatGPT 6, Claude 5, Gemini 5, Copilot 1, other 1; 13 said it searched the web.
 
-## 5. Reading behaviour
+## 7. Who and how
 
-- Graveyard and objections were reached about 29 s after the report appeared (31 runs).
-- Section timing covers only some runs (summary/profile/claims in 9 of 32): attention tracking was added mid-study,
-  so don't over-read the "28%".
-- Median time on the report screen: 171 s (screen_time); 2.8 min in the console's estimate.
-- 6 "This looks wrong" flags (2 unverified, 1 each disputed, contradicted, confirmed, and 1 medium objection).
-- Objection agreement didn't vary with severity (high 46%, medium 53%, low 54%).
+- 31 study registrations (TEST code excluded), 28 enrolled participants with a code, 18 complete pairs.
+  Complete pairs: 10 students, 5 founders, 2 investors, 1 without a role (corrects v2's "8 students, 8 founders",
+  which came from a different field); 9 in each order; 12 fixed ideas (A 6, E 4, C 1, D 1) and 6 own.
+- Runs: 39 started, 32 completed (all live), median 59 s (IQR 46–91), 4 failed (3 timeouts at 240 s, 1 network
+  error), 1 cancelled. Claims per run median 5; across 156 claims 38% confirmed, 42% unverified, 11% contradicted,
+  9% disputed.
+- Field track: 14 registrations (9 direct, 5 LinkedIn), 6 sessions with a run: descriptive only.
+- Graveyard quiz on the waiting screen: started in 13 of 39 live runs, 38% of answers correct.
 
-## 6. Who and how
+## 8. Open answers: first-pass themes (one coder; TODO(team): two coders)
 
-- Registrations: 31 study (direct), 14 field (9 direct, 5 LinkedIn). The field track yielded 6 sessions with a run:
-  descriptive only.
-- At the Welcome notice, 31 chose the walkthrough and 14 skipped. Only 7 tours started: study participants are routed
-  straight to their part. Of those, 1 finished and 3 skipped.
-- Chatbots: Claude 8, ChatGPT 6, Gemini 5, Copilot 1, other 1. 14 said the chatbot searched the web. Median pasted
-  answer: 10,700 characters (about 1,500 words). 4 of 19 answers contained an explicit verdict phrase.
-- Chatbot change by tool (small groups): Claude −30 (5), Gemini −12 (5), ChatGPT −9 (6). With web search −19 (13);
-  without −5 (3).
-- Judgement basis: "the answer" was the most common in both parts (16 chatbot, 18 VistaDex). "Sources" was ticked
-  less after VistaDex (4 vs 6), even though VistaDex users did expand sources.
-- Prior AI trust and AI use also predict the chatbot effect (ai_use ρ = −0.46, p = .06). Market familiarity predicts
-  nothing.
-- Feedback form (5): two founders and a student found it useful (objections, legal sections); one founder found the
-  score "very optimistic".
+After the chatbot, "why" answers were mostly verdicts on the idea (4: "the idea is a flop", "a pretty tarpit idea",
+"not worth investing", "the cons outweigh"). After VistaDex they named what to look into (3: competitors, legal
+problems, cons) and one found the report "very confusing". Preference reasons: structure and visual clarity (3),
+labels show what to research (1), wants more depth (1), familiarity with the chatbot (1).
 
-## 7. Graveyard quiz (waiting screen)
+## 9. What to change before more data is collected
 
-Started in 13 of 39 live runs (33%); 3 finished all three questions; 38% of answers were correct (median 6.6 s per
-answer). No link to time on the graveyard section (p = .79).
-
-## 8. What to change before more data is collected
-
-1. Force a deliberate "before" answer: start the slider unset (no default), or require a touch.
+1. Force a deliberate "before" answer: start the slider unset, or require a touch (sensitivity (a) depends on it).
 2. Count in-report source expansion as evidence opened, in the console and the paper.
 3. Fill the answer key, so appropriate reliance can be measured.
 4. Add a synthesis line that says what the contradicted claims mean for the idea, without a verdict.

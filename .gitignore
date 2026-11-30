@@ -41,3 +41,7 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/comment.cut
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.synctex.gz
+paper/scripts/__pycache__/

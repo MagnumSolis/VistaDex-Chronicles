@@ -1,88 +1,205 @@
 #!/usr/bin/env python3
-"""Figures for the paper from the analysis tables.
+"""Figures 2 and 3 of the paper, at their final printed width.
 
-    python3 paper/scripts/make_figures.py <analysis dir outside the repo>
+    python3 paper/scripts/make_figures.py <dir outside the repo> --width 5.95   # manuscript (submission)
+    python3 paper/scripts/make_figures.py <dir outside the repo> --width 7.0    # sigconf full width (preview)
 
-<analysis dir> is the --out folder of analysis/study_analysis.mjs (paired.csv, votes.csv, comparison.csv) plus
-deep_runs.csv and profile_trust.csv from paper/scripts/deep_analysis.py.
-Participant data stays outside the repository; only the rendered, aggregate figures are written to
-paper/figures/. Colours: ink and the brand-green ramp only (no status hues for votes or preferences).
+Reads <dir>/analysis/fig_pairs.csv, fig_votes.csv, fig_prefs.csv (written by stats.py). Writes only rendered,
+aggregate figures: paper/figures/fig-confidence-<w>.pdf/.png and fig-votes-prefs-<w>.pdf/.png (<w> = 595 or 700).
+LaTeX includes them at natural size (no scaling), so the 8 pt text prints at 8 pt.
+
+Encoding, the same in every figure: chatbot = #E69F00 (orange, circles), VistaDex = #0B3B2C (deep green, squares);
+series are labelled directly in ink. Claim statuses carry the product's status hue only as a small tag beside
+their written label. Votes and preferences use neutral ink tones.
 """
-import sys, os
+import sys, os, argparse, glob
 import numpy as np, pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
-A = sys.argv[1]
-# session_id,ai_trust per participant (from participant_profile events), written by the deep analysis
-PROFILE = f"{A}/profile_trust.csv"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures")
-INK, G2, G3, G4, PAPER = "#0B2E22", "#2E6B4D", "#9DBF7A", "#D9E4C8", "#F9FBF4"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": INK, "axes.labelcolor": INK,
-                     "xtick.color": INK, "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False})
-
-p = pd.read_csv(f"{A}/paired.csv"); cp = p[p.complete == True]
-v = pd.read_csv(f"{A}/votes.csv"); c = pd.read_csv(f"{A}/comparison.csv"); c = c[c.both == True]
-
-# Figure 2: (a) mean confidence before -> after per tool, (b) change vs prior trust in AI chatbots,
-# (c) VistaDex change with and without inspecting the evidence (deep_runs.csv from the deep analysis)
-import json
+import matplotlib.font_manager as fm
+from matplotlib.patches import Rectangle
 from scipy import stats
-VD, CB = INK, G3
-fig, (b1, b2, b3) = plt.subplots(1, 3, figsize=(7.0, 2.25), gridspec_kw={"width_ratios": [0.9, 1.15, 0.9]})
-for k, col, lab, off in [("chatbot", CB, "AI chatbot", -0.03), ("vistadex", VD, "VistaDex", 0.03)]:
-    m = [cp[f"{k}_pre"].mean(), cp[f"{k}_post"].mean()]
-    se = [cp[f"{k}_pre"].std() / np.sqrt(len(cp)) * 1.96, cp[f"{k}_post"].std() / np.sqrt(len(cp)) * 1.96]
-    b1.errorbar([0 + off, 1 + off], m, yerr=se, color=col, marker="o", ms=5, lw=2, capsize=3, label=lab)
-    b1.text(1.08, m[1], f"{m[1]:.0f}", va="center", fontsize=7, color=INK)
-b1.set_xticks([0, 1], ["Before", "After"]); b1.set_xlim(-0.3, 1.35); b1.set_ylim(25, 70); b1.set_ylabel("Confidence in the idea (0-100)")
-b1.legend(frameon=False, fontsize=6.5, loc="lower left"); b1.set_title("(a) Mean confidence, 95% CI", fontsize=8, loc="left", color=INK)
-prof = {}
-for line in [l for l in open(PROFILE).read().splitlines() if l]:
-    sid, tr = line.split(","); prof[sid] = int(tr)
-cp2 = cp.assign(ai=cp.sessions.astype(str).str.split(";").str[0].map(prof))
-rng = np.random.default_rng(5)
-for k, col, mk, lab in [("chatbot", CB, "o", "AI chatbot"), ("vistadex", VD, "s", "VistaDex")]:
-    x = cp2.ai + rng.uniform(-0.12, 0.12, len(cp2)); y = cp2[f"{k}_delta"]
-    b2.scatter(x, y, s=12, color=col, marker=mk, label=lab, zorder=2, edgecolor=INK if k == "chatbot" else "none", linewidth=0.3)
-    fit = np.polyfit(cp2.ai, y, 1); xs = np.array([cp2.ai.min(), cp2.ai.max()]); b2.plot(xs, np.polyval(fit, xs), color=col, lw=1.6, ls="-" if k == "chatbot" else "--")
-    r = stats.spearmanr(cp2.ai, y); b2.text(0.98, 0.97 if k == "chatbot" else 0.86, f"{lab}: ρ = {r.statistic:+.2f}", transform=b2.transAxes, ha="right", va="top", fontsize=6.5, color=INK)
-b2.axhline(0, color=INK, lw=0.6, ls=":"); b2.set_xlabel("Prior trust in AI chatbots (1-7)"); b2.set_ylabel("Confidence change")
-b2.set_title("(b) Change vs prior trust in AI", fontsize=8, loc="left", color=INK)
-R = pd.read_csv(f"{A}/deep_runs.csv"); j = cp.merge(R[["run", "sources_or_link"]], left_on="vistadex_runId", right_on="run")
-for i, (lab, g) in enumerate([("Did not open", j[~j.sources_or_link]), ("Opened evidence", j[j.sources_or_link])]):
-    x = i + rng.uniform(-0.1, 0.1, len(g)); b3.scatter(x, g.vistadex_delta, s=12, color=VD if i else G3, edgecolor=INK, linewidth=0.3, zorder=2)
-    b3.plot([i - 0.22, i + 0.22], [g.vistadex_delta.mean()] * 2, color=INK, lw=2)
-    b3.text(i, 41, f"mean {g.vistadex_delta.mean():+.0f}\nn = {len(g)}", ha="center", fontsize=6.5, color=INK)
-b3.axhline(0, color=INK, lw=0.6, ls=":"); b3.set_xticks([0, 1], ["Did not\nopen", "Opened\nevidence"]); b3.set_xlim(-0.5, 1.5); b3.set_ylim(-50, 55)
-b3.set_ylabel("VistaDex confidence change"); b3.set_title("(c) Opening the evidence", fontsize=8, loc="left", color=INK)
-fig.tight_layout(); fig.savefig(f"{OUT}/fig-confidence.pdf"); fig.savefig(f"{OUT}/fig-confidence.png", dpi=300); plt.close(fig)
 
-# Figure 3: (a) agreement by claim status, (b) preferences
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.0), gridspec_kw={"width_ratios": [1, 1.15]})
-cl = v[v["item"] == "claim"]; order = ["contradicted", "disputed", "unverified", "confirmed"]
-for i, s in enumerate(order):
-    sub = cl[cl.claim_status == s]; n = len(sub); left = 0
-    for lab, col in [("agree", INK), ("not_sure", G3), ("disagree", G4)]:
-        w = (sub.vote == lab).mean() * 100
-        a1.barh(i, w, left=left, color=col, edgecolor=PAPER, height=0.62)
-        if w >= 12: a1.text(left + w / 2, i, f"{w:.0f}%", ha="center", va="center", color=PAPER if col == INK else INK, fontsize=7)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from libertine_ttf import convert_all
+
+ap = argparse.ArgumentParser()
+ap.add_argument("dir"); ap.add_argument("--width", type=float, default=5.95)
+args = ap.parse_args()
+A = f"{args.dir}/analysis"
+W = args.width
+TAG = f"{round(W * 100):d}"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures")
+for f in glob.glob(os.path.join(convert_all(f"{args.dir}/fonts"), "*.ttf")):
+    fm.fontManager.addfont(f)
+
+INK, MUTED, GRID, PAPER = "#0B2E22", "#45584C", "#D5DCCB", "#FFFFFF"
+CHAT, VD = "#E69F00", "#0B3B2C"
+STATUS = {"confirmed": "#084BC9", "disputed": "#705713", "unverified": "#661A58", "contradicted": "#661812"}
+VOTE = {"agree": "#2E3B33", "not_sure": "#C9CFC3", "disagree": "#7F8A82"}
+VOTE_TXT = {"agree": "white", "not_sure": INK, "disagree": "white"}
+plt.rcParams.update({
+    "font.family": "LibertineFig", "font.size": 8, "pdf.fonttype": 42, "axes.titlesize": 8.5, "axes.titleweight": "bold",
+    "axes.titlelocation": "left", "axes.titlepad": 5, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
+    "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6, "xtick.major.width": 0.6,
+    "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5, "legend.frameon": False,
+    "savefig.dpi": 300, "figure.dpi": 100,
+})
+MINUS = "−"
+fmt = lambda x, d=0: (f"{x:+.{d}f}").replace("-", MINUS)
+
+
+def save(fig, name):
+    for ext in ["pdf", "png"]:
+        fig.savefig(f"{OUT}/{name}-{TAG}.{ext}", facecolor=PAPER)
+    plt.close(fig)
+
+
+def ci_mean(x):
+    x = np.asarray(x, float)
+    h = stats.t.ppf(.975, len(x) - 1) * x.std(ddof=1) / np.sqrt(len(x))
+    return x.mean(), x.mean() - h, x.mean() + h
+
+
+P = pd.read_csv(f"{A}/fig_pairs.csv")
+n = len(P)
+
+# ------------------------------------------------------------------ layout helpers (inches)
+K = W / 5.95          # horizontal stretch for the wider build; type and heights stay fixed
+
+
+def axes_in(fig, x0, y0, w, h, H):
+    return fig.add_axes([x0 * K / W, y0 / H, w * K / W, h / H])
+
+
+def title_in(fig, x0, H, letter, text):
+    fig.text(x0 * K / W, 1 - 0.06 / H, letter, fontsize=8.5, weight="bold", va="top", ha="left")
+    fig.text((x0 + 0.13) * K / W, 1 - 0.06 / H, text, fontsize=8.5, weight="bold", va="top", ha="left", linespacing=1.05)
+
+
+# ------------------------------------------------------------------ Figure 2: confidence
+H2 = 2.25
+fig = plt.figure(figsize=(W, H2))
+AY, AH = 0.50, 1.25              # axes bottom and height (in)
+axA1 = axes_in(fig, 0.42, AY, 0.80, AH, H2); axA2 = axes_in(fig, 1.30, AY, 0.80, AH, H2)
+axB = axes_in(fig, 2.74, AY, 1.22, AH, H2); axC = axes_in(fig, 4.88, AY, 1.0, AH, H2)
+rng = np.random.default_rng(1)
+for ax, tool, col, mk in [(axA1, "chatbot", CHAT, "o"), (axA2, "vistadex", VD, "s")]:
+    pre, post = P[f"{tool}_pre"].values.astype(float), P[f"{tool}_post"].values.astype(float)
+    jit = rng.uniform(-1.2, 1.2, n)
+    for a, b, j in zip(pre, post, jit):
+        ax.plot([0, 1], [a + j, b + j], color=col, lw=0.6, alpha=0.45, solid_capstyle="round", zorder=2)
+    m0, l0, h0 = ci_mean(pre); m1, l1, h1 = ci_mean(post)
+    ax.fill_between([0, 1], [l0, l1], [h0, h1], color=col, alpha=0.18, lw=0, zorder=1)
+    ax.plot([0, 1], [m0, m1], color=col, lw=2.2, zorder=3, solid_capstyle="round")
+    ax.plot([0, 1], [m0, m1], mk, color=col, ms=4.5, mec="white", mew=0.8, zorder=4)
+    ax.text(1.07, m1, f"{m1:.0f}", va="center", ha="left", fontsize=7.5, color=INK)
+    ax.text(-0.07, m0, f"{m0:.0f}", va="center", ha="right", fontsize=7.5, color=INK)
+    ax.set_xlim(-0.36, 1.36); ax.set_ylim(-2, 102)
+    ax.set_xticks([0, 1]); ax.set_xticklabels(["before", "after"])
+    ax.text(0.5, 1.02, "Chatbot" if tool == "chatbot" else "VistaDex", transform=ax.transAxes, ha="center", va="bottom", fontsize=8, color=INK)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.grid(axis="y", color=GRID, lw=0.5); ax.set_axisbelow(True)
+axA1.set_ylabel("Confidence in the idea (0–100)")
+axA2.tick_params(labelleft=False); axA2.spines["left"].set_visible(False); axA2.tick_params(axis="y", length=0)
+title_in(fig, 0.02, H2, "a", "The chatbot lowered confidence;\nVistaDex did not, on average")
+
+# (b) prior trust in AI chatbots vs change
+for tool, col, mk, dy in [("chatbot", CHAT, "o", -0.12), ("vistadex", VD, "s", 0.12)]:
+    x = P.ai_trust.values.astype(float); y = P[f"{tool}_delta"].values.astype(float)
+    axB.scatter(x + dy, y, s=13, marker=mk, color=col, edgecolor="white", linewidth=0.6, zorder=3)
+    b1, b0 = np.polyfit(x, y, 1)
+    xs = np.array([x.min() - 0.3, 7.3])
+    axB.plot(xs, b0 + b1 * xs, color=col, lw=1.6, zorder=2)
+    rho = stats.spearmanr(x, y).statistic
+    name = "Chatbot" if tool == "chatbot" else "VistaDex"
+    axB.text(7.5, b0 + b1 * 7.3, f"{name}\nρ = {rho:.2f}".replace("-", MINUS), fontsize=7.5, va="center", ha="left", color=INK, linespacing=1.0, clip_on=False)
+axB.axhline(0, color=MUTED, lw=0.6, ls=(0, (2, 2)), zorder=1)
+axB.set_xlim(0.5, 7.4); axB.set_xticks(range(1, 8)); axB.set_ylim(-52, 42)
+axB.set_xlabel("Trust in AI chatbots before the study (1–7)")
+axB.set_ylabel("Change in confidence (after − before)")
+axB.grid(axis="y", color=GRID, lw=0.5); axB.set_axisbelow(True)
+title_in(fig, 2.30, H2, "b", "The chatbot's effect grew\nwith prior trust in AI")
+
+# (c) VistaDex change by whether the evidence was opened
+groups = [(False, "Not opened"), (True, "Opened")]
+for i, (flag, lab) in enumerate(groups):
+    y = P.vistadex_delta[P.inspected == flag].values.astype(float)
+    xs = np.zeros(len(y)); seen = {}
+    for k, v in enumerate(y):
+        c = seen.get(v, 0); seen[v] = c + 1
+        xs[k] = ((c + 1) // 2) * 0.09 * (1 if c % 2 else -1)
+    axC.scatter(i + xs - 0.13, y, s=13, marker="s", color=VD, edgecolor="white", linewidth=0.6, zorder=3)
+    m, lo, hi = ci_mean(y)
+    axC.errorbar(i + 0.22, m, yerr=[[m - lo], [hi - m]], fmt="o", color=INK, ms=4, capsize=2.5, lw=1.0, zorder=4)
+    axC.text(i + 0.33, m, fmt(m), va="center", ha="left", fontsize=7.5)
+axC.axhline(0, color=MUTED, lw=0.6, ls=(0, (2, 2)), zorder=1)
+axC.set_xticks([0, 1]); axC.set_xticklabels([f"{lab}\n(n = {int((P.inspected == f).sum())})" for f, lab in groups])
+axC.set_xlim(-0.45, 1.6); axC.set_ylim(-52, 42)
+axC.set_ylabel("Change after VistaDex")
+axC.grid(axis="y", color=GRID, lw=0.5); axC.set_axisbelow(True)
+title_in(fig, 4.44, H2, "c", "Evidence openers became\nless confident")
+save(fig, "fig-confidence")
+
+# ------------------------------------------------------------------ Figure 3: labels and preferences
+V = pd.read_csv(f"{A}/fig_votes.csv").set_index("claim_status")
+PR = pd.read_csv(f"{A}/fig_prefs.csv")
+SHORT = {"pref_honesty": "Honest about uncertainty", "pref_accuracy": "More accurate", "pref_overall": "Helped more overall",
+         "pref_decision": "Better for deciding", "pref_risks": "Showed the risks", "pref_evidence": "Better evidence"}
+PR["margin"] = PR.vd - PR.cb
+PR = PR.sort_values(["margin", "vd"], ascending=[True, True]).reset_index(drop=True)
+H3 = 1.92
+fig = plt.figure(figsize=(W, H3))
+BY, BH = 0.40, 1.04
+ax1 = axes_in(fig, 0.86, BY, 1.72, BH, H3); ax2 = axes_in(fig, 4.12, BY, 1.0, BH, H3)
+order = ["confirmed", "disputed", "unverified", "contradicted"]
+for i, s in enumerate(order[::-1]):
+    row = V.loc[s]; tot = row.sum(); left = 0
+    for v in ["agree", "not_sure", "disagree"]:
+        w = 100 * row[v] / tot
+        if w > 0:
+            ax1.barh(i, w - 0.8, left=left + 0.4, height=0.64, color=VOTE[v], lw=0)
+            if w >= 8:
+                ax1.text(left + w / 2, i, f"{w:.0f}", ha="center", va="center", fontsize=7.5, color=VOTE_TXT[v])
         left += w
-    a1.text(103, i, f"n={n}", va="center", fontsize=7)
-a1.set_yticks(range(4), [s.capitalize() for s in order]); a1.set_xlim(0, 120); a1.set_xlabel("Share of claim votes (%)")
-a1.set_title("(a) Agreement with the report's status", fontsize=8, loc="left", color=INK)
-a1.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=k) for k in (INK, G3, G4)], labels=["Agree", "Not sure", "Disagree"],
-          ncol=3, fontsize=6.5, frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.32))
-qs = [("pref_honesty", "Honest about uncertainty"), ("pref_accuracy", "More accurate"), ("pref_overall", "Helped more overall"),
-      ("pref_risks", "Showed the risks"), ("pref_decision", "Better for deciding"), ("pref_evidence", "Better evidence")]
-for i, (k, lab) in enumerate(qs):
-    vc = c[k].value_counts(); vd, cb, sm = vc.get("vistadex", 0), vc.get("chatbot", 0), vc.get("same", 0)
-    a2.barh(i, -cb, color=G3, height=0.62); a2.barh(i, vd, color=INK, height=0.62)
-    a2.text(vd + 0.3, i, f"{vd}", va="center", fontsize=7); a2.text(-cb - 0.3, i, f"{cb}", va="center", ha="right", fontsize=7)
-    a2.text(19.5, i, f"same {sm}", va="center", fontsize=6.5, color=INK)
-a2.set_yticks(range(len(qs)), [l for _, l in qs]); a2.invert_yaxis(); a2.set_xlim(-8, 23); a2.axvline(0, color=INK, lw=0.6)
-a2.set_xticks([-5, 0, 5, 10, 15], ["5", "0", "5", "10", "15"]); a2.set_xlabel("← AI chatbot      participants      VistaDex →")
-a2.set_title("(b) Which tool did better? (n = 18)", fontsize=8, loc="left", color=INK)
-fig.tight_layout(); fig.savefig(f"{OUT}/fig-votes-prefs.pdf"); fig.savefig(f"{OUT}/fig-votes-prefs.png", dpi=300); plt.close(fig)
-print("figures written to", os.path.abspath(OUT))
+    ax1.add_patch(Rectangle((-0.055, i - 0.15), 0.035, 0.30, transform=ax1.get_yaxis_transform(), color=STATUS[s], clip_on=False, lw=0))
+    ax1.text(-0.08, i, s.capitalize(), ha="right", va="center", transform=ax1.get_yaxis_transform(), fontsize=8)
+    ax1.text(1.03, i, f"{int(tot)}", ha="left", va="center", transform=ax1.get_yaxis_transform(), fontsize=7.5, color=MUTED)
+ax1.text(1.03, 3.5, "votes", ha="left", va="bottom", transform=ax1.get_yaxis_transform(), fontsize=7, color=MUTED)
+ax1.set_yticks([]); ax1.spines["left"].set_visible(False)
+ax1.set_xlim(0, 100); ax1.set_xticks([0, 25, 50, 75, 100])
+ax1.set_ylim(-0.5, 3.5)
+ax1.set_xlabel("Share of votes on the claim's label (%)")
+# legend row above the bars
+lx = 0.0
+for v, lab in [("agree", "agree"), ("not_sure", "not sure"), ("disagree", "disagree")]:
+    ax1.add_patch(Rectangle((lx, 1.05), 0.045, 0.075, transform=ax1.transAxes, color=VOTE[v], clip_on=False, lw=0))
+    ax1.text(lx + 0.06, 1.085, lab, transform=ax1.transAxes, fontsize=7.5, va="center", ha="left")
+    lx += 0.06 + 0.075 + len(lab) * 0.035
+title_in(fig, 0.02, H3, "a", "Agreement followed the label:\nhighest for confirmed claims")
+
+for i, r in PR.iterrows():
+    ax2.barh(i, -r.cb, height=0.6, color=CHAT, lw=0)
+    ax2.barh(i, r.vd, height=0.6, color=VD, lw=0)
+    ax2.text(-r.cb - 0.5, i, f"{r.cb}", ha="right", va="center", fontsize=7.5)
+    ax2.text(r.vd + 0.5, i, f"{r.vd}", ha="left", va="center", fontsize=7.5)
+    hp = r.holm
+    hs = "<.001" if hp < .001 else ((f"{hp:.3f}" if hp < .01 else f"{hp:.2f}").lstrip("0") if hp < 1 else "1")
+    ax2.text(1.26, i, hs, ha="center", va="center", transform=ax2.get_yaxis_transform(), fontsize=7.5)
+    ax2.text(1.55, i, f"{r.same}", ha="center", va="center", transform=ax2.get_yaxis_transform(), fontsize=7.5, color=MUTED)
+ax2.text(1.26, len(PR) - 0.4, "Holm p", ha="center", va="bottom", transform=ax2.get_yaxis_transform(), fontsize=7, color=MUTED)
+ax2.text(1.55, len(PR) - 0.4, "same", ha="center", va="bottom", transform=ax2.get_yaxis_transform(), fontsize=7, color=MUTED)
+ax2.axvline(0, color=INK, lw=0.7)
+ax2.set_yticks(np.arange(len(PR))); ax2.set_yticklabels([SHORT[c] for c in PR.col], fontsize=8, color=INK); ax2.tick_params(axis="y", length=0, pad=10)
+ax2.spines["left"].set_visible(False)
+ax2.set_xlim(-7, 19); ax2.set_xticks([-5, 0, 5, 10, 15]); ax2.set_xticklabels(["5", "0", "5", "10", "15"])
+ax2.set_ylim(-0.55, len(PR) - 0.4)
+ax2.text(-0.8, len(PR) - 0.35, "Chatbot", ha="right", va="bottom", fontsize=7.5)
+ax2.text(0.8, len(PR) - 0.35, "VistaDex", ha="left", va="bottom", fontsize=7.5)
+npref = int(PR.vd.iloc[0] + PR.cb.iloc[0] + PR.same.iloc[0])
+ax2.set_xlabel(f"Participants choosing each (n = {npref})")
+title_in(fig, 2.92, H3, "b", "VistaDex was chosen as more\nhonest about uncertainty")
+save(fig, "fig-votes-prefs")
+print("wrote", f"fig-confidence-{TAG}", f"fig-votes-prefs-{TAG}")

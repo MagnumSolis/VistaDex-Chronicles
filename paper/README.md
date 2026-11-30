@@ -1,20 +1,50 @@
-# Paper: Evidence Before Judgement (CHI 2027 short paper draft)
+# Paper: Evidence Before Judgement (CHI 2027 Posters extended abstract)
 
-`main.tex` (ACM `acmart`, `sigconf`), `refs.bib`, `figures/`. Build with TeX Live (or upload the folder to Overleaf):
+One source (`main.tex`, ACM `acmart`), two builds:
+
+| Build | Command | Output | Format |
+|---|---|---|---|
+| submission | `./build.sh submission` | `main-submission.pdf` | `manuscript,review,anonymous`: what CHI requires; body ≤ 4 pages before references; figures at 5.95 in |
+| preview | `./build.sh preview` | `main-preview.pdf` | `sigconf`, two columns, team placeholders: the publication look, for reading and the course final report; figures at 7.0 in (`figure*`) |
+
+`./build.sh` (no argument) builds both. The switch is `\ifsubmission`, set by latexmk's `-usepretex`. In the
+submission build Table 1 sits in the appendix (the appendix does not count toward the 4 pages); in the preview it
+is in Results. Needs TeX Live with `acmart` and Linux Libertine (`texlive-publishers`, `texlive-fonts-extra`), or
+upload the folder to Overleaf with `\def\buildmode{submission}` added as the first line of `main.tex`.
+
+## Numbers and figures: one command
+
+No number is typed by hand. `scripts/stats.py` writes `generated/numbers.tex` (one `\newcommand` per number, e.g.
+`\NPairs`, `\PrimaryP`, `\TrustRhoChat`), `generated/table1.tex`, `robustness.tex`, `features.tex` and
+`numbers.json`, all aggregates. From a fresh Research Console export:
 
 ```bash
-cd paper && latexmk -pdf main.tex
+D=~/vistadex-study                       # outside the repo
+mkdir -p $D/data && cd $D/data && date -u +%FT%TZ > snapshot.txt
+for t in events comparisons traces; do
+  curl -s -H "Authorization: Bearer $EXPORT_TOKEN" -o $t.json \
+    "https://vistadex-proxy.vistadex-team.workers.dev/export?table=$t&full=1&format=json"
+done
+cd - && paper/scripts/run_all.sh $D      # analysis -> numbers -> figures (both widths) -> both PDFs
 ```
 
-Figures come from the analysis tables, which stay outside the repo:
+`run_all.sh` runs `analysis/study_analysis.mjs` (the console's own joins), `scripts/deep_analysis.py`,
+`scripts/stats.py`, `scripts/make_figures.py --width 5.95` and `--width 7.0`, `scripts/make_fig1.py`, then
+`build.sh`. Python needs numpy, pandas, scipy, statsmodels, matplotlib, pillow and fonttools.
 
-```bash
-node analysis/study_analysis.mjs ~/vistadex-study/data/events.json --out ~/vistadex-study/analysis
-python3 paper/scripts/deep_analysis.py ~/vistadex-study    # data/events.json, data/comparisons.json, analysis/
-python3 paper/scripts/make_figures.py ~/vistadex-study/analysis
-```
+- **Figures 3 and 4** (`figures/fig-confidence-<w>`, `fig-votes-prefs-<w>`, `<w>` = 595 or 700) are drawn at their
+  printed width in Linux Libertine (converted to TrueType by `scripts/libertine_ttf.py` so the PDF embeds it
+  cleanly), 7.5–8.5 pt. Chatbot = #E69F00 (orange, circles), VistaDex = #0B3B2C (deep green, squares), labelled
+  directly; status hues only as small tags beside the written status.
+- **Figure 1** (`figures/fig-report.png`) is the live site: `node scripts/capture_fig1.cjs $D/shots` opens
+  https://vistadex-app.pages.dev/, chooses "Use without recording" at the Welcome notice, opens the hand-checked
+  MinuteMate sample report and expands one claim's sources at deviceScaleFactor 2; it fails if any POST (e.g.
+  /events) was sent. `scripts/make_fig1.py $D/shots` crops it and adds the four callouts.
+- **Figure 2** (study design) is TikZ in `main.tex`.
 
-`figures/fig-report.png` is a screenshot of the hand-checked MinuteMate sample report (pitch edition, Sample reports → 15).
+Inclusion: complete pairs, TEST codes excluded, study version kept as a column. Pre-specified analyses follow
+docs/STUDY-PROTOCOL.md §7; everything else is labelled exploratory in the text. `INSIGHTS.md` is the long-form
+reading of the same numbers.
 
 ## Which track (rules read from chi2027.acm.org on 29 Nov 2026)
 
@@ -28,16 +58,13 @@ python3 paper/scripts/make_figures.py ~/vistadex-study/analysis
 | Deadline | 21 Jan 2027 AoE (notification 18 Feb) | 21 Jan 2027 AoE (notification 18 Feb) |
 
 You may submit to only one track. Recommendation: **Posters**, unless one undergraduate is sure they can travel to CHI and wants to compete.
-The draft is in single-column format, anonymous, with the body ending on page 4 (Posters limit). For SRC, remove `anonymous`
-from the class options, add the authors, and use the fifth page for stakeholder findings and the open-answer coding.
+The submission build is single-column and anonymous, with the body ending on page 4 (Posters limit). For SRC, drop `anonymous`
+from the submission class options, add the authors, and use the fifth page for stakeholder findings and the open-answer coding.
 
-## Numbers
+## Snapshot
 
-Every number in the paper comes from the Research Console export of 29 Nov 2026 (50 sessions, 18 complete pairs):
-the console's own analysis (`analysis/study_analysis.mjs`), `scripts/deep_analysis.py` (every event type: evidence
-inspection per run, prior AI trust, carry-over between parts, time on task, within-run vote discrimination), plus Holm corrections, rank-biserial effect sizes,
-robustness subsets (slider moved, fixed ideas, study-19+), Fisher/χ² tests on claim votes, and sign tests on
-preferences. Rerun on a fresh export before submitting, since data collection is still open.
+The current PDFs use the Research Console export of 29 Nov 2026 (3,645 events, 51 sessions, 18 complete pairs of
+28 enrolled). Rerun `run_all.sh` on a fresh export before submitting, since data collection is still open.
 
 ## Before submission (TODO(team), also in red in the PDF)
 
@@ -53,8 +80,8 @@ preferences. Rerun on a fresh export before submitting, since data collection is
 
 | Rubric item | Section |
 |---|---|
-| Stakeholder problem, need/requirement list, need met | Introduction (stakeholders, R1–R5), Discussion; TODO 1 |
+| Stakeholder problem, need/requirement list, need met | Introduction, Discussion; TODO 1 (the R1–R5 list was cut for the page limit; restore it from git history if the course report needs it) |
 | Strategy and why it is reasonable (literature) | Related Work, System |
-| Design decisions, pros and cons | System → Interface decisions and trade-offs |
-| Validation of the UX, test method, validity problems | Study, Results (robustness), Limitations |
-| Feasibility, extensibility, daily use, alternatives, society | Discussion → Feasibility and extensibility; graveyard ethics |
+| Design decisions, pros and cons | System (the three design rules) |
+| Validation of the UX, test method, validity problems | Study, Results (caveats), Limitations, Appendix A–B |
+| Feasibility, extensibility, daily use, alternatives, society | Not in the 4-page body any more (cut for length): add to the course report from the v2 draft (git history) |

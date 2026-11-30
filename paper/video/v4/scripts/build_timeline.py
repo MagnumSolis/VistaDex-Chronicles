@@ -41,7 +41,7 @@ def box(shot, key):
 def B(x, y, w, h): return {"x": x, "y": y, "w": w, "h": h}
 def nframes(shot): return META[shot]["frames"] - 1
 
-SH = "v3/shots4/"
+SH = "v3/shots4s/"
 shots, wipes, chapters = [], [], []
 def still(id, s, e, name, **kw): shots.append({"id": id, "start": s, "end": e, "kind": "still", "src": f"{SH}{name}/still.jpg", **kw})
 def scroll(id, s, e, name, t0, t1, **kw): shots.append({"id": id, "start": s, "end": e, "kind": "scroll", "dir": f"{SH}{name}", "segs": [{"t0": t0, "t1": t1, "f0": 0, "f1": nframes(name)}], **kw})
@@ -172,6 +172,15 @@ shots.append({"id": "end", "start": start["15"] - 0.1, "end": DUR, "kind": "end"
 
 # ---- captions: sentence chunks, <= 2 lines of <= 42 characters
 def wrap(text, n=42):
+    ws = text.split()
+    if len(text) <= n: return [text]
+    best = None
+    for c in range(1, len(ws)):
+        a, b = " ".join(ws[:c]), " ".join(ws[c:])
+        if len(a) <= n and len(b) <= n and (best is None or max(len(a), len(b)) < best[0]): best = (max(len(a), len(b)), [a, b])
+    if best: return best[1]
+    return wrap_greedy(text, n)
+def wrap_greedy(text, n=42):
     lines, cur = [], ""
     for w in text.split():
         if len(cur) + len(w) + 1 > n and cur: lines.append(cur); cur = w
@@ -183,15 +192,24 @@ for b in ORDER:
     words = W[b]["words"]; disp = NB[b]["text"].split()  # display words from the script (correct spelling), timed by ASR words
     # map display words onto ASR word timings proportionally by index
     times = [(start[b] + words[min(len(words) - 1, int(i * len(words) / len(disp)))]["t0"]) for i in range(len(disp))]
-    cur, t0 = [], None
+    # sentences -> captions; a long sentence is split into balanced parts, preferring a break after a comma
+    sents, cur = [], []
     for i, w in enumerate(disp):
-        if t0 is None: t0 = times[i]
-        cur.append(w); text = " ".join(cur)
-        last = i == len(disp) - 1
-        nxt = " ".join(cur + [disp[i + 1]]) if not last else ""
-        if last or (w[-1] in ".?!:" and len(text) > 30) or len(wrap(nxt)) > 2:
-            t1 = (times[i + 1] - 0.05) if not last else end[b] + 0.25
-            caps.append({"t0": round(t0, 3), "t1": round(t1, 3), "text": "\n".join(wrap(text))}); cur, t0 = [], None
+        cur.append(i)
+        if w[-1] in ".?!" or i == len(disp) - 1: sents.append(cur); cur = []
+    def parts(idx):
+        txt = " ".join(disp[i] for i in idx)
+        if len(wrap(txt)) <= 2: return [idx]
+        n = len(idx); best, cut = 1e9, n // 2
+        for c in range(2, n - 1):
+            left = " ".join(disp[i] for i in idx[:c]); score = abs(len(left) - len(txt) / 2) - (12 if disp[idx[c - 1]][-1] in ",:;" else 0)
+            if score < best: best, cut = score, c
+        return parts(idx[:cut]) + parts(idx[cut:])
+    for sidx in sents:
+        for pidx in parts(sidx):
+            t0 = times[pidx[0]]; lastw = pidx[-1]
+            t1 = (times[lastw + 1] - 0.05) if lastw + 1 < len(disp) else end[b] + 0.25
+            caps.append({"t0": round(t0, 3), "t1": round(t1, 3), "text": "\n".join(wrap(" ".join(disp[i] for i in pidx)))})
 tl = {"fps": FPS, "duration": round(DUR, 3), "shots": shots, "wipes": wipes, "chapters": chapters, "captions": caps,
       "showCaptions": "--no-captions" not in sys.argv}
 os.makedirs(f"{S}/remo/public", exist_ok=True)

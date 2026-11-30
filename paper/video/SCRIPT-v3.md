@@ -74,8 +74,8 @@ Every report stays in your browser, so you can compare ideas.
 
 **14. What we found** (findings card)
 Around thirty people have taken part in our study so far, and visitors have run more than sixty live reports.
-Of those who compared VistaDex with their usual chatbot, nearly nine in ten said it was more honest about what
-it didn't know. And people who opened its evidence tended to become more cautious, not more confident.
+Of those who compared VistaDex with their usual chatbot, nearly nine in ten said it was more upfront about what
+it couldn't verify. And people who opened its evidence tended to become more cautious, not more confident.
 
 **15. Close** (your face large; end card with vistadex-app.pages.dev)
 VistaDex never tells you an idea is good or bad. It shows you the evidence, and you decide.
@@ -89,7 +89,7 @@ VistaDex never tells you an idea is good or bad. It shows you the evidence, and 
 **T2.** VistaDex checks every claim against independent sources, and shows you the proof.
 
 **T3.** Nearly nine in ten of the people in our study who compared it with their chatbot said VistaDex was more
-honest about what it didn't know.
+upfront about what it couldn't verify.
 
 **T4.** VistaDex. The evidence, and you decide.
 
@@ -98,6 +98,6 @@ honest about what it didn't know.
 ## On-screen text (not read aloud)
 
 - Findings card: "~30 study participants · 60+ live reports · ~9 in 10 who compared both tools: VistaDex was
-  more honest about what it didn't know"
+  more upfront about what it couldn't verify"
 - Run caption: "Live run: 42 seconds, shortened here"
 - End card: "vistadex-app.pages.dev"

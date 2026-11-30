@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, Easing, useCurrentFrame, useVideoConfig } from "remotion";
 import "./fonts";
-import { C, F, WIN, APP_SCALE, ASSET } from "./theme";
+import { C, F, WIN, APP_SCALE, ASSET, CANVAS } from "./theme";
 import { HookCard, FindingsCard, EndCard } from "./Cards";
 
 // ---------- timeline types (all times in seconds, boxes in 1280x720 CSS px of the app) ----------
@@ -146,7 +146,7 @@ const Window: React.FC<{ children: React.ReactNode; chapter: string; chapterK: n
     <div style={{ height: WIN.bar, display: "flex", alignItems: "center", padding: "0 20px", gap: 16, color: C.onPage }}>
       <div style={{ display: "flex", gap: 8 }}>{[0, 1, 2].map(i => <div key={i} style={{ width: 11, height: 11, borderRadius: 6, background: "#4A504A" }} />)}</div>
       <div style={{ flex: 1, display: "flex", justifyContent: "center" }}>
-        <div style={{ fontFamily: F.mono, fontSize: 17, color: "#C9D2C4", background: C.charcoalRaised, borderRadius: 6, padding: "4px 18px", letterSpacing: 0.2 }}>
+        <div style={{ fontFamily: F.mono, fontSize: 16, color: "#C9D2C4", background: C.charcoalRaised, borderRadius: 6, padding: "3px 18px", letterSpacing: 0.2 }}>
           <span style={{ color: "#8E988C" }}>https://</span>vistadex-app.pages.dev
         </div>
       </div>
@@ -161,8 +161,9 @@ const Captions: React.FC<{ tl: Timeline; t: number }> = ({ tl, t }) => {
   if (!c || tl.showCaptions === false) return null;
   const a = lerp(t, [c.t0, c.t0 + 0.12, c.t1 - 0.12, c.t1], [0, 1, 1, 0]);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: WIN.y + WIN.bar + WIN.h + 10, height: 1080 - (WIN.y + WIN.bar + WIN.h) - 16, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 32, lineHeight: 1.25, color: C.onPage, textAlign: "center", maxWidth: 1250, opacity: a, whiteSpace: "pre-line" }}>{c.text}</div>
+    <div style={{ position: "absolute", left: WIN.x, width: WIN.w, bottom: 1080 - (WIN.y + WIN.bar + WIN.h) + 26, display: "flex", justifyContent: "center", opacity: a }}>
+      <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 30, lineHeight: 1.3, color: C.onPage, textAlign: "center", maxWidth: 1240, whiteSpace: "pre-line",
+        background: "rgba(35,38,35,0.92)", borderRadius: 10, padding: "10px 24px" }}>{c.text}</div>
     </div>
   );
 };
@@ -183,7 +184,7 @@ export const Demo: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const cards = visible.filter(s => s.kind === "hook" || s.kind === "findings" || s.kind === "end");
   const app = visible.filter(s => !(s.kind === "hook" || s.kind === "findings" || s.kind === "end"));
   return (
-    <AbsoluteFill style={{ background: C.page }}>
+    <AbsoluteFill style={{ background: CANVAS }}>
       <Window chapter={ch ? ch.label : ""} chapterK={chK}>
         {app.map(s => {
           const op = s.fadeIn ? lerp(t, [s.start - s.fadeIn, s.start], [0, 1], Easing.linear) : 1;

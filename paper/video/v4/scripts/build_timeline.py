@@ -13,13 +13,13 @@ for m in LOG["marks"]: MARK.setdefault(m["k"] + ("_" + m["name"] if "name" in m 
 
 # ---- assemble the voice track: block clips + gaps
 ORDER = [str(i) for i in range(1, 16)]
-GAP = {"1": 1.3, "4": 0.5, "5": 1.0, "6": 0.5, "8": 0.6, "9": 1.8, "12": 0.7, "13": 0.9, "14": 1.1}
-LEAD = 0.6; TAIL = 4.5
+GAP = {"1": 1.2, "4": 0.4, "5": 0.8, "6": 0.4, "8": 0.5, "9": 1.4, "12": 0.5, "13": 0.7, "14": 0.9}
+LEAD = 0.5; TAIL = 3.5
 start = {}; t = LEAD; clips = []
 for b in ORDER:
     start[b] = t; y, sr = sf.read(f"{S}/voice/full/{tag}/blocks/{b}.wav"); clips.append((t, y))
-    t += len(y) / sr + GAP.get(b, 0.55)
-DUR = t - GAP.get("15", 0.55) + TAIL
+    t += len(y) / sr + GAP.get(b, 0.45)
+DUR = t - GAP.get("15", 0.45) + TAIL
 voice = np.zeros(int(DUR * sr) + sr)
 for (t0, y) in clips: voice[int(t0 * sr): int(t0 * sr) + len(y)] += y
 os.makedirs(f"{S}/audio", exist_ok=True); sf.write(f"{S}/audio/voice-demo.wav", voice[: int(DUR * sr)], sr)
@@ -34,6 +34,12 @@ def at(b, word, n=1, off=0.0, edge="t0"):
             k += 1
             if k == n: return round(start[b] + w[edge] + off, 3)
     raise KeyError(f"{word} not in block {b}: {' '.join(w['w'] for w in W[b]['words'])}")
+
+def at_any(b, words, **kw):
+    for w in words:
+        try: return at(b, w, **kw)
+        except KeyError: pass
+    raise KeyError(f"{words} not in block {b}")
 
 def box(shot, key):
     m = META[shot]; bx = (m.get("boxes") or m.get("boxesAtEnd") or {})[key]
@@ -55,9 +61,9 @@ def push(t0, t1, t2, t3, b, scale=1.18): return {"t0": t0, "t1": t1, "t2": t2, "
 land = end["1"] + 0.25
 shots.append({"id": "hook", "start": 0, "end": land + 1.15, "kind": "hook", "props": {
     "img": f"{SH}01-report-top/still.jpg", "land": land,
-    "lines": [{"text": "So, you've got a startup idea.", "at": at("1", "So") - 0.05},
-              {"text": "Is it actually new?", "at": at("1", "Is")},
-              {"text": "Or has someone already tried it, and failed?", "at": at("1", "Or")}]}})
+    "lines": [{"text": "We asked an AI for six new startup ideas.", "at": at("1", "We") - 0.05},
+              {"text": "It called every one of them novel.", "at": at("1", "It")},
+              {"text": "Every one already had funded competitors.", "at": at("1", "Every", n=2)}]}})
 still("report-landed", land + 1.0, start["2"] + 0.4, "01-report-top")
 
 # 2 Problem: Home, then one slow scroll
@@ -132,14 +138,17 @@ still("src-after", tap + 0.12, start["10"], "09-sources-after",
       hl=[hl(at("9", "quote", off=-0.2), start["10"] - 0.7, Q, dim=True)])
 wipes.append(round(start["10"] - 0.1, 3))
 
-# 10 Leads: leads, scroll to the graveyard, outline cause of death and the weak overlap
-s10 = start["10"]; ls = scroll_dur("10-leads-scroll")
-still("leads", s10, at("10", "startups", off=0.1), "10-leads")
-scroll("leads-scroll", at("10", "startups", off=0.1), at("10", "killed", off=-0.3) if False else at("10", "startups", off=0.1) + ls + 0.3, "10-leads-scroll",
-       at("10", "startups", off=0.1), at("10", "startups", off=0.1) + ls)
-still("graveyard", at("10", "startups", off=0.1) + ls + 0.3, start["11"], "10-graveyard",
-      hl=[hl(at("10", "killed", off=-0.1), at("10", "Here", off=-0.2), box("10-graveyard", "cause1")),
-          hl(at("10", "weak", off=-0.1), start["11"], box("10-graveyard", "overlap1"))])
+# 10 Leads + growing graveyard: leads, scroll to the graveyard, outline cause of death, then the Home counter
+s10 = start["10"]; ls = scroll_dur("10-leads-scroll"); st = at("10", "Similar")
+still("leads", s10, st + 0.4, "10-leads")
+scroll("leads-scroll", st + 0.4, st + 0.4 + ls + 0.3, "10-leads-scroll", st + 0.4, st + 0.4 + ls)
+keeps = at("10", "keeps", off=-0.4)
+still("graveyard", st + 0.4 + ls + 0.3, keeps, "10-graveyard",
+      hl=[hl(at("10", "killed", off=-0.1), at("10", "words", off=-0.2), box("10-graveyard", "cause1")),
+          hl(at("10", "words", off=-0.1), keeps - 0.2, box("10-graveyard", "words1"))])
+GC = json.load(open(f"{S}/boxes.json"))["graveyard_counter"]
+still("gy-counter", keeps, start["11"], "02-home", fadeIn=0.3,
+      hl=[hl(at("10", "every", off=-0.2), start["11"] - 0.1, GC)])
 chapters.append({"t": s10, "label": "4 · Leads & objections"})
 
 # 11 Objections
@@ -156,19 +165,22 @@ still("legal", at("12", "where", off=-0.1), start["13"], "12-legal-rule", fadeIn
 
 # 13 Reports
 s13 = start["13"]
-still("reports", s13, start["14"] + 0.4, "13-reports", fadeIn=0.35)
+ser = at("13", "serial", off=-0.5)
+still("reports", s13, ser, "13-reports", fadeIn=0.35)
+still("use-case", ser, start["14"] + 0.4, "06-summary", fadeIn=0.35,
+      hl=[hl(at("13", "dead", off=-0.2), start["14"], box("06-summary", "score"))])
 chapters.append({"t": s13, "label": "5 · Your reports"})
 wipes.append(round(start["14"] - 0.05, 3))
 
 # 14 Findings card
 s14 = start["14"]
 shots.append({"id": "findings", "start": s14, "end": start["15"] - 0.1, "kind": "findings",
-              "props": {"tA": at("14", "30") - s14 - 0.1, "tB": at("14", "60") - s14 - 0.1, "tC": at("14", "9") - s14 - 0.1}})
+              "props": {"tA": at_any("14", ["Thirty", "30"]) - s14 - 0.1, "tB": at_any("14", ["Eighteen", "18"]) - s14 - 0.1, "tC": at_any("14", ["three", "3"]) - s14 - 0.1}})
 chapters.append({"t": s14, "label": "What we found"})
 
 # 15 End card with QR
 qr = open(f"{S}/qr.svg").read()
-shots.append({"id": "end", "start": start["15"] - 0.1, "end": DUR, "kind": "end", "fadeIn": 0.5, "props": {"qr": qr, "tag": "The evidence, and you decide."}})
+shots.append({"id": "end", "start": start["15"] - 0.1, "end": DUR, "kind": "end", "fadeIn": 0.5, "props": {"qr": qr, "tag": "Before you spend a year on an idea, spend a minute on the evidence."}})
 
 # ---- captions: sentence chunks, <= 2 lines of <= 42 characters
 def wrap(text, n=42):

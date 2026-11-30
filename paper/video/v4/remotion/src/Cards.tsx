@@ -1,6 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, Easing } from "remotion";
-import { C, F, WIN, ASSET } from "./theme";
+import { AbsoluteFill, Img, interpolate, interpolateColors, Easing } from "remotion";
+import { C, F, WIN, ASSET, CANVAS } from "./theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.65, 0, 0.35, 1);
@@ -31,12 +31,12 @@ export const HookCard: React.FC<{ t: number; dur: number; img: string; lines: { 
   const cx = WIN.x + WIN.w / 2, cy = WIN.y + (WIN.bar + WIN.h) / 2;
   const fade = L(t, [0, 0.6], [0, 1]);
   return (
-    <AbsoluteFill style={{ background: C.page, opacity: fade }}>
+    <AbsoluteFill style={{ background: interpolateColors(k, [0, 1], [C.page, CANVAS]), opacity: fade }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, perspective: 2200, perspectiveOrigin: `${cx}px ${cy - 200}px` }}>
         <div style={{ position: "absolute", left: WIN.x, top: WIN.y, width: WIN.w, height: WIN.bar + WIN.h, borderRadius: WIN.r, overflow: "hidden", background: C.charcoal,
           transform: `translateY(${(1 - k) * 60}px) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sc})`, transformOrigin: "50% 40%" }}>
           <div style={{ height: WIN.bar, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ fontFamily: F.mono, fontSize: 17, color: "#C9D2C4", background: C.charcoalRaised, borderRadius: 6, padding: "4px 18px" }}><span style={{ color: "#8E988C" }}>https://</span>vistadex-app.pages.dev</div>
+            <div style={{ fontFamily: F.mono, fontSize: 16, color: "#C9D2C4", background: C.charcoalRaised, borderRadius: 6, padding: "3px 18px" }}><span style={{ color: "#8E988C" }}>https://</span>vistadex-app.pages.dev</div>
           </div>
           <Img src={ASSET + img} style={{ width: WIN.w, height: WIN.h, display: "block" }} />
           <div style={{ position: "absolute", inset: 0, background: C.page, opacity: dim }} />
@@ -54,37 +54,36 @@ export const HookCard: React.FC<{ t: number; dur: number; img: string; lines: { 
 
 // ---- Findings: count-ups and a 10-figure row.
 const Person: React.FC<{ filled: boolean; k: number }> = ({ filled, k }) => (
-  <svg width={64} height={96} viewBox="0 0 32 48" style={{ opacity: 0.25 + 0.75 * k }}>
+  <svg width={48} height={72} viewBox="0 0 32 48" style={{ opacity: 0.25 + 0.75 * k }}>
     <circle cx={16} cy={9} r={7} fill={filled ? C.lime : "none"} stroke={filled ? C.lime : C.onPageMuted} strokeWidth={2} />
     <path d="M3 46V30c0-7 6-12 13-12s13 5 13 12v16Z" fill={filled ? C.lime : "none"} stroke={filled ? C.lime : C.onPageMuted} strokeWidth={2} strokeLinejoin="round" />
   </svg>
 );
 export const FindingsCard: React.FC<{ t: number; dur: number; tA: number; tB: number; tC: number }> = ({ t, dur, tA, tB, tC }) => {
   const out = L(t, [dur - 0.4, dur], [1, 0], ease);
-  const n1 = Math.round(L(t, [tA, tA + 1.2], [0, 30], Easing.out(Easing.cubic)));
-  const n2 = Math.round(L(t, [tB, tB + 1.2], [0, 60], Easing.out(Easing.cubic)));
+  const cnt = (to: number, at: number) => Math.round(L(t, [at, at + 1.2], [0, to], Easing.out(Easing.cubic)));
   const stat = (k: number) => ({ opacity: k, transform: `translateY(${(1 - k) * 20}px)` });
+  const big = { fontFamily: F.serif, fontSize: 132, lineHeight: 1, color: C.onPage, letterSpacing: -3 } as const;
+  const small = { fontFamily: F.sans, fontSize: 28, color: C.onPageMuted, marginTop: 10 } as const;
   return (
     <AbsoluteFill style={{ background: C.page, opacity: out }}>
-      <div style={{ position: "absolute", left: 200, top: 120, right: 200 }}>
+      <div style={{ position: "absolute", left: 160, top: 110, right: 160 }}>
         <Eyebrow style={{ opacity: L(t, [0, 0.5], [0, 1]) }}>What our study found</Eyebrow>
-        <div style={{ display: "flex", gap: 80, marginTop: 40 }}>
-          <div style={stat(L(t, [tA, tA + 0.5], [0, 1]))}>
-            <div style={{ fontFamily: F.serif, fontSize: 150, lineHeight: 1, color: C.onPage, letterSpacing: -3 }}>~{n1}</div>
-            <div style={{ fontFamily: F.sans, fontSize: 30, color: C.onPageMuted, marginTop: 10 }}>study participants so far</div>
-          </div>
-          <div style={stat(L(t, [tB, tB + 0.5], [0, 1]))}>
-            <div style={{ fontFamily: F.serif, fontSize: 150, lineHeight: 1, color: C.onPage, letterSpacing: -3 }}>{n2}+</div>
-            <div style={{ fontFamily: F.sans, fontSize: 30, color: C.onPageMuted, marginTop: 10 }}>live reports run on the site</div>
-          </div>
+        <div style={{ display: "flex", gap: 110, marginTop: 36 }}>
+          <div style={stat(L(t, [tA, tA + 0.5], [0, 1]))}><div style={big}>{cnt(30, tA)}</div><div style={small}>study participants</div></div>
+          <div style={stat(L(t, [tA + 0.4, tA + 0.9], [0, 1]))}><div style={big}>{cnt(67, tA + 0.4)}</div><div style={small}>live reports run on the site</div></div>
+          <div style={stat(L(t, [tA + 0.8, tA + 1.3], [0, 1]))}><div style={big}>{cnt(1017, tA + 0.8).toLocaleString("en-US")}</div><div style={small}>dead startups in the graveyard</div></div>
         </div>
-        <div style={{ marginTop: 70, ...stat(L(t, [tC, tC + 0.5], [0, 1])) }}>
-          <div style={{ display: "flex", gap: 22, alignItems: "flex-end" }}>
-            {Array.from({ length: 10 }).map((_, i) => <Person key={i} filled={i < 9} k={L(t, [tC + 0.3 + i * 0.09, tC + 0.6 + i * 0.09], [0, 1])} />)}
-            <div style={{ fontFamily: F.serif, fontSize: 96, lineHeight: 1, color: C.lime, marginLeft: 36, letterSpacing: -2 }}>~9 in 10</div>
+        <div style={{ marginTop: 64, ...stat(L(t, [tB, tB + 0.5], [0, 1])) }}>
+          <div style={{ display: "flex", gap: 12, alignItems: "flex-end" }}>
+            {Array.from({ length: 20 }).map((_, i) => <Person key={i} filled={i < 18} k={L(t, [tB + 0.2 + i * 0.05, tB + 0.5 + i * 0.05], [0, 1])} />)}
+            <div style={{ fontFamily: F.serif, fontSize: 92, lineHeight: 1, color: C.lime, marginLeft: 32, letterSpacing: -2 }}>18 of 20</div>
           </div>
-          <div style={{ fontFamily: F.sans, fontSize: 34, lineHeight: 1.35, color: C.onPage, marginTop: 26, maxWidth: 1300 }}>
-            of the participants who compared both tools said VistaDex was more upfront about what it couldn't verify than their usual chatbot.
+          <div style={{ fontFamily: F.sans, fontSize: 34, lineHeight: 1.35, color: C.onPage, marginTop: 24, maxWidth: 1400 }}>
+            who compared both tools said VistaDex was more honest about what it didn't know than their usual chatbot.
+          </div>
+          <div style={{ fontFamily: F.sans, fontSize: 30, color: C.onPageMuted, marginTop: 18, ...stat(L(t, [tC, tC + 0.5], [0, 1])) }}>
+            <span style={{ fontFamily: F.serif, fontSize: 44, color: C.lime, marginRight: 14 }}>3 in 4</span>found it more accurate.
           </div>
         </div>
       </div>
@@ -98,13 +97,13 @@ export const EndCard: React.FC<{ t: number; dur: number; qr: string; tag: string
   const out = L(t, [dur - 0.6, dur], [1, 0], ease);
   return (
     <AbsoluteFill style={{ background: C.page, opacity: out }}>
-      <div style={{ position: "absolute", left: 220, top: 300, opacity: a, transform: `translateY(${(1 - a) * 20}px)`, display: "flex", alignItems: "center", gap: 28 }}>
+      <div style={{ position: "absolute", left: 220, top: 260, opacity: a, transform: `translateY(${(1 - a) * 20}px)`, display: "flex", alignItems: "center", gap: 28 }}>
         <div style={{ width: 112, height: 112, borderRadius: 26, background: C.lime, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 76, color: C.onLime }}>V</div>
         <div style={{ fontFamily: F.serif, fontSize: 128, color: C.onPage, letterSpacing: -3 }}>VistaDex</div>
       </div>
-      <div style={{ position: "absolute", left: 220, top: 490, opacity: b, fontFamily: F.serif, fontSize: 64, color: C.lime, letterSpacing: -1 }}>{tag}</div>
-      <div style={{ position: "absolute", left: 220, top: 640, opacity: c, fontFamily: F.mono, fontSize: 40, color: C.onPage }}>vistadex-app.pages.dev</div>
-      <div style={{ position: "absolute", right: 220, top: 300, opacity: c, background: C.card, borderRadius: 20, padding: 26 }}>
+      <div style={{ position: "absolute", left: 220, top: 430, width: 1000, opacity: b, fontFamily: F.serif, fontSize: 62, lineHeight: 1.15, color: C.lime, letterSpacing: -1 }}>{tag}</div>
+      <div style={{ position: "absolute", left: 220, top: 700, opacity: c, fontFamily: F.mono, fontSize: 38, color: C.onPage }}>vistadex-app.pages.dev</div>
+      <div style={{ position: "absolute", right: 220, top: 290, opacity: c, background: C.card, borderRadius: 20, padding: 26 }}>
         <div dangerouslySetInnerHTML={{ __html: qr }} style={{ width: 300, height: 300 }} />
         <div style={{ fontFamily: F.sans, fontSize: 22, color: C.ink, textAlign: "center", marginTop: 12 }}>Scan to try it</div>
       </div>

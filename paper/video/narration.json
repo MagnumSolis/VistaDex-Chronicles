@@ -1,0 +1,119 @@
+{
+ "note": "Spoken words of SCRIPT-v3.md; 'tts' is the spelling sent to the voice model.",
+ "blocks": [
+  {
+   "id": "1",
+   "title": "Hook",
+   "text": "So, you've got a startup idea. Is it actually new? Or has someone already tried it, and failed?",
+   "tts": "So, you've got a startup idea. Is it actually new? Or has someone already tried it, and failed?"
+  },
+  {
+   "id": "2",
+   "title": "The Problem",
+   "text": "Most founders now ask an AI chatbot. It answers in seconds and sounds sure of itself, but it rarely shows what it checked. VistaDex works the other way round: evidence first, and you decide.",
+   "tts": "Most founders now ask an AI chatbot. It answers in seconds and sounds sure of itself, but it rarely shows what it checked. Vista Dex works the other way round: evidence first, and you decide."
+  },
+  {
+   "id": "3",
+   "title": "Consent",
+   "text": "A short notice tells you what's recorded, and you can say no. Here, we skip recording.",
+   "tts": "A short notice tells you what's recorded, and you can say no. Here, we skip recording."
+  },
+  {
+   "id": "4",
+   "title": "The Idea",
+   "text": "Describe the idea the way you'd pitch it. Our example is MinuteMate: an AI notetaker that joins your video calls and writes the minutes.",
+   "tts": "Describe the idea the way you'd pitch it. Our example is Minute Mate: an AI notetaker that joins your video calls and writes the minutes."
+  },
+  {
+   "id": "5",
+   "title": "Run",
+   "text": "Add your industry, role and market, and press Run. In under a minute, VistaDex pulls out the claims you can check, looks each one up in independent sources, searches a graveyard of startups that shut down, and checks Big Tech.",
+   "tts": "Add your industry, role and market, and press Run. In under a minute, Vista Dex pulls out the claims you can check, looks each one up in independent sources, searches a graveyard of startups that shut down, and checks Big Tech."
+  },
+  {
+   "id": "6",
+   "title": "Summary",
+   "text": "The summary says how much was checked, four claims against nine sources, before it shows any number.",
+   "tts": "The summary says how much was checked, four claims against nine sources, before it shows any number."
+  },
+  {
+   "id": "7",
+   "title": "Score",
+   "text": "That number is computed in code, not by a language model. Open the breakdown: every part shows its inputs, its weight, and what was searched. Market and defensibility lacked data, so they're left out, not guessed.",
+   "tts": "That number is computed in code, not by a language model. Open the breakdown: every part shows its inputs, its weight, and what was searched. Market and defensibility lacked data, so they're left out, not guessed."
+  },
+  {
+   "id": "8",
+   "title": "Claims",
+   "text": "Each claim gets one of four labels: confirmed, contradicted, disputed, or unverified. Always a word and an icon, never just a colour. A label needs two independent sources, so this one stays unverified: only one backed it.",
+   "tts": "Each claim gets one of four labels: confirmed, contradicted, disputed, or unverified. Always a word and an icon, never just a colour. A label needs two independent sources, so this one stays unverified: only one backed it."
+  },
+  {
+   "id": "9",
+   "title": "Sources",
+   "text": "Our first claim, \"no tool transcribes video meetings automatically\", is contradicted by three sources. They're one tap away, so you can read each quote yourself.",
+   "tts": "Our first claim, no tool transcribes video meetings automatically, is contradicted by three sources. They're one tap away, so you can read each quote yourself."
+  },
+  {
+   "id": "10",
+   "title": "Leads To Check",
+   "text": "Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. Here the overlap is weak, and it says so.",
+   "tts": "Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. Here the overlap is weak, and it says so."
+  },
+  {
+   "id": "11",
+   "title": "Objections",
+   "text": "Objections get the same space as the claims.",
+   "tts": "Objections get the same space as the claims."
+  },
+  {
+   "id": "12",
+   "title": "Big Tech And Gaps",
+   "text": "Big Tech risk follows the same two-source rule. And where only one source names something, like this consent law, it tells you to check it.",
+   "tts": "Big Tech risk follows the same two-source rule. And where only one source names something, like this consent law, it tells you to check it."
+  },
+  {
+   "id": "13",
+   "title": "Reports",
+   "text": "Every report stays in your browser, so you can compare ideas.",
+   "tts": "Every report stays in your browser, so you can compare ideas."
+  },
+  {
+   "id": "14",
+   "title": "What We Found",
+   "text": "Around thirty people have taken part in our study so far, and visitors have run more than sixty live reports. Of those who compared VistaDex with their usual chatbot, nearly nine in ten said it was more upfront about what it couldn't verify. And people who opened its evidence tended to become more cautious, not more confident.",
+   "tts": "Around thirty people have taken part in our study so far, and visitors have run more than sixty live reports. Of those who compared Vista Dex with their usual chatbot, nearly nine in ten said it was more upfront about what it couldn't verify. And people who opened its evidence tended to become more cautious, not more confident."
+  },
+  {
+   "id": "15",
+   "title": "Close",
+   "text": "VistaDex never tells you an idea is good or bad. It shows you the evidence, and you decide.",
+   "tts": "Vista Dex never tells you an idea is good or bad. It shows you the evidence, and you decide."
+  },
+  {
+   "id": "T1",
+   "title": "Teaser Line",
+   "text": "Is your startup idea new? Or has it already died once?",
+   "tts": "Is your startup idea new? Or has it already died once?"
+  },
+  {
+   "id": "T2",
+   "title": "Teaser Line",
+   "text": "VistaDex checks every claim against independent sources, and shows you the proof.",
+   "tts": "Vista Dex checks every claim against independent sources, and shows you the proof."
+  },
+  {
+   "id": "T3",
+   "title": "Teaser Line",
+   "text": "Nearly nine in ten of the people in our study who compared it with their chatbot said VistaDex was more upfront about what it couldn't verify.",
+   "tts": "Nearly nine in ten of the people in our study who compared it with their chatbot said Vista Dex was more upfront about what it couldn't verify."
+  },
+  {
+   "id": "T4",
+   "title": "Teaser Line",
+   "text": "VistaDex. The evidence, and you decide.",
+   "tts": "Vista Dex. The evidence, and you decide."
+  }
+ ]
+}

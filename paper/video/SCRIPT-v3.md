@@ -1,9 +1,52 @@
 # Demo script v3 (final: about 2 min 35 s, about 400 words)
 
-This replaces `SCRIPT-v3-draft.md`. Every line now matches the live report recorded on vistadex-app.pages.dev
-on 30 Nov 2026: **MinuteMate**, a live run that took 42 seconds. The report has 4 claims checked against
-9 independent sources, a score of 51, 2 contradicted claims, 1 confirmed and 1 unverified, 2 similar products,
-3 shut-down startups, 5 objections, and medium Big Tech risk.
+This replaces `SCRIPT-v3-draft.md`. Every line now matches the live report recorded on vistadex-app.pages.dev on 30 Nov 2026: **MinuteMate**, a live run that took 42 seconds. The report has 4 claims checked against 9 independent sources, a score of 51, 2 contradicted claims, 1 confirmed and 1 unverified, 2 similar products, 3 shut-down startups, 5 objections, and medium Big Tech risk.
+
+**How to read:** read the plain text only. The grey tag at the start of each paragraph (like `1 · HOOK`) is a label, not spoken. Pause about 2 seconds after each paragraph. For a scrolling prompter, open `teleprompter.html` instead (recording tips at the bottom of this file).
+
+## Demo
+
+`1 · HOOK`  So, you've got a startup idea. Is it actually new? Or has someone already tried it, and failed?
+
+`2 · THE PROBLEM`  Most founders now ask an AI chatbot. It answers in seconds and sounds sure of itself, but it rarely shows what it checked. VistaDex works the other way round: evidence first, and you decide.
+
+`3 · CONSENT`  A short notice tells you what's recorded, and you can say no. Here, we skip recording.
+
+`4 · THE IDEA`  Describe the idea the way you'd pitch it. Our example is MinuteMate: an AI notetaker that joins your video calls and writes the minutes.
+
+`5 · RUN`  Add your industry, role and market, and press Run. In under a minute, VistaDex pulls out the claims you can check, looks each one up in independent sources, searches a graveyard of startups that shut down, and checks Big Tech.
+
+`6 · SUMMARY`  The summary says how much was checked, four claims against nine sources, before it shows any number.
+
+`7 · SCORE`  That number is computed in code, not by a language model. Open the breakdown: every part shows its inputs, its weight, and what was searched. Market and defensibility lacked data, so they're left out, not guessed.
+
+`8 · CLAIMS`  Each claim gets one of four labels: confirmed, contradicted, disputed, or unverified. Always a word and an icon, never just a colour. A label needs two independent sources, so this one stays unverified: only one backed it.
+
+`9 · SOURCES`  Our first claim, "no tool transcribes video meetings automatically", is contradicted by three sources. They're one tap away, so you can read each quote yourself.
+
+`10 · LEADS TO CHECK`  Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. Here the overlap is weak, and it says so.
+
+`11 · OBJECTIONS`  Objections get the same space as the claims.
+
+`12 · BIG TECH AND GAPS`  Big Tech risk follows the same two-source rule. And where only one source names something, like this consent law, it tells you to check it.
+
+`13 · REPORTS`  Every report stays in your browser, so you can compare ideas.
+
+`14 · WHAT WE FOUND`  Around thirty people have taken part in our study so far, and visitors have run more than sixty live reports. Of those who compared VistaDex with their usual chatbot, nearly nine in ten said it was more upfront about what it couldn't verify. And people who opened its evidence tended to become more cautious, not more confident.
+
+`15 · CLOSE`  VistaDex never tells you an idea is good or bad. It shows you the evidence, and you decide.
+
+## Teaser (record right after the demo)
+
+`T1 · TEASER LINE`  Is your startup idea new? Or has it already died once?
+
+`T2 · TEASER LINE`  VistaDex checks every claim against independent sources, and shows you the proof.
+
+`T3 · TEASER LINE`  Nearly nine in ten of the people in our study who compared it with their chatbot said VistaDex was more upfront about what it couldn't verify.
+
+`T4 · TEASER LINE`  VistaDex. The evidence, and you decide.
+
+---
 
 ## How to record (phone or laptop is fine)
 
@@ -22,199 +65,27 @@ on 30 Nov 2026: **MinuteMate**, a live run that took 42 seconds. The report has 
 - Talk as you would to a friend across the table, a little slower than normal. Smile on the first and last lines.
 - Send the file as it is (upload it here, or a Google Drive link). Don't edit it.
 
----
-
-## Demo (blocks 1–15)
-
----
-
-### 1 · Hook
-
-*On screen: your face large; the live report dimmed behind the title. (Not read aloud.)*
-
-> So, you've got a startup idea.
->
-> Is it actually new?
->
-> Or has someone already tried it, and failed?
-
----
-
-### 2 · The problem
-
-*On screen: Home page. (Not read aloud.)*
-
-> Most founders now ask an AI chatbot.
->
-> It answers in seconds and sounds sure of itself, but it rarely shows what it checked.
->
-> VistaDex works the other way round: evidence first, and you decide.
-
----
-
-### 3 · Consent
-
-*On screen: Welcome notice. (Not read aloud.)*
-
-> A short notice tells you what's recorded, and you can say no.
->
-> Here, we skip recording.
-
----
-
-### 4 · The idea
-
-*On screen: form, typed live. (Not read aloud.)*
-
-> Describe the idea the way you'd pitch it.
->
-> Our example is MinuteMate: an AI notetaker that joins your video calls and writes the minutes.
-
----
-
-### 5 · Run
-
-*On screen: progress. (Not read aloud.)*
-
-> Add your industry, role and market, and press Run.
->
-> In under a minute, VistaDex pulls out the claims you can check, looks each one up in independent sources, searches a graveyard of startups that shut down, and checks Big Tech.
-
----
-
-### 6 · Summary
-
-*On screen: the report summary. (Not read aloud.)*
-
-> The summary says how much was checked, four claims against nine sources, before it shows any number.
-
----
-
-### 7 · Score
-
-*On screen: "How this was calculated" opens. (Not read aloud.)*
-
-> That number is computed in code, not by a language model.
->
-> Open the breakdown: every part shows its inputs, its weight, and what was searched.
->
-> Market and defensibility lacked data, so they're left out, not guessed.
-
----
-
-### 8 · Claims
-
-*On screen: the claims list. (Not read aloud.)*
-
-> Each claim gets one of four labels: confirmed, contradicted, disputed, or unverified.
->
-> Always a word and an icon, never just a colour.
->
-> A label needs two independent sources, so this one stays unverified: only one backed it.
-
----
-
-### 9 · Sources
-
-*On screen: Show sources on claim 1. (Not read aloud.)*
-
-> Our first claim, "no tool transcribes video meetings automatically", is contradicted by three sources.
->
-> They're one tap away, so you can read each quote yourself.
-
----
-
-### 10 · Leads to check
-
-*On screen: Leads to check. (Not read aloud.)*
-
-> Similar products and startups that shut down appear as leads to check, with what killed them and the words you share.
->
-> Here the overlap is weak, and it says so.
-
----
-
-### 11 · Objections
-
-*On screen: Objections. (Not read aloud.)*
-
-> Objections get the same space as the claims.
-
----
-
-### 12 · Big Tech and gaps
-
-*On screen: Big Tech risk, then Legal and Market. (Not read aloud.)*
-
-> Big Tech risk follows the same two-source rule.
->
-> And where only one source names something, like this consent law, it tells you to check it.
-
----
-
-### 13 · Reports
-
-*On screen: Reports page. (Not read aloud.)*
-
-> Every report stays in your browser, so you can compare ideas.
-
----
-
-### 14 · What we found
-
-*On screen: findings card. (Not read aloud.)*
-
-> Around thirty people have taken part in our study so far, and visitors have run more than sixty live reports.
->
-> Of those who compared VistaDex with their usual chatbot, nearly nine in ten said it was more upfront about what it couldn't verify.
->
-> And people who opened its evidence tended to become more cautious, not more confident.
-
----
-
-### 15 · Close
-
-*On screen: your face large; end card with vistadex-app.pages.dev. (Not read aloud.)*
-
-> VistaDex never tells you an idea is good or bad.
->
-> It shows you the evidence, and you decide.
-
----
-
-## Teaser (blocks T1–T4, 30 seconds; record them right after the demo)
-
----
-
-### T1 · Teaser line
-
-> Is your startup idea new?
->
-> Or has it already died once?
-
----
-
-### T2 · Teaser line
-
-> VistaDex checks every claim against independent sources, and shows you the proof.
-
----
-
-### T3 · Teaser line
-
-> Nearly nine in ten of the people in our study who compared it with their chatbot said VistaDex was more upfront about what it couldn't verify.
-
----
-
-### T4 · Teaser line
-
-> VistaDex.
->
-> The evidence, and you decide.
-
----
-
-## On-screen text (not read aloud)
+## For the edit (not read aloud)
+
+| Block | On screen |
+|---|---|
+| 1 Hook | your face large; the live report dimmed behind the title |
+| 2 The problem | Home page |
+| 3 Consent | Welcome notice |
+| 4 The idea | form, typed live |
+| 5 Run | progress |
+| 6 Summary | the report summary |
+| 7 Score | "How this was calculated" opens |
+| 8 Claims | the claims list |
+| 9 Sources | Show sources on claim 1 |
+| 10 Leads to check | Leads to check |
+| 11 Objections | Objections |
+| 12 Big Tech and gaps | Big Tech risk, then Legal and Market |
+| 13 Reports | Reports page |
+| 14 What we found | findings card |
+| 15 Close | your face large; end card with vistadex-app.pages.dev |
+
+On-screen text:
 
 - Findings card: "~30 study participants · 60+ live reports · ~9 in 10 who compared both tools: VistaDex was
   more upfront about what it couldn't verify"

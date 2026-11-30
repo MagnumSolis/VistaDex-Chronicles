@@ -1,17 +1,17 @@
 {
- "note": "Spoken words of SCRIPT-v3.md; 'tts' is the spelling sent to the voice model.",
+ "note": "Spoken words of SCRIPT-v5.md; 'tts' is the spelling sent to the voice model.",
  "blocks": [
   {
    "id": "1",
    "title": "Hook",
-   "text": "So, you've got a startup idea. Is it actually new? Or has someone already tried it, and failed?",
-   "tts": "So, you've got a startup idea. Is it actually new? Or has someone already tried it, and failed?"
+   "text": "We asked an AI for six new startup ideas. It called every one of them novel. Every one already had funded competitors.",
+   "tts": "We asked an AI for six new startup ideas. It called every one of them novel. Every one already had funded competitors."
   },
   {
    "id": "2",
    "title": "The Problem",
-   "text": "Most founders now ask an AI chatbot. It answers in seconds and sounds sure of itself, but it rarely shows what it checked. VistaDex works the other way round: evidence first, and you decide.",
-   "tts": "Most founders now ask an AI chatbot. It answers in seconds and sounds sure of itself, but it rarely shows what it checked. Vista Dex works the other way round: evidence first, and you decide."
+   "text": "Chatbots are fast, and agreeable: they tend to tell you what you want to hear, without showing what they checked. So we built VistaDex, the honest second opinion. It checks every claim against independent sources, and shows you the proof.",
+   "tts": "Chatbots are fast, and agreeable: they tend to tell you what you want to hear, without showing what they checked. So we built Vista Dex, the honest second opinion. It checks every claim against independent sources, and shows you the proof."
   },
   {
    "id": "3",
@@ -57,9 +57,9 @@
   },
   {
    "id": "10",
-   "title": "Leads To Check",
-   "text": "Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. Here the overlap is weak, and it says so.",
-   "tts": "Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. Here the overlap is weak, and it says so."
+   "title": "The Graveyard",
+   "text": "Then the graveyard. Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. And the graveyard keeps growing: every two hours, VistaDex looks for startups that have shut down, and adds one only when two independent sources confirm it. Over a thousand so far.",
+   "tts": "Then the graveyard. Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. And the graveyard keeps growing: every two hours, Vista Dex looks for startups that have shut down, and adds one only when two independent sources confirm it. Over a thousand so far."
   },
   {
    "id": "11",
@@ -75,45 +75,45 @@
   },
   {
    "id": "13",
-   "title": "Reports",
-   "text": "Every report stays in your browser, so you can compare ideas.",
-   "tts": "Every report stays in your browser, so you can compare ideas."
+   "title": "Who It's For",
+   "text": "Every report stays in your browser, so you can compare ideas side by side. If you're a serial founder with ten ideas and time for one, you can rule out the dead ends in minutes, and spend your months on the one that holds up.",
+   "tts": "Every report stays in your browser, so you can compare ideas side by side. If you're a serial founder with ten ideas and time for one, you can rule out the dead ends in minutes, and spend your months on the one that holds up."
   },
   {
    "id": "14",
    "title": "What We Found",
-   "text": "Around thirty people have taken part in our study so far, and visitors have run more than sixty live reports. Of those who compared VistaDex with their usual chatbot, nearly nine in ten said it was more upfront about what it couldn't verify. And people who opened its evidence tended to become more cautious, not more confident.",
-   "tts": "Around thirty people have taken part in our study so far, and visitors have run more than sixty live reports. Of those who compared Vista Dex with their usual chatbot, nearly nine in ten said it was more upfront about what it couldn't verify. And people who opened its evidence tended to become more cautious, not more confident."
+   "text": "Thirty people took part in our study. Twenty compared VistaDex with the chatbot they normally use. Eighteen of them said VistaDex was more honest about what it didn't know, and three in four found it more accurate.",
+   "tts": "Thirty people took part in our study. Twenty compared Vista Dex with the chatbot they normally use. Eighteen of them said Vista Dex was more honest about what it didn't know, and three in four found it more accurate."
   },
   {
    "id": "15",
    "title": "Close",
-   "text": "VistaDex never tells you an idea is good or bad. It shows you the evidence, and you decide.",
-   "tts": "Vista Dex never tells you an idea is good or bad. It shows you the evidence, and you decide."
+   "text": "VistaDex doesn't tell you your idea is great. It shows you what's true. Before you spend a year on an idea, spend a minute on the evidence.",
+   "tts": "Vista Dex doesn't tell you your idea is great. It shows you what's true. Before you spend a year on an idea, spend a minute on the evidence."
   },
   {
    "id": "T1",
    "title": "Teaser Line",
-   "text": "Is your startup idea new? Or has it already died once?",
-   "tts": "Is your startup idea new? Or has it already died once?"
+   "text": "We asked an AI for six new startup ideas. Every one already existed.",
+   "tts": "We asked an AI for six new startup ideas. Every one already existed."
   },
   {
    "id": "T2",
    "title": "Teaser Line",
-   "text": "VistaDex checks every claim against independent sources, and shows you the proof.",
-   "tts": "Vista Dex checks every claim against independent sources, and shows you the proof."
+   "text": "VistaDex checks every claim in your idea against independent sources, and a graveyard of over a thousand dead startups.",
+   "tts": "Vista Dex checks every claim in your idea against independent sources, and a graveyard of over a thousand dead startups."
   },
   {
    "id": "T3",
    "title": "Teaser Line",
-   "text": "Nearly nine in ten of the people in our study who compared it with their chatbot said VistaDex was more upfront about what it couldn't verify.",
-   "tts": "Nearly nine in ten of the people in our study who compared it with their chatbot said Vista Dex was more upfront about what it couldn't verify."
+   "text": "In our study, nine in ten people said it was more honest than their usual chatbot.",
+   "tts": "In our study, nine in ten people said it was more honest than their usual chatbot."
   },
   {
    "id": "T4",
    "title": "Teaser Line",
-   "text": "VistaDex. The evidence, and you decide.",
-   "tts": "Vista Dex. The evidence, and you decide."
+   "text": "Before you spend a year on an idea, spend a minute on the evidence.",
+   "tts": "Before you spend a year on an idea, spend a minute on the evidence."
   }
  ]
 }

@@ -45,7 +45,11 @@ The public demo is a product, not the study: the Welcome screen is a transparenc
 - **TODO: survey item sign-off.** The 5 Likert items are drafts (`SURVEY.signedOff = false`). Retired with the study UI in public-1.
 - **TODO: feedback question wording** (public-1). `FEEDBACK.signedOff = false`; `npm run prelaunch` blocks until it is approved.
 
-## study_version 2026-11-study-24 (codes read from what was typed; console pairs fixed: CURRENT)
+## study_version 2026-11-study-25 (header shadow: CURRENT)
+
+Bumped because the visitor-facing UI changed (decision: 2026-12-01, team request while making the demo video). The sticky desktop header bar now has a drop shadow, so it no longer blends into cream report panels that scroll under it. Visual only: no new events, payload keys or controls.
+
+## study_version 2026-11-study-24 (codes read from what was typed; console pairs fixed)
 
 Bumped because the stored participant code can change (decision: 2026-11-28, fix/console-pairs, after the 28 Nov data check). No new events or payload keys.
 

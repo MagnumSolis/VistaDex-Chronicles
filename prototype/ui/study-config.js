@@ -16,7 +16,8 @@
 // study-22 = study idea C retired (its live run took longer than the client waits), idea E added; preset ideas A, B, D, E.
 // study-23 = claims about the founder's own product (features, price) are no longer web-checked; every claim is searched and judged with the idea and its target markets; study ideas shown as A, B, C, D (stored keys A, B, D, E).
 // study-24 = the participant code is read from what was typed ("Its P50" is saved as P50); console: TEST codes left out of Paired study, a code finished in two browsers counts as two participants.
-export const STUDY_VERSION = "2026-11-study-24";
+// study-25 = the sticky desktop header bar gets a drop shadow so it stays distinct from cream panels scrolling under it (visual only).
+export const STUDY_VERSION = "2026-11-study-25";
 
 // ── Open decisions for the team (not decided in code). Shown to participants as bracketed
 // placeholders so an unfinished value can't go unnoticed. Replace before the study starts.

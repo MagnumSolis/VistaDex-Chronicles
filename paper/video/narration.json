@@ -1,0 +1,119 @@
+{
+ "note": "Spoken words of SCRIPT-v5.md; 'tts' is the spelling sent to the voice model.",
+ "blocks": [
+  {
+   "id": "1",
+   "title": "Hook",
+   "text": "We asked an AI for six new startup ideas. It called every one of them novel. Every one already had funded competitors.",
+   "tts": "We asked an AI for six new startup ideas. It called every one of them novel. Every one already had funded competitors."
+  },
+  {
+   "id": "2",
+   "title": "The Problem",
+   "text": "Chatbots are fast, and agreeable: they tend to tell you what you want to hear, without showing what they checked. So we built VistaDex, the honest second opinion. It checks every claim against independent sources, and shows you the proof.",
+   "tts": "Chatbots are fast, and agreeable: they tend to tell you what you want to hear, without showing what they checked. So we built Vista Dex, the honest second opinion. It checks every claim against independent sources, and shows you the proof."
+  },
+  {
+   "id": "3",
+   "title": "Consent",
+   "text": "A short notice tells you what's recorded, and you can say no. Here, we skip recording.",
+   "tts": "A short notice tells you what's recorded, and you can say no. Here, we skip recording."
+  },
+  {
+   "id": "4",
+   "title": "The Idea",
+   "text": "Describe the idea the way you'd pitch it. Our example is MinuteMate: an AI notetaker that joins your video calls and writes the minutes.",
+   "tts": "Describe the idea the way you'd pitch it. Our example is Minute Mate: an AI notetaker that joins your video calls and writes the minutes."
+  },
+  {
+   "id": "5",
+   "title": "Run",
+   "text": "Add your industry, role and market, and press Run. In under a minute, VistaDex pulls out the claims you can check, looks each one up in independent sources, searches a graveyard of startups that shut down, and checks Big Tech.",
+   "tts": "Add your industry, role and market, and press Run. In under a minute, Vista Dex pulls out the claims you can check, looks each one up in independent sources, searches a graveyard of startups that shut down, and checks Big Tech."
+  },
+  {
+   "id": "6",
+   "title": "Summary",
+   "text": "The summary says how much was checked, four claims against nine sources, before it shows any number.",
+   "tts": "The summary says how much was checked, four claims against nine sources, before it shows any number."
+  },
+  {
+   "id": "7",
+   "title": "Score",
+   "text": "That number is computed in code, not by a language model. Open the breakdown: every part shows its inputs, its weight, and what was searched. Market and defensibility lacked data, so they're left out, not guessed.",
+   "tts": "That number is computed in code, not by a language model. Open the breakdown: every part shows its inputs, its weight, and what was searched. Market and defensibility lacked data, so they're left out, not guessed."
+  },
+  {
+   "id": "8",
+   "title": "Claims",
+   "text": "Each claim gets one of four labels: confirmed, contradicted, disputed, or unverified. Always a word and an icon, never just a colour. A label needs two independent sources, so this one stays unverified: only one backed it.",
+   "tts": "Each claim gets one of four labels: confirmed, contradicted, disputed, or unverified. Always a word and an icon, never just a colour. A label needs two independent sources, so this one stays unverified: only one backed it."
+  },
+  {
+   "id": "9",
+   "title": "Sources",
+   "text": "Our first claim, \"no tool transcribes video meetings automatically\", is contradicted by three sources. They're one tap away, so you can read each quote yourself.",
+   "tts": "Our first claim, no tool transcribes video meetings automatically, is contradicted by three sources. They're one tap away, so you can read each quote yourself."
+  },
+  {
+   "id": "10",
+   "title": "The Graveyard",
+   "text": "Then the graveyard. Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. And the graveyard keeps growing: every two hours, VistaDex looks for startups that have shut down, and adds one only when two independent sources confirm it. Over a thousand so far.",
+   "tts": "Then the graveyard. Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. And the graveyard keeps growing: every two hours, Vista Dex looks for startups that have shut down, and adds one only when two independent sources confirm it. Over a thousand so far."
+  },
+  {
+   "id": "11",
+   "title": "Objections",
+   "text": "Objections get the same space as the claims.",
+   "tts": "Objections get the same space as the claims."
+  },
+  {
+   "id": "12",
+   "title": "Big Tech And Gaps",
+   "text": "Big Tech risk follows the same two-source rule. And where only one source names something, like this consent law, it tells you to check it.",
+   "tts": "Big Tech risk follows the same two-source rule. And where only one source names something, like this consent law, it tells you to check it."
+  },
+  {
+   "id": "13",
+   "title": "Who It's For",
+   "text": "Every report stays in your browser, so you can compare ideas side by side. If you're a serial founder with ten ideas and time for one, you can rule out the dead ends in minutes, and spend your months on the one that holds up.",
+   "tts": "Every report stays in your browser, so you can compare ideas side by side. If you're a serial founder with ten ideas and time for one, you can rule out the dead ends in minutes, and spend your months on the one that holds up."
+  },
+  {
+   "id": "14",
+   "title": "What We Found",
+   "text": "Thirty people took part in our study. Twenty compared VistaDex with the chatbot they normally use. Eighteen of them said VistaDex was more honest about what it didn't know, and three in four found it more accurate.",
+   "tts": "Thirty people took part in our study. Twenty compared Vista Dex with the chatbot they normally use. Eighteen of them said Vista Dex was more honest about what it didn't know, and three in four found it more accurate."
+  },
+  {
+   "id": "15",
+   "title": "Close",
+   "text": "VistaDex doesn't tell you your idea is great. It shows you what's true. Before you spend a year on an idea, spend a minute on the evidence.",
+   "tts": "Vista Dex doesn't tell you your idea is great. It shows you what's true. Before you spend a year on an idea, spend a minute on the evidence."
+  },
+  {
+   "id": "T1",
+   "title": "Teaser Line",
+   "text": "We asked an AI for six new startup ideas. Every one already existed.",
+   "tts": "We asked an AI for six new startup ideas. Every one already existed."
+  },
+  {
+   "id": "T2",
+   "title": "Teaser Line",
+   "text": "VistaDex checks every claim in your idea against independent sources, and a graveyard of over a thousand dead startups.",
+   "tts": "Vista Dex checks every claim in your idea against independent sources, and a graveyard of over a thousand dead startups."
+  },
+  {
+   "id": "T3",
+   "title": "Teaser Line",
+   "text": "In our study, nine in ten people said it was more honest than their usual chatbot.",
+   "tts": "In our study, nine in ten people said it was more honest than their usual chatbot."
+  },
+  {
+   "id": "T4",
+   "title": "Teaser Line",
+   "text": "Before you spend a year on an idea, spend a minute on the evidence.",
+   "tts": "Before you spend a year on an idea, spend a minute on the evidence."
+  }
+ ]
+}

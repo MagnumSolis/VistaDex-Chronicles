@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VistaDex demo: teleprompter</title>
+<style>
+:root{--size:44px}
+html,body{margin:0;background:#0B3B2C;color:#EEF2E2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bar{position:fixed;top:0;left:0;right:0;z-index:2;background:#144A38;color:#EEF2E2;font-size:15px;padding:8px 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+#bar b{color:#CBEF6A}#bar button{font:inherit;background:#CBEF6A;color:#0B2E22;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+#guide{position:fixed;left:8px;top:calc(30vh - 12px);width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:18px solid #CBEF6A;pointer-events:none;z-index:1}
+main{max-width:1100px;margin:0 auto;padding:30vh 32px 80vh}
+section{display:grid;grid-template-columns:120px 1fr;gap:24px;margin:0 0 1.1em}
+.tag{font-size:14px;line-height:1.3;color:#B5CCBC;text-transform:uppercase;letter-spacing:.08em;padding-top:.6em;text-align:right}
+p{margin:0;font-size:var(--size);line-height:1.35}
+h2{font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#CBEF6A;margin:2em 0 1em 144px}
+@media (max-width:700px){section{grid-template-columns:1fr;gap:4px}.tag{text-align:left;padding:0}h2{margin-left:0}}
+</style></head><body>
+<div id="bar"><button id="go">Start (space)</button><span>Speed <b id="sp"></b> <button id="slow">−</button> <button id="fast">+</button> (↓ ↑ keys)</span>
+<span>Text <button id="small">A−</button> <button id="big">A+</button></span><span>Read the big text only. Grey labels are not spoken. Pause about 2 s between blocks.</span></div>
+<div id="guide"></div>
+<main><section><span class="tag">1<br>Hook</span><p>So, you&#x27;ve got a startup idea. Is it actually new? Or has someone already tried it, and failed?</p></section>
+<section><span class="tag">2<br>The problem</span><p>Most founders now ask an AI chatbot. It answers in seconds and sounds sure of itself, but it rarely shows what it checked. VistaDex works the other way round: evidence first, and you decide.</p></section>
+<section><span class="tag">3<br>Consent</span><p>A short notice tells you what&#x27;s recorded, and you can say no. Here, we skip recording.</p></section>
+<section><span class="tag">4<br>The idea</span><p>Describe the idea the way you&#x27;d pitch it. Our example is MinuteMate: an AI notetaker that joins your video calls and writes the minutes.</p></section>
+<section><span class="tag">5<br>Run</span><p>Add your industry, role and market, and press Run. In under a minute, VistaDex pulls out the claims you can check, looks each one up in independent sources, searches a graveyard of startups that shut down, and checks Big Tech.</p></section>
+<section><span class="tag">6<br>Summary</span><p>The summary says how much was checked, four claims against nine sources, before it shows any number.</p></section>
+<section><span class="tag">7<br>Score</span><p>That number is computed in code, not by a language model. Open the breakdown: every part shows its inputs, its weight, and what was searched. Market and defensibility lacked data, so they&#x27;re left out, not guessed.</p></section>
+<section><span class="tag">8<br>Claims</span><p>Each claim gets one of four labels: confirmed, contradicted, disputed, or unverified. Always a word and an icon, never just a colour. A label needs two independent sources, so this one stays unverified: only one backed it.</p></section>
+<section><span class="tag">9<br>Sources</span><p>Our first claim, &quot;no tool transcribes video meetings automatically&quot;, is contradicted by three sources. They&#x27;re one tap away, so you can read each quote yourself.</p></section>
+<section><span class="tag">10<br>Leads to check</span><p>Similar products and startups that shut down appear as leads to check, with what killed them and the words you share. Here the overlap is weak, and it says so.</p></section>
+<section><span class="tag">11<br>Objections</span><p>Objections get the same space as the claims.</p></section>
+<section><span class="tag">12<br>Big Tech and gaps</span><p>Big Tech risk follows the same two-source rule. And where only one source names something, like this consent law, it tells you to check it.</p></section>
+<section><span class="tag">13<br>Reports</span><p>Every report stays in your browser, so you can compare ideas.</p></section>
+<section><span class="tag">14<br>What we found</span><p>Around thirty people have taken part in our study so far, and visitors have run more than sixty live reports. Of those who compared VistaDex with their usual chatbot, nearly nine in ten said it was more upfront about what it couldn&#x27;t verify. And people who opened its evidence tended to become more cautious, not more confident.</p></section>
+<section><span class="tag">15<br>Close</span><p>VistaDex never tells you an idea is good or bad. It shows you the evidence, and you decide.</p></section>
+<h2>Teaser</h2>
+<section><span class="tag">T1<br>Teaser line</span><p>Is your startup idea new? Or has it already died once?</p></section>
+<section><span class="tag">T2<br>Teaser line</span><p>VistaDex checks every claim against independent sources, and shows you the proof.</p></section>
+<section><span class="tag">T3<br>Teaser line</span><p>Nearly nine in ten of the people in our study who compared it with their chatbot said VistaDex was more upfront about what it couldn&#x27;t verify.</p></section>
+<section><span class="tag">T4<br>Teaser line</span><p>VistaDex. The evidence, and you decide.</p></section></main>
+<script>
+let on=false,speed=40,size=44,last=null,acc=0;const sp=document.getElementById('sp'),go=document.getElementById('go');
+const show=()=>{sp.textContent=speed+' px/s';go.textContent=on?'Pause (space)':'Start (space)';document.documentElement.style.setProperty('--size',size+'px')};
+function step(t){if(on){if(last!==null){acc+=speed*(t-last)/1000;const d=Math.floor(acc);if(d){scrollBy(0,d);acc-=d}}last=t;requestAnimationFrame(step)}else last=null}
+const toggle=()=>{on=!on;show();if(on)requestAnimationFrame(step)};
+go.onclick=toggle;document.getElementById('slow').onclick=()=>{speed=Math.max(5,speed-5);show()};document.getElementById('fast').onclick=()=>{speed+=5;show()};
+document.getElementById('small').onclick=()=>{size=Math.max(24,size-4);show()};document.getElementById('big').onclick=()=>{size+=4;show()};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='ArrowUp'){e.preventDefault();speed+=5;show()}else if(e.key==='ArrowDown'){e.preventDefault();speed=Math.max(5,speed-5);show()}});
+show();
+</script></body></html>

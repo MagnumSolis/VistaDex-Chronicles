@@ -37,7 +37,7 @@ export function Shell({ route, onHelp, children }: { route: RouteName; onHelp?: 
 
       {/* Desktop: floating cream bar, inset from the page edges. */}
       <header ref={header} className="sticky top-0 z-40 hidden px-6 pt-4 md:block print:hidden">
-        <div className="on-light mx-auto flex max-w-6xl items-center gap-6 rounded-2xl bg-background py-3 pl-6 pr-3 text-foreground">
+        <div className="on-light mx-auto flex max-w-6xl items-center gap-6 rounded-2xl bg-background py-3 pl-6 pr-3 text-foreground shadow-[0_14px_36px_rgba(0,0,0,0.65),0_4px_10px_rgba(0,0,0,0.45)]">
           <Wordmark />
           <nav aria-label="Main" className="flex items-center gap-1">
             {features.nav.map(id => (

@@ -13,13 +13,13 @@ for m in LOG["marks"]: MARK.setdefault(m["k"] + ("_" + m["name"] if "name" in m 
 
 # ---- assemble the voice track: block clips + gaps
 ORDER = [str(i) for i in range(1, 16)]
-GAP = {"1": 1.2, "4": 0.4, "5": 0.8, "6": 0.4, "8": 0.5, "9": 1.4, "12": 0.5, "13": 0.7, "14": 0.9}
-LEAD = 0.5; TAIL = 3.5
+GAP = {"1": 1.3, "4": 0.5, "5": 1.0, "6": 0.5, "8": 0.6, "9": 1.8, "12": 0.7, "13": 0.9, "14": 1.1}
+LEAD = 0.6; TAIL = 4.5
 start = {}; t = LEAD; clips = []
 for b in ORDER:
     start[b] = t; y, sr = sf.read(f"{S}/voice/full/{tag}/blocks/{b}.wav"); clips.append((t, y))
-    t += len(y) / sr + GAP.get(b, 0.45)
-DUR = t - GAP.get("15", 0.45) + TAIL
+    t += len(y) / sr + GAP.get(b, 0.55)
+DUR = t - GAP.get("15", 0.55) + TAIL
 voice = np.zeros(int(DUR * sr) + sr)
 for (t0, y) in clips: voice[int(t0 * sr): int(t0 * sr) + len(y)] += y
 os.makedirs(f"{S}/audio", exist_ok=True); sf.write(f"{S}/audio/voice-demo.wav", voice[: int(DUR * sr)], sr)

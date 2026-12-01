@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, Easing, useCurrentFrame, useVideoConfig } from "remotion";
 import "./fonts";
-import { C, F, WIN, APP_SCALE, ASSET, CANVAS } from "./theme";
+import { C, F, WIN, APP_SCALE, ASSET, CANVAS, BEZEL } from "./theme";
 import { HookCard, FindingsCard, EndCard } from "./Cards";
 
 // ---------- timeline types (all times in seconds, boxes in 1280x720 CSS px of the app) ----------
@@ -20,6 +20,7 @@ export type Shot = {
 export type Timeline = {
   fps: number; duration: number; shots: Shot[]; wipes: number[]; chapters: { t: number; label: string }[];
   captions: { t0: number; t1: number; text: string }[]; showCaptions?: boolean;
+  look?: { canvas?: string; bezel?: number; ring?: string; y?: number; nav?: boolean };
 };
 
 const ease = Easing.bezier(0.65, 0, 0.35, 1);
@@ -65,6 +66,8 @@ const AppContent: React.FC<{ sh: Shot; t: number }> = ({ sh, t }) => {
   return (
     <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 50%", transform: `translate(${tx * APP_SCALE}px, ${ty * APP_SCALE}px) scale(${scale})` }}>
       <Img src={src} style={{ width: WIN.w, height: WIN.h, display: "block" }} />
+      {LOOK.nav && <div style={{ position: "absolute", left: 64 * APP_SCALE, top: 16 * APP_SCALE, width: 1152 * APP_SCALE, height: 64 * APP_SCALE, borderRadius: 18 * APP_SCALE,
+        boxShadow: `0 ${14 * APP_SCALE}px ${36 * APP_SCALE}px rgba(0,0,0,.65), 0 ${4 * APP_SCALE}px ${10 * APP_SCALE}px rgba(0,0,0,.45)`, pointerEvents: "none" }} />}
       <Highlights sh={sh} t={t} />
       <Cursor sh={sh} t={t} />
     </div>
@@ -141,8 +144,12 @@ const Cursor: React.FC<{ sh: Shot; t: number }> = ({ sh, t }) => {
 };
 
 // ---------- frame ----------
-const Window: React.FC<{ children: React.ReactNode; chapter: string; chapterK: number }> = ({ children, chapter, chapterK }) => (
-  <div style={{ position: "absolute", left: WIN.x, top: WIN.y, width: WIN.w, height: WIN.bar + WIN.h, borderRadius: WIN.r, overflow: "hidden", background: C.charcoal }}>
+export const LOOK = { canvas: CANVAS, bezel: BEZEL, ring: "", nav: true };
+const Window: React.FC<{ children: React.ReactNode; chapter: string; chapterK: number }> = ({ children, chapter, chapterK }) => {
+  const bz = LOOK.bezel;
+  return (
+  <div style={{ position: "absolute", left: WIN.x - bz, top: WIN.y, width: WIN.w + 2 * bz, height: WIN.bar + WIN.h + bz, borderRadius: WIN.r, overflow: "hidden", background: C.charcoal,
+    boxShadow: LOOK.ring ? `0 0 0 2px ${LOOK.ring}` : undefined }}>
     <div style={{ height: WIN.bar, display: "flex", alignItems: "center", padding: "0 20px", gap: 16, color: C.onPage }}>
       <div style={{ display: "flex", gap: 8 }}>{[0, 1, 2].map(i => <div key={i} style={{ width: 11, height: 11, borderRadius: 6, background: "#4A504A" }} />)}</div>
       <div style={{ flex: 1, display: "flex", justifyContent: "center" }}>
@@ -152,9 +159,10 @@ const Window: React.FC<{ children: React.ReactNode; chapter: string; chapterK: n
       </div>
       <div style={{ width: 260, textAlign: "right", fontFamily: F.sans, fontWeight: 600, fontSize: 15, letterSpacing: 2.2, textTransform: "uppercase", color: C.lime, opacity: chapterK }}>{chapter}</div>
     </div>
-    <div style={{ position: "relative", width: WIN.w, height: WIN.h, overflow: "hidden", background: C.page }}>{children}</div>
+    <div style={{ position: "relative", marginLeft: bz, width: WIN.w, height: WIN.h, overflow: "hidden", background: C.page, borderRadius: bz ? 10 : 0 }}>{children}</div>
   </div>
-);
+  );
+};
 
 const Captions: React.FC<{ tl: Timeline; t: number }> = ({ tl, t }) => {
   const c = tl.captions.find(c => t >= c.t0 && t < c.t1);
@@ -178,13 +186,14 @@ const LimeWipe: React.FC<{ t: number; at: number }> = ({ t, at }) => {
 
 export const Demo: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const t = frame / fps;
+  const lk = tl.look || {}; LOOK.canvas = lk.canvas || CANVAS; LOOK.bezel = lk.bezel ?? BEZEL; LOOK.ring = lk.ring || ""; LOOK.nav = lk.nav ?? true; WIN.y = lk.y ?? 22;
   const visible = tl.shots.filter(s => t >= s.start - (s.fadeIn || 0) && t < s.end);
   const ch = [...tl.chapters].reverse().find(c => t >= c.t);
   const chK = ch ? lerp(t, [ch.t, ch.t + 0.5], [0, 1]) : 0;
   const cards = visible.filter(s => s.kind === "hook" || s.kind === "findings" || s.kind === "end");
   const app = visible.filter(s => !(s.kind === "hook" || s.kind === "findings" || s.kind === "end"));
   return (
-    <AbsoluteFill style={{ background: CANVAS }}>
+    <AbsoluteFill style={{ background: LOOK.canvas }}>
       <Window chapter={ch ? ch.label : ""} chapterK={chK}>
         {app.map(s => {
           const op = s.fadeIn ? lerp(t, [s.start - s.fadeIn, s.start], [0, 1], Easing.linear) : 1;

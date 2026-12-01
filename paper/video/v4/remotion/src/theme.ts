@@ -5,7 +5,8 @@ export const C = {
 };
 export const F = { serif: "Fraunces", sans: "Instrument Sans", mono: "JetBrains Mono" };
 // Window geometry (output px). App area shows the 1280x720 CSS viewport at 1.25x.
-export const WIN = { x: 80, y: 28, w: 1760, bar: 34, h: 990, r: 22 };
+export const WIN = { x: 80, y: 22, w: 1760, bar: 34, h: 990, r: 22 };
 export const APP_SCALE = 1.375;
-export const CANVAS = "#E3EAD3";
+export const CANVAS = "#5E9474";
+export const BEZEL = 12;
 export const ASSET = "http://localhost:8090/";

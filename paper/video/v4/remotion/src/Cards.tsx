@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, interpolateColors, Easing } from "remotion";
-import { C, F, WIN, ASSET, CANVAS } from "./theme";
+import { C, F, WIN, ASSET, CANVAS, BEZEL } from "./theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.65, 0, 0.35, 1);
@@ -33,12 +33,12 @@ export const HookCard: React.FC<{ t: number; dur: number; img: string; lines: { 
   return (
     <AbsoluteFill style={{ background: interpolateColors(k, [0, 1], [C.page, CANVAS]), opacity: fade }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, perspective: 2200, perspectiveOrigin: `${cx}px ${cy - 200}px` }}>
-        <div style={{ position: "absolute", left: WIN.x, top: WIN.y, width: WIN.w, height: WIN.bar + WIN.h, borderRadius: WIN.r, overflow: "hidden", background: C.charcoal,
+        <div style={{ position: "absolute", left: WIN.x - BEZEL, top: WIN.y, width: WIN.w + 2 * BEZEL, height: WIN.bar + WIN.h + BEZEL, borderRadius: WIN.r, overflow: "hidden", background: C.charcoal,
           transform: `translateY(${(1 - k) * 60}px) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sc})`, transformOrigin: "50% 40%" }}>
           <div style={{ height: WIN.bar, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <div style={{ fontFamily: F.mono, fontSize: 16, color: "#C9D2C4", background: C.charcoalRaised, borderRadius: 6, padding: "3px 18px" }}><span style={{ color: "#8E988C" }}>https://</span>vistadex-app.pages.dev</div>
           </div>
-          <Img src={ASSET + img} style={{ width: WIN.w, height: WIN.h, display: "block" }} />
+          <Img src={ASSET + img} style={{ width: WIN.w, height: WIN.h, display: "block", marginLeft: BEZEL, borderRadius: 10 }} />
           <div style={{ position: "absolute", inset: 0, background: C.page, opacity: dim }} />
         </div>
       </div>

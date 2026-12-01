@@ -9,6 +9,7 @@ The BITS F364 blog post about VistaDex is due **Tue 1 Dec 2026, EoD**, via [the 
 | `01-writing-plan.md` | The plan: ground rules, the ART·E pattern, outline and owners, figures, writing method, drafting prompt, final checks |
 | `02-ai-draft.md` | The full blog post as drafted by an AI from the study data and the repo. The **facts source** for the team's rewrite |
 | `03-humanized-draft.md` | The same post after a humanizer pass and a fact-fix pass. Pangram still flags it as AI |
+| `04-writers-guide.md` | The writer's guide: who writes what, and the points, numbers and figures each section must carry |
 | `data/confidence-change-pairs.csv` | Per-participant confidence change, chatbot vs VistaDex (Figure 3) |
 | `data/comparison-preferences.csv` | The six head-to-head questions (Figure 4) |
 
@@ -18,7 +19,7 @@ The same three documents, with the four figures drawn, live as Claude Docs (shar
 
 1. **The rule.** Prof. Mehrotra's 22 Nov Nalanda post: the blog must be written by the team, judged by 3 faculty plus AI detectors. In person he confirmed that raw chatbot text is not allowed but humanizer output is.
 2. **The humanizer did not get past Pangram.** Results are below. The route left is for each owner to rewrite their section in their own words, using `02-ai-draft.md` for facts, structure and numbers, then run Pangram on what they wrote.
-3. **Suggested owners:** Lakshit (opening, How we tested it, What we found) · Aditya (Asking a chatbot, What we threw away and what broke) · Kushagra (What we built) · Richeek (What this doesn't show, Lessons, What we'd do next). About 700 words each.
+3. **Who writes what:** Lakshit (opening, How we tested it, What we found, What's next) · Aditya (Why we built it, What we built, What we threw away and what broke, What this doesn't show + lessons). About 1,300 words each. Details in `04-writers-guide.md`.
 
 ## AI-detection results (Pangram)
 

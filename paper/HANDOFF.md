@@ -71,7 +71,7 @@ the study started 23 Nov (19 Nov was the first field event); TEST is excluded fr
 2. Ethics approval or exemption: Study → Participants.
 3. Two team coders for the open answers; Appendix D is one coder's first pass.
 4. Acknowledgements and the ACM generative-AI disclosure (team decides the wording).
-5. Authors (hidden in the anonymous build; placeholders "Author One/Two" in the preview).
+5. Authors: Aditya Pradhan, Lakshit Tanwar, Richeek Mishra (set 6 Dec; Kushagra Agnihotri is not an author by the team's decision). Hidden in the anonymous build.
 6. Check every reference against its DOI/arXiv page, and that each claim about it is right.
 7. Optional, stronger: fill `DEFAULT_ANSWER_KEY` (worker/src/research-join.js) to measure appropriate reliance;
    recruit beyond 20 pairs; start the "before" slider unset.

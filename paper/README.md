@@ -73,7 +73,7 @@ The current PDFs use the Research Console export of 29 Nov 2026 (3,645 events, 5
 3. **Open answers:** two team members code them independently and report agreement (STUDY-PROTOCOL §7, item 8). The quoted phrases are short and anonymous; make sure the notice covered quoting.
 4. **References:** read every cited paper and check each claim made about it (docs/GUIDE.md: cite only what you have read). The bibliographic details were written from memory and need checking against the DOI or arXiv page.
 5. **AI disclosure:** ACM's authorship policy requires disclosing generative-AI use (acknowledgements). The blog post is a separate deliverable that must be 100% your own writing.
-6. **Authors and advisor** as the chosen track requires.
+6. **Authors:** Aditya Pradhan, Lakshit Tanwar, Richeek Mishra (team decision, 6 Dec; Kushagra Agnihotri is not an author). Add the advisor only if the track allows it.
 7. **Optional, stronger:** fill the answer key (`DEFAULT_ANSWER_KEY` in worker/src/research-join.js) to report appropriate reliance per claim, and recruit beyond 20 pairs.
 
 ## Course rubric (final report, Dec 15): where each criterion is covered

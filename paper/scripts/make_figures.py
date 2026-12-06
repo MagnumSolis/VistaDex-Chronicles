@@ -119,7 +119,7 @@ for tool, col, mk, dy in [("chatbot", CHAT, "o", -0.12), ("vistadex", VD, "s", 0
 axB.axhline(0, color=MUTED, lw=0.6, ls=(0, (2, 2)), zorder=1)
 axB.set_xlim(0.5, 7.4); axB.set_xticks(range(1, 8)); axB.set_ylim(-52, 42)
 axB.set_xlabel("Trust in AI chatbots before the study (1–7)")
-axB.set_ylabel("Change in confidence (after − before)")
+axB.set_ylabel("Change in confidence")
 axB.grid(axis="y", color=GRID, lw=0.5); axB.set_axisbelow(True)
 title_in(fig, 2.30, H2, "b", "The chatbot's effect grew\nwith prior trust in AI")
 

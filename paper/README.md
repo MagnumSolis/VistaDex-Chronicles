@@ -63,8 +63,8 @@ from the submission class options, add the authors, and use the fifth page for s
 
 ## Snapshot
 
-The current PDFs use the Research Console export of 29 Nov 2026 (3,645 events, 51 sessions, 18 complete pairs of
-28 enrolled). Rerun `run_all.sh` on a fresh export before submitting, since data collection is still open.
+The current PDFs use the Research Console export of 6 Dec 2026 (4,387 events, 61 sessions, 4 TEST excluded,
+35 comparison rows, 68 traces; **20 complete pairs of 30 enrolled**; study 23 Nov to 1 Dec 2026). Rerun `run_all.sh` on a fresh export before submitting, since data collection is still open.
 
 ## Before submission (TODO(team), also in red in the PDF)
 
@@ -72,7 +72,7 @@ The current PDFs use the Research Console export of 29 Nov 2026 (3,645 events, 5
 2. **Ethics:** state the approval or exemption the study ran under.
 3. **Open answers:** two team members code them independently and report agreement (STUDY-PROTOCOL §7, item 8). The quoted phrases are short and anonymous; make sure the notice covered quoting.
 4. **References:** read every cited paper and check each claim made about it (docs/GUIDE.md: cite only what you have read). The bibliographic details were written from memory and need checking against the DOI or arXiv page.
-5. **AI disclosure:** ACM's authorship policy requires disclosing generative-AI use (acknowledgements). The blog post is a separate deliverable that must be 100% your own writing.
+5. **AI disclosure:** ACM's authorship policy requires disclosing generative-AI use. A draft is in the acknowledgements (Claude for code, analysis scripts and text drafts; Gemini TTS voice in the videos); the team confirms or rewrites it. The blog post is a separate deliverable that must be 100% your own writing.
 6. **Authors:** Aditya Pradhan, Lakshit Tanwar, Richeek Mishra (team decision, 6 Dec; Kushagra Agnihotri is not an author). Add the advisor only if the track allows it.
 7. **Optional, stronger:** fill the answer key (`DEFAULT_ANSWER_KEY` in worker/src/research-join.js) to report appropriate reliance per claim, and recruit beyond 20 pairs.
 
@@ -80,8 +80,8 @@ The current PDFs use the Research Console export of 29 Nov 2026 (3,645 events, 5
 
 | Rubric item | Section |
 |---|---|
-| Stakeholder problem, need/requirement list, need met | Introduction, Discussion; TODO 1 (the R1–R5 list was cut for the page limit; restore it from git history if the course report needs it) |
-| Strategy and why it is reasonable (literature) | Related Work, System |
-| Design decisions, pros and cons | System (the three design rules) |
+| Stakeholder problem, need/requirement list, need met | Introduction (stakeholders and R1–R5, preview build only), Discussion; TODO 1 |
+| Strategy and why it is reasonable (literature) | Related Work, incl. "From the literature to the requirements" (preview only), System |
+| Design decisions, pros and cons | System: three rules, "Design trade-offs" and Table 1 design rationale (decision · why · cost · alternative; preview only) |
 | Validation of the UX, test method, validity problems | Study, Results (caveats), Limitations, Appendix A–B |
-| Feasibility, extensibility, daily use, alternatives, society | Not in the 4-page body any more (cut for length): add to the course report from the v2 draft (git history) |
+| Feasibility, extensibility, daily use, alternatives, society | Discussion: "Feasibility and extensibility", "Ethics and society", "Next" (preview only); alternatives in Table 1 |

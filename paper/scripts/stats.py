@@ -206,6 +206,12 @@ for s_, nm in [("confirmed", "PctConfirmedAll"), ("unverified", "PctUnverifiedAl
 # study dates
 first = min(e["ts"] for e in ev if e["type"] == "participant_registered" and e["payload"].get("track") == "study")
 put("StudyStart", pd.Timestamp(first).strftime("%-d %B"))
+study_sids = {e["session_id"] for e in ev if e["type"] == "participant_registered" and e["payload"].get("track") == "study"}
+last = max(e["ts"] for e in ev if e["session_id"] in study_sids)
+put("StudyEnd", pd.Timestamp(last).strftime("%-d %B %Y"))
+gs_path = os.path.join(S, "data", "graveyard_stats.json")
+if os.path.exists(gs_path):
+    put("NGraveyard", f"{int(json.load(open(gs_path))['confirmed']):,}".replace(",", "{,}"))
 
 # ---------------- H1 ----------------
 cb, vd = cp.chatbot_delta.astype(float), cp.vistadex_delta.astype(float)

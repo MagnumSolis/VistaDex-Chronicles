@@ -140,7 +140,7 @@ axC.set_xticks([0, 1]); axC.set_xticklabels([f"{lab}\n(n = {int((P.inspected == 
 axC.set_xlim(-0.45, 1.6); axC.set_ylim(-52, 42)
 axC.set_ylabel("Change after VistaDex")
 axC.grid(axis="y", color=GRID, lw=0.5); axC.set_axisbelow(True)
-title_in(fig, 4.44, H2, "c", "Evidence openers became\nless confident")
+title_in(fig, 4.44, H2, "c", "Change by evidence opened\n(exploratory)")
 save(fig, "fig-confidence")
 
 # ------------------------------------------------------------------ Figure 3: labels and preferences

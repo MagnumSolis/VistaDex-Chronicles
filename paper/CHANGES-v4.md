@@ -68,3 +68,35 @@ counts expanding the quoted sources inside the report: 13 of 36 runs, 16 of 36 w
   lowered confidence; a difference from VistaDex is not established". Macros VdPre*, CbPre*, Carry* in stats.py.
 - **Abstract:** exploratory findings marked; the H1 caveat stated.
 - **Limitations:** the two "before" questions were asked differently; the tools differed in structure and length.
+
+## 7. Refinement round 2 (10 Dec): writing guidance from the course (L22-23, Wobbrock 2015, Newman 2002)
+- **Abstract** (Wobbrock): describes the work, one sentence of motivation, what was done (N, design, measures) and
+  what was found with numbers, one implication; under 200 words. The CHI build has a shorter version.
+- **Contribution and benefit statement** (Newman, <= 30 words), course build, under the keywords.
+- **Introduction** in the 5-point structure: state of the world, the BUT, therefore we did, key findings (new paragraph,
+  course build), contributions itemised by type (artifact, empirical, implications).
+- **Related work**: grouped by theme, each theme ends with how this work differs (no separate "Gap" line).
+- **Study** split into Participants, Apparatus and procedure, Design and analysis. Fixes: five fixed ideas over the
+  study (one retired), not four; order counterbalanced by code parity from study-19, the 2 earlier pairs did the chatbot
+  first (`OrderFixedPairs`); no age, gender or names collected.
+- **Figure 3c** title: "Change by evidence opened (exploratory)".
+- **Discussion** (course build): "In short" plain-language summary; what the hypotheses showed (H1 partly, H2, H3,
+  H5 supported; H4 an association); "Did VistaDex meet its requirements?" with Table 2 (R1-R5 against the data).
+- **Future work** as two directions instead of a to-do list; **Conclusion** affirms the claims and zooms out.
+- **Acknowledgements**: Prof. Siddharth Mehrotra and the participants. AI-use statement kept.
+- Layout: the design-rationale table now sits before the references in the course build; CHI build ends on page 4.
+
+## Updated course rubric (Rubric_updated.pdf, HAI Project VistaDex folder): where each item is
+| Final report item (weight) | Where |
+|---|---|
+| Stakeholder alignment (14%): problem, requirement list, need met | Intro: Stakeholders and requirements (R1-R5); Discussion: "Did VistaDex meet its requirements?" + Table 2 |
+| Strategy (14%): why the approach is reasonable, done properly, state of the art | Related work + "From the literature to the requirements"; Study: design and analysis; Appendix A |
+| Design decisions (14%): pros and cons | System: three rules, design trade-offs, Table 3 (decision, why, cost, alternative); how the design changed |
+| Validation (14%): validity problems, test method | Study; Results caveats (slider); Limitations and threats to validity; Appendix A |
+| Feasibility, technical quality, discussion (24%): extensible, daily use, alternatives, society, readable | Discussion: feasibility and extensibility, daily use, ethics and society, "In short", future work |
+Team management (30% of the project) is a separate individual-reflection form, not part of the report.
+
+## PINNED (before 15 Dec, team): the answer key
+Fill `DEFAULT_ANSWER_KEY` (worker/src/research-join.js) for the claims of fixed ideas A, B, D, E: true / false /
+disputed / unknown with a source each. Then the console and `reliance.csv` score every claim vote as appropriate
+reliance, over-reliance, under-reliance or appropriate override, and the paper can report whether people were right.

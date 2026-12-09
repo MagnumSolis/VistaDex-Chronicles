@@ -133,6 +133,7 @@
  "ObjAgree": "50",
  "ObjAgreeHigh": 46,
  "ObjAgreeLow": 50,
+ "OrderFixedPairs": 2,
  "OrderP": 0.4439650993897266,
  "PairsCbPreFifty": 3,
  "PctAnyInspect": "44",

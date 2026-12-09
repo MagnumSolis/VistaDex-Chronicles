@@ -240,6 +240,8 @@ _vdp = [x for x in _pre if x["condition"] == "vistadex"]; _cbp = [x for x in _pr
 put("VdPreN", len(_vdp)); put("VdPreUntouched", sum(1 for x in _vdp if x.get("moved") is False))
 put("CbPreN", len(_cbp)); put("CbPreFifty", sum(1 for x in _cbp if x["value"] == 50))
 put("PairsCbPreFifty", int((cp.chatbot_pre == 50).sum()))
+_ver = cp.study_version.astype(str).str.extract(r"study-(\d+)")[0].astype(float)
+put("OrderFixedPairs", int((_ver < 19).sum()))
 # post hoc: when VistaDex came second and its "before" was untouched, carry the chatbot "after" forward as the
 # VistaDex "before"; when VistaDex came first and was untouched, leave the pair out
 _cf = []

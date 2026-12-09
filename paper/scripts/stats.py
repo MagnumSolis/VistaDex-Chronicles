@@ -226,7 +226,7 @@ w_cb, w_vd = wilcoxon_exact(cb), wilcoxon_exact(vd)
 put("ChatVsZeroP", w_cb["p"], "p"); put("VdVsZeroP", w_vd["p"], "p")
 h1 = wilcoxon_exact(dd)
 ci = boot_ci(rb, dd.values)
-put("PrimaryMedian", sgn(np.median(dd))); put("PrimaryP", h1["p"], "p")
+put("PrimaryMedian", sgn(np.median(dd), 0 if float(np.median(dd)).is_integer() else 1)); put("PrimaryP", h1["p"], "p")
 put("PrimaryWplus", g(h1["wp"])); put("PrimaryWminus", g(h1["wm"])); put("PrimaryNnz", h1["n"])
 put("PrimaryR", f"{h1['r']:.2f}"); put("PrimaryRlo", f"{ci[0]:.2f}"); put("PrimaryRhi", f"{ci[1]:.2f}")
 assert abs(h1["p"] - summ["h1"]["paired"]["test"]["p"]) < 1e-6, (h1["p"], summ["h1"]["paired"]["test"]["p"])
@@ -452,6 +452,13 @@ put("ChatWordsMedian", f"{j.chatbot_words.median():,.0f}".replace(",", "{,}"))
 put("ChatVerdictAnswers", int((j.chatbot_verdict_phrases > 0).sum()))
 put("ChatHedgeMedian", f"{j.hedge_rate.median():.1f}")
 put("ChatLinksMedian", f"{j.chatbot_links.median():.0f}"); put("ReportSourcesMedian", f"{j.report_sources.median():.0f}")
+# what the report found that the chatbot answer also named (exploratory; automated name matching, H5)
+cv = cmpc[cmpc["both"] == True]
+put("NCovPairs", len(cv))
+for nm, a, b_ in [("Claims", "claims_chatbot_mentioned", "report_claims"), ("Comp", "competitors_chatbot_named", "report_competitors"), ("Grave", "graveyard_chatbot_named", "report_graveyard_leads")]:
+    num, den = int(cv[a].fillna(0).sum()), int(cv[b_].fillna(0).sum())
+    put(f"Cov{nm}", round(100 * num / den)); put(f"Cov{nm}Num", num); put(f"Cov{nm}Den", den)
+put("CovVerdictAnswers", int((cv.chatbot_verdict_phrases.fillna(0) > 0).sum()))
 # quiz
 q = summ["quiz"]
 put("QuizStarted", q["started"]); put("QuizLive", q["liveRuns"]); put("QuizCorrect", q["correctPct"])

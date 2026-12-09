@@ -26,6 +26,8 @@
 \newcommand{\todo}[1]{\textcolor{red}{[TODO(team): #1]}}
 \newcommand{\finding}[1]{\noindent\textbf{#1}}
 \input{generated/numbers}
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.8}\setcounter{dbltopnumber}{3}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}
 % figures are generated at their printed width: 5.95 in (manuscript) or 7.0 in (sigconf, full width)
 \ifsubmission
   \newcommand{\figtag}{595}
@@ -63,7 +65,7 @@
 \renewcommand{\shortauthors}{Pradhan, Tanwar and Mishra}
 
 \begin{abstract}
-People ask AI chatbots whether a startup idea is worth pursuing and get fluent verdicts that rarely show what was checked. We built \vd, a screener that splits an idea into checkable claims, labels each with a two-independent-source rule, surfaces competitors and shut-down startups, and computes an explainable score in code. In a counterbalanced within-subjects study (\NPairs complete pairs of \NEnrolled enrolled), participants judged one idea with their own chatbot and with \vd. The chatbot lowered confidence by \ChatChangeAbs points, most for people who trusted AI chatbots. \vd left average confidence unchanged, but those who opened its evidence became less confident and the rest more. \PrefHonestyVd of \NPrefs found \vd more honest about uncertainty. Evidence-linked tools should be judged by whether judgement follows the evidence, not by how far they move confidence.
+People ask AI chatbots whether a startup idea is worth pursuing and get fluent verdicts that rarely show what was checked. We built \vd, which splits an idea into checkable claims, labels each only when two independent sources agree, lists competitors and shut-down startups as leads, and gives no verdict. In a counterbalanced within-subjects study (\NPairs complete pairs), participants judged one idea with their own chatbot and with \vd. The chatbot lowered confidence, most for people who already trusted AI chatbots; \vd left it unchanged on average (paired difference $p=\PrimaryP$). People who opened \vd's evidence became less confident and the rest more, yet \SelfNoneVd of \SelfNVd reported checking no sources; \PrefHonestyVd of \NPrefs found \vd more honest about uncertainty. Evidence-linked tools should be judged by whether judgement follows the evidence, not by how far they move confidence.
 \end{abstract}
 
 \begin{CCSXML}
@@ -72,24 +74,26 @@ People ask AI chatbots whether a startup idea is worth pursuing and get fluent v
 </ccs2012>
 \end{CCSXML}
 \ccsdesc[500]{Human-centered computing~Empirical studies in HCI}
-\keywords{appropriate reliance, automation bias, verification, large language models, entrepreneurship}
+\keywords{appropriate reliance, automation bias, verification, provenance, large language models, entrepreneurship}
 
 \maketitle
 
 \section{Introduction}
-Founders, students and accelerator applicants now ask AI chatbots to assess their ideas. The answers can be sycophantic~\cite{sharma2024sycophancy}, can cite sources that do not support them~\cite{liu2023verifiability}, and persuade even when wrong~\cite{si2024convincingly}. An early idea has no immediate ground truth, so a person cannot tell a well-founded verdict from a confident one. People should rely on a system as far as its evidence warrants~\cite{lee2004trust,passi2022overreliance}, so we built \vd to make the evidence the main object: every claim gets a status and its sources, and there is no overall verdict.
+Founders, students and accelerator applicants now ask AI chatbots to assess their ideas. The answers can be sycophantic~\cite{sharma2024sycophancy}, can cite sources that do not support them~\cite{liu2023verifiability}, and persuade even when wrong~\cite{si2024convincingly}; people also overestimate how accurate LLM answers are~\cite{steyvers2025know}. In open-ended business decisions, what AI advice is worth depends on the person's judgement about which parts to act on~\cite{otis2026uneven}, and an early idea has no immediate ground truth against which to check a verdict. People should rely on a system as far as its evidence warrants~\cite{lee2004trust,passi2022overreliance}.
+
+Recent CHI work shows that sources and claim-level provenance change how people treat LLM answers: sources reduced reliance on incorrect answers~\cite{kim2025fostering}, citations raised trust even when they were irrelevant~\cite{ding2025citations}, and a claim--evidence interface lowered trust without changing reliance~\cite{martinboyle2026papertrail}. These studies use tasks with known answers and a researcher-controlled baseline. We study an open judgement against the chatbot each person already uses, with \vd, a screener in which every claim gets a status and its sources and there is no overall verdict.
 \ifsubmission\else
-The stakeholders are founders and students screening their own ideas, and accelerators, incubators and investors who need a quick, checkable first pass over many applications; the people described in an idea, and the startups named as failures, are affected too.
+
+\textbf{Stakeholders and requirements.} The direct users are founders and students screening their own ideas; the institutional users are accelerators, incubators and investors who need a quick, checkable first pass over many applications; and the people described in an idea, and the real startups named as failures, are affected too. \todo{add what the stakeholder conversations found, with who, when and n (e.g.\ the GikaGraph call in Sept.\ 2026 and the investor conversation at Elevation Capital's Campus Connect in Oct.\ 2026), only as far as the team confirms them.} From their situation and the work on appropriate reliance we derived five requirements: (R1)~split the idea into claims and check each one; (R2)~show the evidence for every status one tap away; (R3)~treat uncertainty as a normal outcome, not an error; (R4)~argue against the idea as visibly as for it; (R5)~give no verdict, and make every number explainable.
 \fi
-\todo{add what the stakeholder conversations found (founders, students, accelerator staff), with dates and n.}
-\ifsubmission\else
-From their situation and work on appropriate reliance we derived five requirements: (R1)~split the idea into claims and check each one; (R2)~show the evidence for every status one tap away; (R3)~treat uncertainty as a normal outcome, not an error; (R4)~argue against the idea as visibly as for it; (R5)~give no verdict, and make every number explainable.
-\fi
-We ask: \textbf{RQ1}~Does judgement follow the evidence or the authority of the answer? \textbf{RQ2}~Do people open the evidence, and do their reports match their behaviour? \textbf{RQ3}~How do they perceive the two tools?
-We contribute (1)~an evidence-linked screener built on three rules, (2)~a counterbalanced comparison with people's own chatbot, combining self-report and logs, and (3)~design implications for tools that aim at calibrated confidence.
+
+We ask: \textbf{RQ1}~Does judgement follow the evidence or the authority of the answer? \textbf{RQ2}~Do people open the evidence, and do their reports match their behaviour? \textbf{RQ3}~How do they perceive the two tools, and what does the evidence add?
+We contribute (1)~\vd, an evidence-linked screener built on three interface rules; (2)~a counterbalanced comparison with people's own chatbot that combines self-report, interaction logs and the pasted chatbot answers; and (3)~design and evaluation implications for tools that aim at calibrated rather than higher or lower confidence.
 
 \section{Related Work}
-\textbf{Appropriate reliance and automation bias.} Trust should match reliability~\cite{lee2004trust}; over-reliance and disuse are both failures~\cite{parasuraman1997humans}, and appropriate reliance is the goal~\cite{schemmer2023appropriate}. \textbf{Explanations and cognitive forcing.} Explanations rarely yield complementary performance~\cite{bansal2021whole,fok2024verifiability}; cognitive forcing~\cite{bucinca2021trust} and cheaper verification~\cite{vasconcelos2023explanations} reduce over-reliance. \textbf{LLM uncertainty and verification.} Expressed uncertainty lowers over-reliance~\cite{kim2024uncertainty}, yet people follow LLM search errors~\cite{spatharioti2023search} and AI help harms tasks outside its competence~\cite{dellacqua2023jagged}. This work mostly uses known answers and one system; we study an open judgement against people's own chatbot.
+\textbf{Appropriate reliance.} Trust should match reliability~\cite{lee2004trust}; misuse and disuse are both failures~\cite{parasuraman1997humans}, and appropriate reliance, not trust, is the goal~\cite{schemmer2023appropriate,passi2022overreliance}. Explanations often raise acceptance whether or not the AI is right~\cite{bansal2021whole} and help only when they make verification cheap~\cite{fok2024verifiability,vasconcelos2023explanations}; cognitive forcing reduces over-reliance~\cite{bucinca2021trust}, and LLM reliance interventions reduce over-reliance but rarely improve appropriate reliance~\cite{bo2025rely}.
+\textbf{Sources and uncertainty in LLM answers.} Generative search engines often cite sources that do not support the sentence~\cite{liu2023verifiability}. Sources lowered reliance on incorrect LLM answers~\cite{kim2025fostering}; citations raised trust even when random, and people who checked them trusted less~\cite{ding2025citations}; PaperTrail's claim--evidence decomposition lowered trust while people kept relying on the output~\cite{martinboyle2026papertrail}. Expressed uncertainty lowers over-reliance~\cite{kim2024uncertainty}, yet people follow LLM search errors~\cite{spatharioti2025search}.\ifsubmission\else
+\fi\textbf{Gap.} This work mostly uses tasks with answer keys and one researcher-controlled system; startup ideas have no key, and people already use a chatbot of their choice.
 \ifsubmission\else
 
 \textbf{From the literature to the requirements.} Three findings set the requirements. First, reliance should follow evidence, not fluency~\cite{lee2004trust,passi2022overreliance}, and chatbot answers are fluent whether or not they are supported~\cite{liu2023verifiability,si2024convincingly}; so \vd makes the claim, not the answer, the unit, and shows its sources (R1, R2). Second, verification helps only when it is cheap~\cite{vasconcelos2023explanations,fok2024verifiability}; so the quotes behind each status are one tap away rather than behind a link (R2). Third, expressed uncertainty lowers over-reliance~\cite{kim2024uncertainty}, while sycophancy pushes models towards what the user hopes to hear~\cite{sharma2024sycophancy}; so ``unverified'' is a first-class outcome and objections are as visible as supporting claims (R3, R4). A verdict invites the over-reliance this work warns about~\cite{parasuraman1997humans,schemmer2023appropriate}, so there is none, and the only number is decomposable (R5).
@@ -98,8 +102,8 @@ We contribute (1)~an evidence-linked screener built on three rules, (2)~a counte
 \section{The VistaDex System}\label{sec:system}
 \begin{widefigure}
   \centering
-  \includegraphics[width=\ifsubmission0.84\fi\textwidth]{figures/fig-report.png}
-  \caption{A \vd report on the public site (a sample idea, sources checked by hand). \textcircled{\scriptsize 1}~Claim labels: a word and an icon, never colour alone. \textcircled{\scriptsize 2}~The quotes behind a contradicted claim, one tap away. \textcircled{\scriptsize 3}~Leads to check (similar products, shut-down startups), listed in their own section as leads, not verdicts. \textcircled{\scriptsize 4}~The score breakdown: each axis's inputs, search boundary, weight and formula.}
+  \includegraphics[width=\ifsubmission0.74\fi\textwidth]{figures/fig-report.png}
+  \caption{A \vd report (sample idea, sources checked by hand). \textcircled{\scriptsize 1}~Claim labels: a word and an icon, never colour alone. \textcircled{\scriptsize 2}~The quotes behind a contradicted claim, one tap away. \textcircled{\scriptsize 3}~Leads to check, not verdicts. \textcircled{\scriptsize 4}~The score breakdown: each axis's inputs, weight and formula.}
   \Description{Left: a summary panel with a note titled Before you rely on this, a score of 48 out of 100 with a button How this was calculated, and four tiles counting 2 contradicted, 0 disputed, 0 confirmed and 1 unverified claims. Right: the claim ``No existing tool transcribes video meetings automatically'' labelled Contradicted, with two quoted sources from otter.ai and wikipedia.org.}
   \label{fig:report}
 \end{widefigure}
@@ -109,36 +113,21 @@ From a structured description (title, pitch, problem, solution, optional moat, i
 (2)~it searches the web for each and labels it \emph{confirmed} or \emph{contradicted} only when at least two independent sites agree and none disagree, \emph{disputed} when sources conflict, and \emph{unverified} otherwise;
 (3)~it lists competitors and Big Tech activity under the same rule;
 (4)~it matches the idea against a graveyard of \NGraveyard shut-down startups, each confirmed by two sources, shown as \emph{leads to check} with the cause and the shared terms;
-(5)~it writes objections, in the same card as the claims. Hosted LLMs extract and judge.
+(5)~it writes objections, in the same card as the claims. Hosted LLMs extract claims and judge each quote's stance; the status is computed in code from the count of independent sites.
 
 Three rules shape the interface. \emph{Two-source labels:} ``unverified'' is a normal outcome with equal visual weight, and no status hue is green, so ``confirmed'' never reads as ``good''. \emph{Absence never scores as good:} an axis without data is left out of the score, and finding no competitors caps novelty at 70. \emph{The score is computed in code}, never by a model, from up to six axes, and a ``Before you rely on this'' note precedes it so the caveat is read before the number anchors judgement.
 
 \ifsubmission\else
 \textbf{Design trade-offs.} Table~\ref{tab:rationale} lists the main decisions, why we took them, what they cost and what we considered instead. The common cost is persuasiveness: many unverified claims can look less helpful than a fluent answer. We kept a score so batches of ideas can be compared, but made it decomposable. LLMs (Groq- and Mistral-hosted) extract claims and judge quotes; a serverless proxy holds the keys, and everything else, including the score, is deterministic code.
 
-\begin{widetable}
-\centering\small
-\caption{Design rationale: each decision, its reason (requirement and literature), its cost and the alternative we rejected.}
-\label{tab:rationale}
-\begin{tabular}{@{}p{0.19\textwidth}p{0.27\textwidth}p{0.23\textwidth}p{0.25\textwidth}@{}}
-\toprule
-Decision & Why & Cost & Alternative considered \\
-\midrule
-A status needs two independent sites that agree, and none against & R1, R3; a single citation may not support the claim~\cite{liu2023verifiability} & Many claims stay ``unverified'' & One source, or the model's own judgement \\
-No overall verdict & R5; a verdict invites over-reliance~\cite{passi2022overreliance} and sycophancy~\cite{sharma2024sycophancy} & Less satisfying for someone who wants an answer & Go / no-go verdict, as chatbots give \\
-Score computed in code, with ``How this was calculated'' & R5; a number must be checkable & Less nuanced than a model's overall judgement & A model-assigned score or grade \\
-Status as word and icon; no status hue is green & R3; ``confirmed'' must not read as ``good''; colour-vision accessibility & Slower to scan than traffic lights & Red / amber / green \\
-Objections in the same card, type and spacing as claims & R4; counter one-sided answers~\cite{sharma2024sycophancy} & A longer report & A collapsed ``risks'' section \\
-Shut-down startups shown as ``leads to check'', with cause and shared words & A shared word is not a shared fate; naming real startups risks harm & Weaker warning signal & ``Similar startup failed'' warnings \\
-Sources collapsed under each claim, one tap away & R2; verification must be cheap~\cite{vasconcelos2023explanations} & Most people never expand them & All quotes inline, or links out only \\
-``Before you rely on this'' note above the score & The caveat must be read before the number anchors & One more thing to read & Caveat after the score or in a footnote \\
-\bottomrule
-\end{tabular}
-\end{widetable}
+\textbf{How the design changed during the study.} The study ran through versions \VersionLo to \VersionHi of the study flow, and the version is kept with every record. Early sessions exposed three problems that we fixed while it ran. The claim checker searched a founder's own product claims in isolation and matched unrelated products (a monthly price was ``confirmed'' by an unrelated subscription), so claims are now searched and judged together with the idea and its target markets. One fixed study idea regularly ran past the 240\,s limit, so it was retired and replaced, and runs are now capped at 150\,s with an honest timeout message. Participants could not say when an item looked wrong, so each claim and objection gained a ``This looks wrong'' flag.
+
+
 \fi
 
 \section{Study}
-\begin{figure}[t]
+\ifsubmission\else
+\begin{figure}[!htb]
 \centering
 \ifsubmission\begin{minipage}[c]{0.6\textwidth}\fi
 \resizebox{\designwidth}{!}{%
@@ -164,12 +153,13 @@ Sources collapsed under each claim, one tap away & R2; verification must be chea
 \label{fig:design}
 \ifsubmission\end{minipage}\fi
 \end{figure}
+\fi
 
-\textbf{Design and procedure.} Within subjects, counterbalanced by participant code (Fig.~\ref{fig:design}). Each participant judged one idea, one of four fixed, hand-written ideas or their own, with an AI chatbot of their choice and with \vd. In the chatbot part they pasted a fixed prompt asking for what \vd provides (claims, evidence, competitors, failed startups, risks), read the answer and pasted it back; in the \vd part they ran the idea live and read the report freely. \textbf{Measures:} as in Fig.~\ref{fig:design}, plus agree / not sure / disagree for each claim and objection, the meaning of ``unverified'', six forced-choice comparisons and prior trust in and use of AI chatbots (1--7).
+\textbf{Design and procedure.} Within subjects, counterbalanced by participant code (Fig.~\ref{fig:design}\ifsubmission{} in the appendix; \NOrderCbFirst chatbot first, \NOrderVdFirst \vd first\fi). Each participant judged one idea, one of four fixed, hand-written ideas or their own, with an AI chatbot of their choice and with \vd. In the chatbot part they pasted a fixed prompt asking for what \vd provides (claims, evidence, competitors, failed startups, risks), read the answer and pasted it back; in the \vd part they ran the idea live and read the report freely. \textbf{Measures:} as in Fig.~\ref{fig:design}, plus agree / not sure / disagree for each claim and objection, the meaning of ``unverified'', six forced-choice comparisons and prior trust in and use of AI chatbots (1--7). The pasted chatbot answer was compared with the participant's report by counting which of the report's claims, competitors and shut-down startups the answer also named.
 
-\textbf{Participants.} \NEnrolled people enrolled between \StudyStart and \StudyEnd and \NPairs completed both parts (\NStudents students, \NFounders founders, \NInvestors investors, \NNoRole without a role; \NFixedIdea fixed and \NOwnIdea own ideas). They used ChatGPT (\ToolChatGPT), Claude (\ToolClaude), Gemini (\ToolGemini), Copilot (\ToolCopilot) or another chatbot (\ToolOther); \NWebSearch said it searched the web. No names or idea text were logged.\ifsubmission\else{} Participants accepted an on-screen notice; data is kept for 12 months under a random identifier, with the right to withdraw. The chatbot answer they pasted and a snapshot of their report were stored for the comparison, as the study page said.\fi{} \todo{state the ethics approval or exemption.}
+\textbf{Participants.} \NEnrolled people enrolled between \StudyStart and \StudyEnd, recruited through the authors' campus and professional networks, and \NPairs completed both parts (\NStudents students, \NFounders founders, \NInvestors investors, \NNoRole without a role; \NFixedIdea fixed and \NOwnIdea own ideas). They used ChatGPT (\ToolChatGPT), Claude (\ToolClaude), Gemini (\ToolGemini), Copilot (\ToolCopilot) or another chatbot (\ToolOther); \NWebSearch said it searched the web. No names were collected, and the telemetry holds no idea text.\ifsubmission\else{} Participants accepted an on-screen notice; data is kept for 12 months under a random identifier, with the right to withdraw. The chatbot answer they pasted and a snapshot of their report were stored for the comparison, as the study page said.\fi{} \todo{state the ethics approval or exemption.}
 
-\textbf{Analysis.} Pre-specified: an exact two-sided Wilcoxon signed-rank test on confidence change, \vd minus chatbot (primary); the same for \NSecFamily secondary measures (Holm~\cite{holm1979simple}); an order check; evidence opened; votes by status; sign tests for the six preferences (Holm). Effect sizes are rank-biserial $r$ or Cliff's $\delta$ with bootstrap 95\% CIs. All else is \emph{exploratory}. Data: the export of \SnapshotDate.
+\textbf{Analysis.} Pre-specified: an exact two-sided Wilcoxon signed-rank test on confidence change, \vd minus chatbot (primary); the same for \NSecFamily secondary measures (Holm~\cite{holm1979simple}); an order check; evidence opened; votes by status; sign tests for the six preferences (Holm). Effect sizes are rank-biserial $r$ or Cliff's $\delta$ with bootstrap 95\% CIs. All else is \emph{exploratory}. Data: the export of \SnapshotDate; the last complete pair was recorded on \StudyEnd.
 
 \section{Results}
 \begin{widefigure}
@@ -181,13 +171,16 @@ Sources collapsed under each claim, one tap away & R2; verification must be chea
 \end{widefigure}
 
 \subsection{RQ1: Judgement and evidence}
-\finding{The chatbot lowered confidence, and most for people who already trusted AI; \vd did not on average.} Confidence fell after the chatbot (\ConfChatPre$\rightarrow$\ConfChatPost; down for \ChatDown of \NPairs; $p=\ChatVsZeroP$) and was unchanged after \vd (\ConfVdPre$\rightarrow$\ConfVdPost; \VdDown down, \VdSame unchanged, \VdUp up; $p=\VdVsZeroP$; Fig.~\ref{fig:conf}a). The paired difference favoured \vd (median \PrimaryMedian points, $p=\PrimaryP$, $r=\PrimaryR$ [\PrimaryRlo, \PrimaryRhi]). Exploratory: prior trust in AI chatbots predicted the chatbot's effect ($\rho=\TrustRhoChat$ [\TrustRhoChatLo, \TrustRhoChatHi]; Fig.~\ref{fig:conf}b); high-trust participants, $\geq 5$ of 7, changed by \HighTrustChat points, the rest by \LowTrustChat), and less so \vd's ($\rho=\TrustRhoVd$).
+\finding{The chatbot lowered confidence, most for people who already trusted AI; \vd did not on average.} Confidence fell after the chatbot (\ConfChatPre$\rightarrow$\ConfChatPost; down for \ChatDown of \NPairs; $p=\ChatVsZeroP$) and was unchanged after \vd (\ConfVdPre$\rightarrow$\ConfVdPost; \VdDown down, \VdSame unchanged, \VdUp up; $p=\VdVsZeroP$; Fig.~\ref{fig:conf}a). The paired difference favoured \vd (median \PrimaryMedian points, $p=\PrimaryP$, $r=\PrimaryR$ [\PrimaryRlo, \PrimaryRhi]). Exploratory: prior trust in AI chatbots predicted the chatbot's effect ($\rho=\TrustRhoChat$ [\TrustRhoChatLo, \TrustRhoChatHi]; Fig.~\ref{fig:conf}b): participants who rated their trust $\geq 5$ of 7 changed by \HighTrustChat points and the rest by \LowTrustChat. The relation was weaker for \vd ($\rho=\TrustRhoVd$).
 
-\emph{Caveats.} In \NSliderDefault of \NPairs pairs the \vd ``before'' slider stayed at its default; among the \NSliderMoved who moved it the difference shrank (median \SensMovedMedian, $p=\SensMovedP$). ``Confidence after'' ($p=\SensAfterP$) and a mixed model (tool$\times$time $b=\LmmB$ [\LmmLo, \LmmHi], $p=\LmmP$) agree, and order did not moderate the result ($p=\OrderP$; Appendix~\ref{app:robust}).
+\emph{Caveats.} In \NSliderDefault of \NPairs pairs the \vd ``before'' slider stayed at its default; among the \NSliderMoved who moved it the difference shrank (median \SensMovedMedian, $p=\SensMovedP$). \ifsubmission ``Confidence after'' ($p=\SensAfterP$), a mixed model ($p=\LmmP$) and the order check agree (Appendix~\ref{app:robust}).\else``Confidence after'' ($p=\SensAfterP$) and a mixed model (tool$\times$time $b=\LmmB$ [\LmmLo, \LmmHi], $p=\LmmP$) agree, and order did not moderate the result ($p=\OrderP$; Appendix~\ref{app:robust}).\fi\ifsubmission\else{} We read H1 as suggestive, not established.\fi
 
-\subsection{RQ2: Evidence use}
-\finding{About half the participants opened the evidence, and they became more cautious; self-reports missed this.} Sources were expanded in \RunsSrcExpanded of \NRunsDone runs (\PctSrcExpanded\%), a source page was opened in \RunsSrcPage, and the score breakdown in \RunsBreakdown; at least one inspection happened in \RunsAnyInspect (\PctAnyInspect\%). Yet \SelfNoneVd of \SelfNVd said they checked no sources. Exploratory: the \NInspected participants who opened the evidence \emph{lowered} their confidence (mean \InspMean) and those who did not \emph{raised} it (\NotInspMean; $p=\InspP$, $\delta=\InspDelta$ [\InspDeltaLo, \InspDeltaHi]; Fig.~\ref{fig:conf}c), an association only, since people chose whether to open it.
+\ifsubmission \finding{Labels were read, not taken on trust.} Agreement fell from \AgreeConfirmed\% for confirmed claims to \AgreeUnverified\% for unverified ones, and \DisagreeContradicted\% of votes on contradicted claims disagreed; within a run, people agreed more with confirmed than unverified claims in \WithinPos of \WithinRuns runs ($p=\WithinSignP$; Fig.~\ref{fig:votes}a in the appendix).\else \finding{Labels were read, not taken on trust.} Agreement was \AgreeConfirmed\% for confirmed claims, \AgreeDisputed\% disputed, \AgreeContradicted\% contradicted and \AgreeUnverified\% unverified (Fig.~\ref{fig:votes}a\ifsubmission{} in the appendix\fi), with \DisagreeContradicted\% disagreement on contradicted claims. Within a run, people agreed more with confirmed than unverified claims in \WithinPos of \WithinRuns runs (\WithinNeg the other way; sign test $p=\WithinSignP$); a permutation test on the status$\times$vote table gave $p=\VotePermP$. \ComprehOK of \ComprehN read ``unverified'' as ``not enough independent sources either way''.\fi
 
+\subsection{RQ2: Evidence use and self-report}
+\finding{Almost half of the runs inspected the evidence, and inspectors became more cautious; self-reports missed this.} Sources were expanded in \RunsSrcExpanded of \NRunsDone completed runs (\PctSrcExpanded\%), a source page was opened in \RunsSrcPage, and the score breakdown in \RunsBreakdown; at least one inspection happened in \RunsAnyInspect (\PctAnyInspect\%). Yet \SelfNoneVd of \SelfNVd said they checked no sources; expanding a quote inside the report did not count as ``checking'' for them. Exploratory: the \NInspected participants who opened the evidence \emph{lowered} their confidence (mean \InspMean) and those who did not \emph{raised} it (\NotInspMean; $p=\InspP$, $\delta=\InspDelta$ [\InspDeltaLo, \InspDeltaHi]; Fig.~\ref{fig:conf}c).\ifsubmission{} An association only: people chose whether to open it.\else{} The same split showed no such difference for the chatbot (\InspChatMean vs.\ \NotInspChatMean, $p=\InspChatP$), so it is not only that careful people are more sceptical; it remains an association, since people chose whether to open the evidence.\fi
+
+\ifsubmission\else
 \begin{widefigure}
   \centering
   \includegraphics{figures/fig-votes-prefs-\figtag.pdf}
@@ -195,37 +188,60 @@ Sources collapsed under each claim, one tap away & R2; verification must be chea
   \Description{Left: stacked bars of agree, not sure and disagree per status: confirmed \AgreeConfirmed percent agree, disputed \AgreeDisputed, unverified \AgreeUnverified, contradicted \AgreeContradicted with \DisagreeContradicted percent disagree. Right: VistaDex versus chatbot counts per question: honest about uncertainty \PrefHonestyVd to \PrefHonestyChat, more accurate \PrefAccuracyVd to \PrefAccuracyChat, helped more overall \PrefOverallVd to \PrefOverallChat, better for deciding \PrefDecisionVd to \PrefDecisionChat, showed the risks \PrefRisksVd to \PrefRisksChat, better evidence \PrefEvidenceVd to \PrefEvidenceChat.}
   \label{fig:votes}
 \end{widefigure}
+\fi
 
-\finding{Labels were read, not taken on trust.} Agreement was \AgreeConfirmed\% for confirmed claims, \AgreeDisputed\% disputed, \AgreeContradicted\% contradicted and \AgreeUnverified\% unverified (Fig.~\ref{fig:votes}a), with \DisagreeContradicted\% disagreement on contradicted claims. Within a run, people agreed more with confirmed than unverified claims in \WithinPos of \WithinRuns runs (\WithinNeg the other way; sign test $p=\WithinSignP$); a permutation test on the status$\times$vote table gave $p=\VotePermP$. \ComprehOK of \ComprehN read ``unverified'' as ``not enough independent sources either way''.
+\subsection{RQ3: Perception, and what the evidence added}
+\finding{\vd was seen as more honest about uncertainty and more accurate, at the cost of time.} \PrefHonestyVd of \NPrefs chose it as more honest about what it did not know (Holm $p=\PrefHonestyHolm$; Fig.~\ref{fig:votes}b); \PrefAccuracyVd chose it as more accurate ($p=\PrefAccuracyP$, Holm $p=\PrefAccuracyHolm$). Trust was higher after \vd (\SecTrustVd vs.\ \SecTrustChat; $p=\SecTrustP$, Holm $p=\SecTrustHolm$); no secondary measure survived correction (Table~\ref{tab:measures}\ifsubmission{} in the appendix\fi). The \vd part took longer (median \SecTimeVd vs.\ \SecTimeChat minutes, about one of them waiting for the run) with similar self-rated effort. After the chatbot, participants wrote verdicts (``the idea is a flop''); after \vd, what to look into (Appendix~\ref{app:qual}). \todo{two coders code all open answers.}
 
-\subsection{RQ3: Perception}
-\finding{\vd was seen as more honest about uncertainty and more accurate, at the cost of time.} \PrefHonestyVd of \NPrefs chose it as more honest about what it did not know (Holm $p=\PrefHonestyHolm$; Fig.~\ref{fig:votes}b); \PrefAccuracyVd chose it as more accurate ($p=\PrefAccuracyP$, Holm $p=\PrefAccuracyHolm$). Trust was higher after \vd (\SecTrustVd vs.\ \SecTrustChat; $p=\SecTrustP$, Holm $p=\SecTrustHolm$); no secondary measure survived correction (Table~\ref{tab:measures}\ifsubmission{} in the appendix\fi). The \vd part took longer (median \SecTimeVd vs.\ \SecTimeChat minutes, one of them waiting for the run) with similar self-rated effort. After the chatbot, participants wrote verdicts (``the idea is a flop''); after \vd, what to look into (Appendix~\ref{app:qual}). \todo{two coders code all open answers.}
+\finding{Chatbots raised the obvious claims but rarely the specific leads.} Exploratory, by name matching (\NCovPairs pairs of answers): chatbots raised \CovClaims\% of the claims \vd checked (\CovClaimsNum/\CovClaimsDen) but named \CovComp\% of its competitors (\CovCompNum/\CovCompDen) and \CovGrave\% of its shut-down startups (\CovGraveNum/\CovGraveDen); \CovVerdictAnswers answers gave a verdict. This shows what the report added, not which tool was right.
 
 \ifsubmission\else
 \measurestable
 \fi
 
 \section{Discussion}
-\textbf{What ``better'' means here.} \vd does not aim to move confidence, so an unchanged average is not a failure; the question is whether confidence follows evidence. The chatbot's effect scaled with prior trust in AI, a signature of automation bias~\cite{parasuraman1997humans}; after \vd, the direction depended on whether people opened the evidence. But the chatbot's scepticism was partly warranted: its drops were larger when the \vd report held more contradicted claims ($\rho=\ContraRhoChat$, $n=\NContra$; exploratory), whereas changes after \vd were not ($\rho=\ContraRhoVd$). Claim-level evidence did not add up to an overall judgement. Without an answer key we cannot claim better calibration.
+\textbf{What ``better'' means here.} \vd does not aim to move confidence, so an unchanged average is not a failure; the question is whether confidence follows the evidence. The chatbot's effect scaled with prior trust in AI, a signature of automation bias~\cite{parasuraman1997humans}; after \vd, the direction depended on whether people opened the evidence, as when checking citations lowers trust~\cite{ding2025citations}. But the chatbot's scepticism was partly warranted: its drops were larger when the \vd report held more contradicted claims ($\rho=\ContraRhoChat$, $n=\NContra$; exploratory), whereas changes after \vd were not ($\rho=\ContraRhoVd$). Claim-level evidence did not add up to an overall judgement, and without an answer key we cannot claim better calibration.\ifsubmission{} As in PaperTrail~\cite{martinboyle2026papertrail}, the interface alone changed little; opening the evidence did, and self-reports missed it.\else
 
-\textbf{Design implications.} (1)~Show the deciding quote in the claim card, since opening sources went with more caution. (2)~Ask people to open one source before rating a contradicted claim, a light forcing function~\cite{bucinca2021trust}. (3)~Add a synthesis line on what the contradicted claims mean, without a verdict.
+\textbf{Provenance changes feelings more than judgement, unless it is opened.} PaperTrail lowered trust but not reliance~\cite{martinboyle2026papertrail}; against a fluent chatbot, our report was trusted slightly more. In both, the interface alone did little; opening the evidence did, and self-reports missed it, so verification should be logged, not asked about.\fi
 
-\textbf{Limitations.} A small, self-selected sample, mostly students and founders; sliders often left at default; own ideas in \NOwnIdea pairs; a chatbot prompt that mirrored \vd's sections; no answer key; one session. The inspection and AI-trust analyses are exploratory and correlational.
+\textbf{Design implications.} (1)~Show the deciding quote in the claim card, since opening sources went with more caution. (2)~Ask people to open one source before rating a contradicted claim, a light forcing function~\cite{bucinca2021trust}. (3)~Add a synthesis line on what contradicted claims mean, without a verdict.\ifsubmission\else{} (4)~Evaluate such tools by whether confidence moves with the evidence a person saw, not by confidence or trust.\fi
+
+\textbf{Limitations and threats to validity.} \emph{Construct:} confidence is not correctness, there is no answer key, and half the \vd ``before'' sliders stayed at default. \emph{Internal:} participants knew we built \vd, which can inflate preferences; the chatbot prompt mirrored \vd's sections;\ifsubmission\else{} the second ``before'' only partly reset;\fi{} the inspection and AI-trust analyses are correlational. \emph{External:} a small, self-selected, mostly student sample in one country and one session\ifsubmission.\else; the report changed slightly across study versions.\fi
 
 \ifsubmission\else
-\textbf{Feasibility and extensibility.} \vd is a static site with a small serverless proxy; it runs end to end without keys in a labelled demo mode, and every weight and threshold sits in one configuration file pinned by tests. Live runs took a median of \RunMedianSec\,s; \NRunsFailed of \NRunsStarted failed (\NRunsTimeout timeouts at 240\,s). New claim types, markets or OpenAI-compatible model backends plug in without changing the interface, and the graveyard grows as entries are confirmed by two sources. The binding constraint is cost: free-tier model and search quotas cap the number of runs per day.
+\begin{widetable}
+\centering\small
+\caption{Design rationale: each decision, its reason (requirement and literature), its cost and the alternative we rejected.}
+\label{tab:rationale}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.27\textwidth}p{0.23\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Decision & Why & Cost & Alternative considered \\
+\midrule
+A status needs two independent sites that agree, and none against & R1, R3; a single citation may not support the claim~\cite{liu2023verifiability} & Many claims stay ``unverified'' & One source, or the model's own judgement \\
+No overall verdict & R5; a verdict invites over-reliance~\cite{passi2022overreliance} and sycophancy~\cite{sharma2024sycophancy} & Less satisfying for someone who wants an answer & Go / no-go verdict, as chatbots give \\
+Score computed in code, with ``How this was calculated'' & R5; a number must be checkable & Less nuanced than a model's overall judgement & A model-assigned score or grade \\
+Status as word and icon; no status hue is green & R3; ``confirmed'' must not read as ``good''; colour-vision accessibility & Slower to scan than traffic lights & Red / amber / green \\
+Objections in the same card, type and spacing as claims & R4; counter one-sided answers~\cite{sharma2024sycophancy} & A longer report & A collapsed ``risks'' section \\
+Shut-down startups shown as ``leads to check'', with cause and shared words & A shared word is not a shared fate; naming real startups risks harm & Weaker warning signal & ``Similar startup failed'' warnings \\
+Sources collapsed under each claim, one tap away & R2; verification must be cheap~\cite{vasconcelos2023explanations} & Most people never expand them & All quotes inline, or links out only \\
+``Before you rely on this'' note above the score & The caveat must be read before the number anchors & One more thing to read & Caveat after the score or in a footnote \\
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+\textbf{Feasibility and extensibility.} \vd is a static site with a small serverless proxy; it runs end to end without keys in a labelled demo mode, and every weight and threshold sits in one configuration file pinned by tests. Live runs took a median of \RunMedianSec\,s; \NRunsFailed of \NRunsStarted failed (\NRunsTimeout timeouts at 240\,s). New claim types, markets or OpenAI-compatible model backends plug in without changing the interface, and the graveyard grows as entries are confirmed by two sources. In daily use a founder screens an idea in about a minute and gets a list of what to check, and an accelerator can screen a batch and compare decomposable scores with the reasons one tap away. The binding constraint is cost: free-tier model and search quotas cap the number of runs per day.
 
 \textbf{Ethics and society.} Recording starts only after a Welcome notice, nothing is recorded after ``Use without recording'', and the telemetry describes runs by lengths and counts, never by idea text. Three risks remain. A screener can become a gatekeeper if accelerators or investors reject applications on its score; giving no verdict and a decomposable score is our mitigation, not a guarantee. Naming real startups as failures can harm their founders, so matches are framed as leads with the cause and the evidence. Web search covers some markets better than others, so ideas aimed at under-covered markets will see more ``unverified'' claims; the report says ``nothing found in $N$ sources'' rather than treating absence as evidence.
 
-\textbf{Next.} An answer key per idea to measure appropriate reliance per claim~\cite{schemmer2023appropriate}, the design changes above, a ``before'' slider that starts unset, and a pilot with an accelerator.
+\textbf{Next.} An answer key per idea to measure appropriate reliance per claim~\cite{schemmer2023appropriate,bo2025rely}, the design changes above, a ``before'' slider that starts unset, recruitment beyond the authors' networks, and a pilot with an accelerator.
 \fi
 
 \section{Conclusion}
-A chatbot moved confidence most for people who trusted AI; an evidence-linked report moved it as far as people opened the evidence. Such tools should be judged by whether judgement follows the evidence.
+A chatbot moved confidence most for people who already trusted AI; an evidence-linked report moved it as far as people opened the evidence. Such tools should be judged by whether judgement follows the evidence.
 
 \begin{acks}
 We thank the participants. \todo{advisor and anyone else.}
-\todo{confirm or rewrite this generative-AI disclosure (ACM authorship policy):} Generative AI (Claude) helped write code, the analysis scripts and drafts of this text; the authors checked every number against the data and take responsibility for the content. The narration of the demo and teaser videos is a synthetic voice (Google Gemini text-to-speech). \vd itself uses hosted LLMs as described in Section~\ref{sec:system}.
+\todo{confirm or rewrite this generative-AI disclosure (ACM authorship policy):} Generative AI (Claude) helped write code, the analysis scripts and drafts and revisions of this text; the authors checked every number against the data and every reference against its source, and take responsibility for the content. The narration of the demo and teaser videos is a synthetic voice (Google Gemini text-to-speech). \vd itself uses hosted LLMs as described in Section~\ref{sec:system}.
 \end{acks}
 
 \bibliographystyle{ACM-Reference-Format}
@@ -237,6 +253,43 @@ We thank the participants. \todo{advisor and anyone else.}
 \ifsubmission
 \section{All paired measures}
 \begingroup\renewenvironment{widetable}{\begin{center}\begin{minipage}{\textwidth}\centering\captionsetup{type=table}}{\end{minipage}\end{center}}\measurestable\endgroup
+\fi
+\ifsubmission
+\section{Claim votes and preferences}
+\begin{figure}[h]
+  \centering
+  \includegraphics{figures/fig-votes-prefs-\figtag.pdf}
+  \caption{(a)~Agreement with \vd's label, by claim status (latest vote per claim; \NVotes votes in \NVoteRuns runs). The tag shows the product's status colour; the word carries the meaning. (b)~Six forced choices ($n=\NPrefs$); exact sign tests over those who chose a tool, Holm-adjusted; ``same'' is not in the bars.}
+  \Description{Left: stacked bars of agree, not sure and disagree per status: confirmed \AgreeConfirmed percent agree, disputed \AgreeDisputed, unverified \AgreeUnverified, contradicted \AgreeContradicted with \DisagreeContradicted percent disagree. Right: VistaDex versus chatbot counts per question: honest about uncertainty \PrefHonestyVd to \PrefHonestyChat, more accurate \PrefAccuracyVd to \PrefAccuracyChat, helped more overall \PrefOverallVd to \PrefOverallChat, better for deciding \PrefDecisionVd to \PrefDecisionChat, showed the risks \PrefRisksVd to \PrefRisksChat, better evidence \PrefEvidenceVd to \PrefEvidenceChat.}
+  \label{fig:votes}
+\end{figure}
+\section{Study design}
+\begin{figure}[h]
+\centering
+\ifsubmission\begin{minipage}[c]{0.6\textwidth}\fi
+\resizebox{\designwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, node distance=1.5mm,
+  box/.style={draw=black!70, rounded corners=1.5pt, inner sep=2.2pt, align=center, minimum height=6.5mm},
+  cb/.style={box, fill=orange!22}, vd/.style={box, fill=green!12}, nt/.style={box, fill=black!4},
+  arr/.style={-{Latex[length=1.4mm]}, black!70}]
+  \node[nt] (p1) {Profile\\[-1pt]{\scriptsize AI trust, use}};
+  \node[cb, right=of p1] (a1) {Chatbot part\\[-1pt]{\scriptsize before $\rightarrow$ after}};
+  \node[vd, right=of a1] (b1) {\vd part\\[-1pt]{\scriptsize before $\rightarrow$ after}};
+  \node[nt, right=of b1] (c1) {Compare\\[-1pt]{\scriptsize 6 choices}};
+  \node[nt, below=2.2mm of p1] (p2) {Profile\\[-1pt]{\scriptsize AI trust, use}};
+  \node[vd, right=of p2] (a2) {\vd part\\[-1pt]{\scriptsize before $\rightarrow$ after}};
+  \node[cb, right=of a2] (b2) {Chatbot part\\[-1pt]{\scriptsize before $\rightarrow$ after}};
+  \node[nt, right=of b2] (c2) {Compare\\[-1pt]{\scriptsize 6 choices}};
+  \foreach \u/\v in {p1/a1,a1/b1,b1/c1,p2/a2,a2/b2,b2/c2} \draw[arr] (\u) -- (\v);
+  \node[left=1mm of p1, align=right, font=\scriptsize] {Order A\\$n{=}\NOrderCbFirst$};
+  \node[left=1mm of p2, align=right, font=\scriptsize] {Order B\\$n{=}\NOrderVdFirst$};
+\end{tikzpicture}}
+\ifsubmission\end{minipage}\hfill\begin{minipage}[c]{0.37\textwidth}\fi
+\caption{Study design. Each part measured confidence before and after (0--100), trust, usefulness, ``helped me see what to verify'' and effort (1--7); the \vd part also logged evidence opened and a vote on each claim and objection.}
+\Description{Two rows of four boxes. Order A: profile, chatbot part, VistaDex part, compare. Order B: profile, VistaDex part, chatbot part, compare.}
+\label{fig:design}
+\ifsubmission\end{minipage}\fi
+\end{figure}
 \fi
 \section{Robustness of the primary result}\label{app:robust}
 \begin{center}\begin{minipage}{\textwidth}\centering
@@ -252,7 +305,7 @@ Participants partly reset between parts: the second ``before'' equalled the firs
 \captionof{table}{Exploratory correlates of the chatbot's effect on confidence (Spearman). Answer features are counted from fixed word lists in the pasted answer (median \ChatWordsMedian words; \ChatVerdictAnswers answers contained a verdict phrase).}
 \input{generated/features}
 \end{minipage}\end{center}
-Preferences did not favour the option shown first (\PrefFirstShown of \PrefFirstShownN non-``same'' choices, $p=\PrefFirstShownP$). Objections drew \ObjAgree\% agreement regardless of severity (high \ObjAgreeHigh\%, low \ObjAgreeLow\%). Participants flagged \NFlags items as ``This looks wrong''. Of \NRunsStarted runs, \NRunsDone completed (median \RunMedianSec\,s, IQR \RunIQRLo--\RunIQRHi) and \NRunsFailed failed (\NRunsTimeout timeouts). The waiting-screen graveyard quiz was started in \QuizStarted of \QuizLive live runs (\QuizCorrect\% of answers correct).
+Preferences did not favour the option shown first (\PrefFirstShown of \PrefFirstShownN non-``same'' choices, $p=\PrefFirstShownP$). Objections drew \ObjAgree\% agreement regardless of severity (high \ObjAgreeHigh\%, low \ObjAgreeLow\%). Participants flagged \NFlags items as ``This looks wrong''. Of \NRunsStarted runs, \NRunsDone completed (median \RunMedianSec\,s, IQR \RunIQRLo--\RunIQRHi) and \NRunsFailed failed (\NRunsTimeout timeouts).
 
 \section{Open answers: first-pass themes}\label{app:qual}
 \begin{center}\begin{minipage}{\textwidth}\centering

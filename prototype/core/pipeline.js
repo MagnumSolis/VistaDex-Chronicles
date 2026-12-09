@@ -24,7 +24,7 @@ import { searchLegal, MARKET_NAME } from "./stages/legal.js";
 const stripSearch = ({ search, ...rest }) => rest;
 // Bump when the pipeline's output for the same input would change (prompts, rules, stages): cached reports
 // from an older version are not reused (worker/src/index.js cacheKey).
-export const PIPELINE_VERSION = "2026-11-28a";
+export const PIPELINE_VERSION = "2026-12-10a"; // 10 Dec: reports cached during the LLM outage are not reused
 // Rough cost of one optional search stage (search + fetch + one model call), and what the objector needs after.
 const CALLS_PER_SEARCH = 3;
 const CALLS_RESERVED = 3;

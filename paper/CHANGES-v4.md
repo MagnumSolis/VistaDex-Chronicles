@@ -39,15 +39,17 @@ counts expanding the quoted sources inside the report: 13 of 36 runs, 16 of 36 w
 - **Limitations** rewritten as threats to validity (construct, internal, external), adding a threat the old text missed:
   **participants knew the authors built VistaDex**, which can inflate the preference questions.
 - **Course build only**: "How the design changed during the study" (the claim-context fix, Idea C retired, the 150 s
-  cap with an honest timeout, the "This looks wrong" flag; all from the git log of 27-28 Nov), daily-use sentence,
-  and a stakeholder TODO that names the GikaGraph call and the Elevation Capital conversation for the team to confirm.
+  cap with an honest timeout, the "This looks wrong" flag; all from the git log of 27-28 Nov) and a daily-use sentence.
 - **Removed**: the waiting-screen quiz statistic (not related to any RQ).
 - **Layout**: in the course build the design-rationale table moved next to the discussion so the results figures sit
   beside the results; in the CHI build, Figures 2 and 4 moved to the appendix and a few sentences were shortened so the
   body still ends on page 4.
 
 ## 4. Still open (red TODOs in the PDF)
-1. Stakeholder findings: who, when, n, and what they said.
-2. Ethics approval or exemption.
-3. Two coders for the open answers.
-4. Acknowledgements and the generative-AI disclosure wording.
+1. Ethics approval or exemption.
+2. Two coders for the open answers.
+3. Acknowledgements and the generative-AI disclosure wording.
+
+## 5. Later edits (10 Dec)
+- No stakeholder-conversation findings in the paper (team decision); the stakeholder description and R1-R5 stay.
+- Participants: every participant saw a data-collection screen before any telemetry started.

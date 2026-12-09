@@ -42,6 +42,7 @@ round 20 pairs to "about 20" or "around 30" in the paper or slides that report r
 | [`figures/fig2-study-design.png`](figures/fig2-study-design.png) | Fig 2: the counterbalanced study design (Order A n = 11, Order B n = 9) | Method slide |
 | [`figures/fig3-confidence.png`](figures/fig3-confidence.png) / `.pdf` | Fig 3: (a) confidence before/after each tool, (b) change vs prior trust in AI, (c) change by whether evidence was opened | Results slides (RQ1, RQ2) |
 | [`figures/fig4-votes-preferences.png`](figures/fig4-votes-preferences.png) / `.pdf` | Fig 4: (a) agreement with the label by claim status, (b) the six forced choices | Results slides (RQ1 labels, RQ3) |
+| [`presentation/VistaDex-final-presentation.pptx`](presentation/VistaDex-final-presentation.pptx) | **Final presentation**: 18 slides for the 15-minute talk (teaser and demo videos first, then about 10.5 minutes of slides), speaker notes with timings on every slide; the two video slides show stills in this export | BITS F364 final presentation |
 | [`results/numbers.json`](results/numbers.json) | Every number in the paper (aggregates only, no participant data) | Checking a number before you put it on a slide |
 
 Why the two PDFs look different: CHI requires submissions in ACM's single-column review format with line numbers

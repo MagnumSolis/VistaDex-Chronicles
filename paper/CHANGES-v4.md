@@ -53,3 +53,5 @@ counts expanding the quoted sources inside the report: 13 of 36 runs, 16 of 36 w
 ## 5. Later edits (10 Dec)
 - No stakeholder-conversation findings in the paper (team decision); the stakeholder description and R1-R5 stay.
 - Participants: every participant saw a data-collection screen before any telemetry started.
+- Robustness: without the pair that most contradicts H1 (C222, chatbot part restarted), median +20, p < .001 (n = 19); kept, so the reported result is the conservative one.
+- Participants (course build): two typed codes outside the recruiter ranges (C222, PS5), both kept.

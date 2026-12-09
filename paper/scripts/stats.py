@@ -229,6 +229,10 @@ ci = boot_ci(rb, dd.values)
 put("PrimaryMedian", sgn(np.median(dd), 0 if float(np.median(dd)).is_integer() else 1)); put("PrimaryP", h1["p"], "p")
 put("PrimaryWplus", g(h1["wp"])); put("PrimaryWminus", g(h1["wm"])); put("PrimaryNnz", h1["n"])
 put("PrimaryR", f"{h1['r']:.2f}"); put("PrimaryRlo", f"{ci[0]:.2f}"); put("PrimaryRhi", f"{ci[1]:.2f}")
+# robustness: drop the single pair that most contradicts H1 (most negative VistaDex - chatbot difference)
+_i = int(np.argmin(dd)); _dd = np.delete(np.asarray(dd, float), _i); _h = wilcoxon_exact(_dd)
+put("LooMedian", sgn(np.median(_dd), 0 if float(np.median(_dd)).is_integer() else 1)); put("LooP", _h["p"], "p"); put("LooN", len(_dd))
+put("LooVd", sgn(float(cp.vistadex_delta.iloc[_i]))); put("LooChat", sgn(float(cp.chatbot_delta.iloc[_i])))
 assert abs(h1["p"] - summ["h1"]["paired"]["test"]["p"]) < 1e-6, (h1["p"], summ["h1"]["paired"]["test"]["p"])
 
 # sensitivity (a): VistaDex 'before' slider moved off its start

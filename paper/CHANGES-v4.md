@@ -55,3 +55,16 @@ counts expanding the quoted sources inside the report: 13 of 36 runs, 16 of 36 w
 - Participants: every participant saw a data-collection screen before any telemetry started.
 - Robustness: without the pair that most contradicts H1 (C222, chatbot part restarted), median +20, p < .001 (n = 19); kept, so the reported result is the conservative one.
 - Participants (course build): two typed codes outside the recruiter ranges (C222, PS5), both kept.
+
+## 6. Refinement round 1 (10 Dec)
+- **Title:** "Does Judgement Follow the Evidence? Comparing an Evidence-Linked Idea Screener with People's Own AI Chatbots".
+- **RQs:** RQ1 how the report changes confidence vs the person's own chatbot (H1, H5); RQ2 authority (prior trust in AI) or
+  evidence (H3, H4); RQ3 inspection and self-report (H2). The Analysis paragraph lists H1-H5 and maps each to its RQ.
+- **Results reorganised** under the new RQs. The counter-finding (labels read but not weighed: chatbot drops tracked
+  contradicted claims, VistaDex changes did not) is now a headline finding under RQ2.
+- **The "before" slider:** VistaDex's sat at the end of the idea form and was left untouched at 50 in 20 of 36 study runs;
+  the chatbot's was its own step and was at 50 in 5 of 27. New post hoc sensitivity (carry the chatbot "after" forward as
+  the VistaDex "before" when VistaDex came second): median +5, n = 15, p = .087. H1 is now read as "the chatbot reliably
+  lowered confidence; a difference from VistaDex is not established". Macros VdPre*, CbPre*, Carry* in stats.py.
+- **Abstract:** exploratory findings marked; the H1 caveat stated.
+- **Limitations:** the two "before" questions were asked differently; the tools differed in structure and length.

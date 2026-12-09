@@ -233,6 +233,25 @@ put("PrimaryR", f"{h1['r']:.2f}"); put("PrimaryRlo", f"{ci[0]:.2f}"); put("Prima
 _i = int(np.argmin(dd)); _dd = np.delete(np.asarray(dd, float), _i); _h = wilcoxon_exact(_dd)
 put("LooMedian", sgn(np.median(_dd), 0 if float(np.median(_dd)).is_integer() else 1)); put("LooP", _h["p"], "p"); put("LooN", len(_dd))
 put("LooVd", sgn(float(cp.vistadex_delta.iloc[_i]))); put("LooChat", sgn(float(cp.chatbot_delta.iloc[_i])))
+# the "before" sliders (study track, TEST excluded): how often they were left at the starting 50
+_reg = {e["session_id"]: e["payload"].get("code") for e in ev if e["type"] == "participant_registered"}
+_pre = [e["payload"] for e in ev if e["type"] == "confidence_pre" and _reg.get(e["session_id"])]
+_vdp = [x for x in _pre if x["condition"] == "vistadex"]; _cbp = [x for x in _pre if x["condition"] == "baseline"]
+put("VdPreN", len(_vdp)); put("VdPreUntouched", sum(1 for x in _vdp if x.get("moved") is False))
+put("CbPreN", len(_cbp)); put("CbPreFifty", sum(1 for x in _cbp if x["value"] == 50))
+put("PairsCbPreFifty", int((cp.chatbot_pre == 50).sum()))
+# post hoc: when VistaDex came second and its "before" was untouched, carry the chatbot "after" forward as the
+# VistaDex "before"; when VistaDex came first and was untouched, leave the pair out
+_cf = []
+for _, r in cp.iterrows():
+    vpre = float(r.vistadex_pre)
+    if str(r.vistadex_preMoved).lower() == "false":
+        if r.order == "vistadex-first":
+            continue
+        vpre = float(r.chatbot_post)
+    _cf.append((float(r.vistadex_post) - vpre) - float(r.chatbot_delta))
+_hc = wilcoxon_exact(_cf)
+put("CarryN", len(_cf)); put("CarryMedian", sgn(np.median(_cf), 0 if float(np.median(_cf)).is_integer() else 1)); put("CarryP", _hc["p"], "p")
 assert abs(h1["p"] - summ["h1"]["paired"]["test"]["p"]) < 1e-6, (h1["p"], summ["h1"]["paired"]["test"]["p"])
 
 # sensitivity (a): VistaDex 'before' slider moved off its start

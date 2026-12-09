@@ -1,5 +1,5 @@
 # Cloudflare Worker config for the VistaDex proxy. See docs/DEPLOY.md.
-# Secrets (GROQ_API_KEY, MISTRAL_API_KEY, TINYFISH_API_KEY, EXPORT_TOKEN, ACCESS_CODES) are
+# Secrets (ANTHROPIC_API_KEY, GROQ_API_KEY, MISTRAL_API_KEY, TINYFISH_API_KEY, EXPORT_TOKEN, ACCESS_CODES) are
 # set with `npx wrangler secret put <NAME>` — never written in this file.
 name = "vistadex-proxy"
 main = "src/index.js"

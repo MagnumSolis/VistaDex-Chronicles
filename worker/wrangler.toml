@@ -18,6 +18,10 @@ ACCESS_REQUIRED = "false"
 SCREEN_DAILY_CAP = "300"
 # Run deadline for one /screen, in ms: past it, provider calls stop and the report is built from what arrived (client waits 240 s).
 RUN_DEADLINE_MS = "150000"
+# Claude model (10 Dec 2026, Lakshit): Sonnet first, Opus if Sonnet fails. Change here, not in the dashboard
+# (wrangler deploy replaces dashboard vars). The key itself is the ANTHROPIC_API_KEY secret.
+ANTHROPIC_MODEL = "claude-sonnet-5-5"
+ANTHROPIC_FALLBACK_MODELS = "claude-opus-5-5"
 
 # Per-IP rate limits (Workers Rate Limiting API; Wrangler >= 4.36). period must be 10 or 60.
 # Check before deploy: that the binding is available on your Cloudflare plan (docs/DEPLOY.md).

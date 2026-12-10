@@ -52,6 +52,7 @@ npm run db:init                   # runs schema.sql against the remote D1 databa
 Each command prompts for the value. The value is stored encrypted by Cloudflare and never goes in a file.
 
 ```bash
+npx wrangler secret put ANTHROPIC_API_KEY   # Claude: tried first when set (added 10 Dec 2026)
 npx wrangler secret put GROQ_API_KEY
 npx wrangler secret put MISTRAL_API_KEY
 npx wrangler secret put TINYFISH_API_KEY
@@ -59,10 +60,16 @@ npx wrangler secret put EXPORT_TOKEN      # a long random string; only researche
 npx wrangler secret put ACCESS_CODES      # the study access code (see section 3b), e.g. K7Q2-MX9P
 ```
 
-Optional model overrides (defaults shown) can be set as secrets or `[vars]`:
-- `GROQ_MODEL=llama-3.3-70b-versatile`
-- `MISTRAL_SMALL_MODEL=mistral-small-latest`
-- `MISTRAL_OBJECTOR_MODEL=mistral-medium-latest`
+Optional model overrides (defaults shown) can be set as secrets or `[vars]`. Order: Claude, Mistral, Groq;
+each `*_FALLBACK_MODELS` is comma-separated ("" turns it off). A model that fails is skipped for the rest of
+that screening (prototype/core/providers/llm.js), so a dead provider costs one call, not one per claim.
+- `ANTHROPIC_MODEL=claude-opus-5-5`, `ANTHROPIC_FALLBACK_MODELS=claude-sonnet-5-5`
+- `MISTRAL_SMALL_MODEL=mistral-small-latest`, `MISTRAL_OBJECTOR_MODEL=mistral-medium-latest`, `MISTRAL_FALLBACK_MODELS=open-mistral-nemo`
+- `GROQ_MODEL=openai/gpt-oss-120b`, `GROQ_FALLBACK_MODELS=openai/gpt-oss-20b,llama-3.1-8b-instant,qwen/qwen3-32b`
+
+The fallback model ids other than the defaults that worked before 10 Dec are unverified on the team's
+accounts: one the account can't use fails once (404) and is skipped. Check the trace (`llm_fallback`) after
+the first live run.
 
 ## 3. Links (updated 20 Oct 2026)
 

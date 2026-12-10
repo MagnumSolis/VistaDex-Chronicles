@@ -50,8 +50,10 @@ test("no keys → no LLM routes and mock retrieval", () => {
 
 test("keys → Mistral first for quality stages, Groq first by default", () => {
   const routes = routesFromEnv({ GROQ_API_KEY: "g", MISTRAL_API_KEY: "m" });
-  assert.deepEqual(routes.default.map(b => b.name), ["groq", "mistral"]);
-  assert.deepEqual(routes.extract.map(b => b.name), ["mistral", "groq"]);
+  // Each provider now has several models (fallbacks, 10 Dec 2026): compare the order of providers.
+  const order = chain => chain.map(b => b.name).filter((n, i, a) => n !== a[i - 1]);
+  assert.deepEqual(order(routes.default), ["groq", "mistral"]);
+  assert.deepEqual(order(routes.extract), ["mistral", "groq"]);
   assert.equal(routes.objector[0].model, "mistral-medium-latest");
 });
 

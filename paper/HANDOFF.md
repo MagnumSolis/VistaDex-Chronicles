@@ -70,11 +70,11 @@ The 29 Nov version (18 of 28 pairs, p = .033) is in git history (commit before t
 
 1. Stakeholder findings (who, when, n): Introduction.
 2. Ethics approval or exemption: Study → Participants.
-3. Two team coders for the open answers; Appendix D is one coder's first pass.
+3. Independent coders for the open answers (Aditya, Richeek, Kushagra, 12-13 Dec); Appendix D is one coder's first pass.
 4. Acknowledgements and the ACM generative-AI disclosure: a draft is in the acks (team confirms the wording).
-5. Authors: Aditya Pradhan, Lakshit Tanwar, Richeek Mishra (set 6 Dec; Kushagra Agnihotri is not an author by the team's decision). Hidden in the anonymous build.
+5. Authors: course report: Aditya Pradhan, Lakshit Tanwar, Richeek Mishra (set 6 Dec). The CHI Posters author list is open until submission (21 Jan 2027). Hidden in the anonymous build.
 6. Check every reference against its DOI/arXiv page, and that each claim about it is right.
-7. Optional, stronger: fill `DEFAULT_ANSWER_KEY` (worker/src/research-join.js) to measure appropriate reliance;
+7. CHI Posters version (paper/PLAN-v5.md, Part 2): fill `DEFAULT_ANSWER_KEY` (worker/src/research-join.js) to measure appropriate reliance;
    recruit beyond 20 pairs; start the "before" slider unset.
 
 ## Rules that bite

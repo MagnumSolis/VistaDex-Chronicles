@@ -69,12 +69,12 @@ The current PDFs use the Research Console export of 6 Dec 2026 (4,387 events, 61
 ## Before submission (TODO(team), also in red in the PDF)
 
 1. **Stakeholders:** add what the stakeholder conversations actually found (e.g. the PIEDS interview), with dates and n. The course rubric asks for the need/requirement list; R1–R5 are currently derived from the product principles and the literature.
-2. **Ethics:** state the approval or exemption the study ran under.
-3. **Open answers:** two team members code them independently and report agreement (STUDY-PROTOCOL §7, item 8). The quoted phrases are short and anonymous; make sure the notice covered quoting.
+2. **Ethics:** the study was not reviewed by an ethics committee; the report says so, with how consent was taken (data-collection screen before any recording), that all participants were adults, took part voluntarily and were not paid, and how data is kept (12 months, random identifier, authors only).
+3. **Open answers:** Aditya, Richeek and Kushagra code them independently in their own sheets (12-13 Dec), and the report gives the agreement (STUDY-PROTOCOL §7, item 8). The quoted phrases are short and anonymous; make sure the notice covered quoting.
 4. **References:** read every cited paper and check each claim made about it (docs/GUIDE.md: cite only what you have read). The bibliographic details were written from memory and need checking against the DOI or arXiv page.
 5. **AI disclosure:** ACM's authorship policy requires disclosing generative-AI use. A draft is in the acknowledgements (Claude for code, analysis scripts and text drafts; Gemini TTS voice in the videos); the team confirms or rewrites it. The blog post is a separate deliverable that must be 100% your own writing.
-6. **Authors:** Aditya Pradhan, Lakshit Tanwar, Richeek Mishra (team decision, 6 Dec; Kushagra Agnihotri is not an author). Add the advisor only if the track allows it.
-7. **Optional, stronger:** fill the answer key (`DEFAULT_ANSWER_KEY` in worker/src/research-join.js) to report appropriate reliance per claim, and recruit beyond 20 pairs.
+6. **Authors:** course report: Aditya Pradhan, Lakshit Tanwar, Richeek Mishra (team decision, 6 Dec). The CHI Posters author list is open; CHI fixes it at submission (21 Jan 2027), and every author can hold one of the four review slots. Add the advisor only if the track allows it.
+7. **CHI Posters version:** fill the answer key (`DEFAULT_ANSWER_KEY` in worker/src/research-join.js) to report appropriate reliance per claim (plan: `paper/PLAN-v5.md`, Part 2).
 
 ## Course rubric (final report, Dec 15): where each criterion is covered
 

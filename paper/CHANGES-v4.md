@@ -96,7 +96,10 @@ counts expanding the quoted sources inside the report: 13 of 36 runs, 16 of 36 w
 | Feasibility, technical quality, discussion (24%): extensible, daily use, alternatives, society, readable | Discussion: feasibility and extensibility, daily use, ethics and society, "In short", future work |
 Team management (30% of the project) is a separate individual-reflection form, not part of the report.
 
-## PINNED (before 15 Dec, team): the answer key
-Fill `DEFAULT_ANSWER_KEY` (worker/src/research-join.js) for the claims of fixed ideas A, B, D, E: true / false /
-disputed / unknown with a source each. Then the console and `reliance.csv` score every claim vote as appropriate
-reliance, over-reliance, under-reliance or appropriate override, and the paper can report whether people were right.
+## Answer key: moved to the CHI Posters version (decided 12 Dec)
+The 15 Dec course report ships without the answer key; it is named as a limitation and the next step. For CHI Posters
+(if the team is invited), Kushagra and Lakshit each label the 17 fixed-idea claims that carry the 49 scoreable claim
+votes (ideas A, C, D, E; idea B has no votes), and Aditya settles disagreements. The labels then go into
+`DEFAULT_ANSWER_KEY` (worker/src/research-join.js), with the `match` words updated to the real claim wordings, so the
+console and `reliance.csv` score every vote as appropriate reliance, over-reliance, under-reliance or appropriate
+override. Claims, rules and dates: `paper/PLAN-v5.md`, Part 2.

@@ -12,13 +12,13 @@ What changes in the report:
 - **Reframe.** Present the study honestly as exploratory and lead with the findings that hold up (the chatbot lowered confidence; chatbots rarely named competitors or failed startups; people agreed with VistaDex's labels more when a claim was "confirmed").
 - **Stakeholder views.** What the people we spoke to said about VistaDex. Anonymised in the report ("an AI startup", "an investor at an Indian VC firm").
 - **Ethics statement.** How participants consented and how their data was kept.
-- **Two-coder check.** Two of us code the participants' open answers on our own, and we report how often we agreed.
+- **Two-coder check.** Two of us code the participants' open answers on our own, and we report how often we agreed. A third coder makes the result stronger but isn't required.
 - **Answer key:** not in this report. It's named as a limitation and as the next step.
 
 | # | Task | Who | Due | Needs first |
 |---|---|---|---|---|
 | 1 | Send this plan and the coding sheet to the group | Lakshit | Sat 12 | |
-| 2 | Two-coder check of the open answers | Aditya (coder 1), Richeek (coder 2) | Sun 13, night | 1 |
+| 2 | Two-coder check of the open answers | Aditya (coder 1), Richeek (coder 2); Kushagra (coder 3, extra check) | Sun 13, night | 1 |
 | 3 | Stakeholder notes: investor at an Indian VC firm | Lakshit | Sun 13, night | |
 | 4 | Stakeholder notes: AI startup | Aditya, Lakshit | Sun 13, night | |
 | 5 | Stakeholder notes: the people Richeek spoke to (who, role, what they said) | Richeek | Sun 13, night | |

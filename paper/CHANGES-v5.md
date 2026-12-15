@@ -125,3 +125,24 @@ Plan: `paper/PLAN-v5.md`, Part 1. The CHI build (`main-submission.pdf`) still en
   ... after VistaDex"; "agreement differed by claim label"; requirements "met or mostly met", R5 "no go/no-go verdict
   is shown"; slider caution also covers the prior-trust link.
 - Layout: "member of the entrepreneurship cell" (no overfull line). CHI build still ends on page 4.
+
+## 13. Longer course report and code read-through (15 Dec, approved by Lakshit)
+Course build only, 9 -> 11 pages (the instructor's mail: no page limit, 12-15 pages was the average). The CHI build's text is unchanged.
+- **Header:** "BITS F364 Human-Computer Interaction, Final Report, December 2026" and a short running title; the CHI build keeps its own.
+- **Added:** similar tools (Related Work; their public pages read 15 Dec, not tested); a worked example of the Figure 1 idea; how the
+  score is worked out (Table 1); where the graveyard comes from; study versions and what they mean for the data (Table 2);
+  "Could something simpler do the job?" (Discussion); Appendix D with the chatbot prompt, the fixed ideas and the questions, word for
+  word from `web/src/study/`.
+- **New script:** `paper/scripts/materials.mjs` -> `paper/generated/materials.tex`: score weights, the Figure 1 sample's score and the
+  graveyard's sources, read from the code and the committed snapshot (29 Nov: 747 of 1,014 entries from Loot Drop).
+- **Corrected after reading the code:**
+  - The preference called "more accurate" asked "Which made it clearer which claims about the idea are true or false?". Text and
+    Figure 4 label changed (label also in `make_figures.py` and `stats.py`; same counts).
+  - The sources question after VistaDex asked about opening evidence links, after the chatbot about opening sources or looking
+    anything up. RQ3, Introduction and Discussion reworded; the two counts are no longer compared.
+  - The graveyard was seeded from Loot Drop, then kept growing by the agents; checks are automatic and some entries are wrong.
+  - "Unverified" answer no longer misquoted; "after" and rating sliders also started at their midpoint (limitation).
+  - Ethics: the server's technical log holds claims taken from the idea text; the consent screen did not mention sharing the open
+    answers with an AI assistant.
+- **For the CHI version (not changed yet):** it still says "more accurate" and "said they checked none", and
+  `fig-votes-prefs-595` still has the old label. Fix both before 21 Jan.

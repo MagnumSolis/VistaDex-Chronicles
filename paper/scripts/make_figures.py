@@ -146,7 +146,7 @@ save(fig, "fig-confidence")
 # ------------------------------------------------------------------ Figure 3: labels and preferences
 V = pd.read_csv(f"{A}/fig_votes.csv").set_index("claim_status")
 PR = pd.read_csv(f"{A}/fig_prefs.csv")
-SHORT = {"pref_honesty": "Honest about uncertainty", "pref_accuracy": "More accurate", "pref_overall": "Helped more overall",
+SHORT = {"pref_honesty": "Honest about uncertainty", "pref_accuracy": "Clearer what is true", "pref_overall": "Helped more overall",
          "pref_decision": "Better for deciding", "pref_risks": "Showed the risks", "pref_evidence": "Better evidence"}
 PR["margin"] = PR.vd - PR.cb
 PR = PR.sort_values(["margin", "vd"], ascending=[True, True]).reset_index(drop=True)

@@ -433,7 +433,7 @@ put("NFlags", summ["flags"]["total"])
 
 # ---------------- H5 preferences ----------------
 pc = cpc.reindex(cp.code)
-prefs = [("pref_honesty", "Honest about what it did not know", "Honesty"), ("pref_accuracy", "More accurate", "Accuracy"),
+prefs = [("pref_honesty", "Honest about what it did not know", "Honesty"), ("pref_accuracy", "Clearer which claims are true or false", "Accuracy"),
          ("pref_overall", "Helped more overall", "Overall"), ("pref_decision", "Better for deciding", "Decision"),
          ("pref_risks", "Showed the risks better", "Risks"), ("pref_evidence", "Better evidence", "Evidence")]
 P = []

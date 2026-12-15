@@ -10,6 +10,7 @@ mkdir -p "$D/analysis"
 node "$P/../analysis/study_analysis.mjs" "$D/data/events.json" --out "$D/analysis" > "$D/analysis/stdout.md"
 python3 "$P/scripts/deep_analysis.py" "$D" > "$D/analysis/deep.txt"
 python3 "$P/scripts/stats.py" "$D"
+node "$P/scripts/materials.mjs"
 for w in 5.95 7.0; do python3 "$P/scripts/make_figures.py" "$D" --width "$w"; done
 if [ -f "$D/shots/full-1024.png" ]; then python3 "$P/scripts/make_fig1.py" "$D/shots"; fi
 "$P/build.sh" both

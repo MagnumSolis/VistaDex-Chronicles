@@ -87,3 +87,25 @@ Plan: `paper/PLAN-v5.md`, Part 1. The CHI build (`main-submission.pdf`) still en
 ## 9. Final checks (15 Dec)
 - Abstract (course) trimmed to about 200 words. All citations resolve; no undefined references; CHI build has no names,
   university or repo link; no "Adi"; CHI body ends on page 4.
+
+## 10. External review fixes (15 Dec, approved by Lakshit: items A-D)
+- **Wrong number 1:** "evidence opened in 44%" also counted the score breakdown and claim expansion. Now "sources opened
+  in 13 of 36 runs (36%)" (`RunsSrcOrLink`, `PctSrcOrLink`).
+- **Wrong number 2:** "19 of 22 reported checking none" was the telemetry count of runs with no source-page click
+  (`condition_ended.verified_sources`), not a self-report. The survey answer is used now: 13 of 20 said they checked
+  no sources after VistaDex (9 of 20 after the chatbot); 5 of the 9 who opened evidence said none; all 3 who clicked
+  through to a source page said 3+. The claim that expanding a quote "did not count as checking for them" is removed.
+  New macros in `stats.py`: SelfRep*, InspSaidNone, Clicked*, NotInspSaidSome; old ones renamed RunsNoSrcPageVd/RunsEndedVd.
+- **Overclaims softened:** H4 (p = .085) as an uncertain association; slider caveat extended to every VistaDex change
+  score; "read but not weighed" -> "no clear link with overall confidence"; H1 "not established" everywhere; VistaDex's
+  own trust correlation reported (rho = -0.45, p = .048), "automation bias" claim removed; "scepticism partly warranted"
+  removed; investor questioned the mechanism too; "no verdict" -> "a score that can be broken down but no go/no-go
+  verdict"; Table 3 (R3 Mostly, R4 corrected, R5 Yes by design, R6 growth 1,045 -> 1,055); Table 4 no longer
+  "pre-specified"; conclusion, daily use, order effect and PaperTrail sentences reworded.
+- **Added:** threats (label accuracy not measured; prompt asked for risks; fixed and own ideas pooled); privacy line
+  (idea text goes to the hosted models; open answers shared with an AI assistant for themes); one sycophancy sentence;
+  "preference questions" instead of "forced choice"; which run was analysed; 3 runs left no result in the log.
+- **Small/reference:** 7/56 now 13% (round half up); "marks a claim confirmed or contradicted only when...";
+  Otis title "Generative Artificial Intelligence"; Si et al. DOI and pages; Vasconcelos/Fok "mainly when", Kim
+  "first-person uncertainty", R5 cite now Passi & Vorvoreanu as our reasoning.
+- CHI build: short versions of the RQ2/RQ3 findings so it still ends on page 4.

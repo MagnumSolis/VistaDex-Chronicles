@@ -193,6 +193,7 @@ for e in ev:
 put("RunMedianSec", f"{np.median(durs):.0f}")
 put("RunIQRLo", f"{np.percentile(durs, 25):.0f}"); put("RunIQRHi", f"{np.percentile(durs, 75):.0f}")
 put("NRunsFailed", fails)
+put("NRunsNoEnd", summ["summary"]["runs"] - summ["summary"]["finishedRuns"] - fails)  # neither completed nor failed in the log
 put("NRunsTimeout", sum(1 for e in ev if e["type"] == "run_failed" and "240 seconds" in str(e["payload"].get("error", ""))))
 st = collections.Counter()
 ncl = []
@@ -212,6 +213,8 @@ put("StudyEnd", pd.Timestamp(last).strftime("%-d %B %Y"))
 gs_path = os.path.join(S, "data", "graveyard_stats.json")
 if os.path.exists(gs_path):
     put("NGraveyard", f"{int(json.load(open(gs_path))['confirmed']):,}".replace(",", "{,}"))
+# graveyard size at the 6 Dec export (paper/CHANGES-v4.md, section 1), to show growth between exports
+put("NGraveyardSixDec", "1{,}045"); put("GraveyardSixDecDate", "6 December 2026")
 
 # ---------------- H1 ----------------
 cb, vd = cp.chatbot_delta.astype(float), cp.vistadex_delta.astype(float)
@@ -365,14 +368,24 @@ put("RunsSrcExpanded", int((runs.sources_toggle > 0).sum())); put("PctSrcExpande
 put("RunsSrcPage", int((runs.link_clicks > 0).sum())); put("RunsBreakdown", int((runs.breakdown > 0).sum()))
 put("RunsAnyInspect", int(runs.any_inspect.sum())); put("PctAnyInspect", f"{100 * runs.any_inspect.mean():.0f}")
 put("NSrcToggles", int(runs.sources_toggle.sum()))
+put("RunsSrcOrLink", int(runs.sources_or_link.sum())); put("PctSrcOrLink", f"{100 * runs.sources_or_link.mean():.0f}")
 selfrep = [e["payload"].get("verified_sources") for e in ev if e["type"] == "condition_ended" and e["payload"].get("condition") == "vistadex"]
 put("SelfNoneVd", sum(1 for x in selfrep if x == 0)); put("SelfNVd", len(selfrep))
+# NOTE: condition_ended.verified_sources is the number of source pages opened (telemetry), not a self-report.
+put("RunsNoSrcPageVd", sum(1 for x in selfrep if x == 0)); put("RunsEndedVd", len(selfrep))
 selfcb = [e["payload"].get("verified_sources") for e in ev if e["type"] == "condition_ended" and e["payload"].get("condition") == "baseline"]
 put("SelfNoneChat", sum(1 for x in selfcb if x == 0)); put("SelfNChat", len(selfcb))
 # per pair: opened evidence (sources expanded or a source page) in the matched run
 ins = runs.set_index("run").sources_or_link
 cp["inspected"] = cp.vistadex_runId.map(ins).fillna(False).astype(bool)
 put("NInspected", int(cp.inspected.sum())); put("NNotInspected", int((~cp.inspected).sum()))
+# self-report (survey) per complete pair, and how it lines up with what was opened
+sr_vd = cp.vistadex_sourcesChecked.astype(str); sr_cb = cp.chatbot_sourcesChecked.astype(str)
+put("SelfRepN", len(cp)); put("SelfRepNoneVd", int((sr_vd == "0").sum())); put("SelfRepNoneChat", int((sr_cb == "0").sum()))
+put("InspSaidNone", int((cp.inspected & (sr_vd == "0")).sum()))
+clk = cp.vistadex_runId.map(runs.set_index("run").link_clicks).fillna(0) > 0
+put("ClickedPairs", int(clk.sum())); put("ClickedSaidThreePlus", int((clk & (sr_vd == "3+")).sum()))
+put("NotInspSaidSome", int((~cp.inspected & (sr_vd != "0")).sum()))
 
 # ---------------- H4 (association) ----------------
 gi, gn = vd[cp.inspected], vd[~cp.inspected]
@@ -482,7 +495,7 @@ cv = cmpc[cmpc["both"] == True]
 put("NCovPairs", len(cv))
 for nm, a, b_ in [("Claims", "claims_chatbot_mentioned", "report_claims"), ("Comp", "competitors_chatbot_named", "report_competitors"), ("Grave", "graveyard_chatbot_named", "report_graveyard_leads")]:
     num, den = int(cv[a].fillna(0).sum()), int(cv[b_].fillna(0).sum())
-    put(f"Cov{nm}", round(100 * num / den)); put(f"Cov{nm}Num", num); put(f"Cov{nm}Den", den)
+    put(f"Cov{nm}", int(100 * num / den + 0.5)); put(f"Cov{nm}Num", num); put(f"Cov{nm}Den", den)
 put("CovVerdictAnswers", int((cv.chatbot_verdict_phrases.fillna(0) > 0).sum()))
 # quiz
 q = summ["quiz"]

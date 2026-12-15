@@ -83,3 +83,7 @@ Plan: `paper/PLAN-v5.md`, Part 1. The CHI build (`main-submission.pdf`) still en
   Indian bank, four startup founders), anonymised. Intro pointer, Discussion (readability, score breakdown, similar
   tools), limitations and acknowledgements updated to match.
 - Appendix C caption (course build): the theme labels and the coding script are in the repository.
+
+## 9. Final checks (15 Dec)
+- Abstract (course) trimmed to about 200 words. All citations resolve; no undefined references; CHI build has no names,
+  university or repo link; no "Adi"; CHI body ends on page 4.

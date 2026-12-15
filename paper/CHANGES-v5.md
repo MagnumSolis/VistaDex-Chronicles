@@ -114,3 +114,14 @@ Plan: `paper/PLAN-v5.md`, Part 1. The CHI build (`main-submission.pdf`) still en
 - coder3 (Kushagra) added to `coding/codes.csv`. All three agreed on the main theme for 15 of 21 answers (71%),
   Fleiss' kappa .75, Krippendorff's alpha .76 (coder1 vs coder2 alone: 86%, Cohen's kappa .82). Disagreements: A02, A04,
   A07, A10, B05, C05. Counts in the paper stay Aditya's. Kushagra is thanked in the acknowledgements (course build).
+
+## 12. Second review, must-fix items (15 Dec)
+- Coders described as "two authors and a third member of the project team"; alpha .76 marked "acceptable only for
+  tentative conclusions"; acknowledgements thank Kushagra as a member of the project team and the third coder.
+- Ethics: only the project team can access the research console; the open answers were also shared, without names,
+  with an AI assistant to draft the themes.
+- Discussion: causal "trust in AI shaped..." removed; the sycophancy sentence now refers to confidence falling.
+- Wording: "Confidence fell after the chatbot"; "a score but no go/no-go verdict" (intro, conclusion); "no clear link
+  ... after VistaDex"; "agreement differed by claim label"; requirements "met or mostly met", R5 "no go/no-go verdict
+  is shown"; slider caution also covers the prior-trust link.
+- Layout: "member of the entrepreneurship cell" (no overfull line). CHI build still ends on page 4.

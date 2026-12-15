@@ -109,3 +109,8 @@ Plan: `paper/PLAN-v5.md`, Part 1. The CHI build (`main-submission.pdf`) still en
   Otis title "Generative Artificial Intelligence"; Si et al. DOI and pages; Vasconcelos/Fok "mainly when", Kim
   "first-person uncertainty", R5 cite now Passi & Vorvoreanu as our reasoning.
 - CHI build: short versions of the RQ2/RQ3 findings so it still ends on page 4.
+
+## 11. Kushagra's coding added (15 Dec)
+- coder3 (Kushagra) added to `coding/codes.csv`. All three agreed on the main theme for 15 of 21 answers (71%),
+  Fleiss' kappa .75, Krippendorff's alpha .76 (coder1 vs coder2 alone: 86%, Cohen's kappa .82). Disagreements: A02, A04,
+  A07, A10, B05, C05. Counts in the paper stay Aditya's. Kushagra is thanked in the acknowledgements (course build).

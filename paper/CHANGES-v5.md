@@ -146,3 +146,12 @@ Course build only, 9 -> 11 pages (the instructor's mail: no page limit, 12-15 pa
     answers with an AI assistant.
 - **For the CHI version (not changed yet):** it still says "more accurate" and "said they checked none", and
   `fig-votes-prefs-595` still has the old label. Fix both before 21 Jan.
+
+## 14. Final read-through fixes (15 Dec, approved by Lakshit)
+Course build only, still 11 pages; the CHI build's text is unchanged.
+- Abstract: "20 participants, mostly students" (one person gave no role, so "students, founders and investors" adds up to 19).
+- Discussion: the case for VistaDex rests on how it treats evidence, not on sourced reports or a graveyard, which other tools also have
+  (it contradicted the new similar-tools paragraph); heading "Showing evidence may not be enough."; "Four simpler options are worth
+  weighing" instead of "We considered four alternatives".
+- Table 2, version 21: "Long runs end in a report instead of failing" ("Fewer failed runs" was not measured).
+- Appendix D: every participant "was given" the same prompt.

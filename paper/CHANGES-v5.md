@@ -68,3 +68,8 @@ Plan: `paper/PLAN-v5.md`, Part 1. The CHI build (`main-submission.pdf`) still en
   rule as the macro, and `generated/robustness.tex` was changed to match (re-running needs the data export).
 - "p =< .001" in the Appendix A caption and text now reads "p < .001".
 - Acknowledgements: thank the three stakeholders; the AI statement now includes the first draft of the themes.
+
+## 7. Richeek's coding added (15 Dec)
+- coder2 (Richeek) added to `coding/codes.csv`: the two coders agreed on the main theme for 18 of 21 answers (86%),
+  Cohen's kappa .82, Krippendorff's alpha .83. Disagreements: A02 (next steps vs verdict), A04 (verdict vs no usable
+  content), B05 (no usable content vs other). Counts in the paper stay Aditya's. Kushagra's sheet still empty.

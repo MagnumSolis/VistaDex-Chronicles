@@ -73,3 +73,13 @@ Plan: `paper/PLAN-v5.md`, Part 1. The CHI build (`main-submission.pdf`) still en
 - coder2 (Richeek) added to `coding/codes.csv`: the two coders agreed on the main theme for 18 of 21 answers (86%),
   Cohen's kappa .82, Krippendorff's alpha .83. Disagreements: A02 (next steps vs verdict), A04 (verdict vs no usable
   content), B05 (no usable content vs other). Counts in the paper stay Aditya's. Kushagra's sheet still empty.
+
+## 8. Lakshit's review answers and Richeek's stakeholder notes (15 Dec)
+- Ethics: "kept for 12 months under a random identifier" was wrong and is removed. Now: no names are stored with the data,
+  and only the project team, who hold the research console's access token, can read it. Consent and withdrawal confirmed.
+- Founder paragraph: Product Hunt removed (he named Tracxn and Crunchbase only). R6 "without a paid data feed" confirmed
+  (TinyFish agents, free for students). VC paragraph wording confirmed.
+- Section 3 (4): six short reactions from Richeek's outreach (someone at a global consulting firm, someone at a large
+  Indian bank, four startup founders), anonymised. Intro pointer, Discussion (readability, score breakdown, similar
+  tools), limitations and acknowledgements updated to match.
+- Appendix C caption (course build): the theme labels and the coding script are in the repository.
